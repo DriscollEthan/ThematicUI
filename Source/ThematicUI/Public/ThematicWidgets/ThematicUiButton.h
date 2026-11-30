@@ -106,4 +106,5 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
 	private:
 	virtual void BindTriggeringInputActionToClick() override;
 
+	virtual void UnBindTriggeringInputActionToClick() override;
 };

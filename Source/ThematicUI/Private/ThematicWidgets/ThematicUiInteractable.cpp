@@ -241,6 +241,11 @@ void UThematicUiInteractable::SetThemePressed()
 	OnTuiInteractableSetToPressedTheme.Broadcast(this);
 }
 
+bool UThematicUiInteractable::TuiHasUserFocus() const
+{
+	return CurrentTheme == ETuiCurrentTheme::Hovered || CurrentTheme == ETuiCurrentTheme::Pressed;
+}
+
 void UThematicUiInteractable::NativePreConstruct()
 {
 	Super::NativePreConstruct();
@@ -266,8 +271,6 @@ void UThematicUiInteractable::NativePreConstruct()
 void UThematicUiInteractable::NativeConstruct()
 {
 	Super::NativeConstruct();
-	
-	BindTriggeringInputActionToClick();
 }
 
 void UThematicUiInteractable::NativeOnMouseEnter(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
@@ -288,6 +291,8 @@ void UThematicUiInteractable::NativeOnAddedToFocusPath(const FFocusEvent& InFocu
 	Super::NativeOnAddedToFocusPath(InFocusEvent);
 	
 	SetThemeHovered();
+	BindTriggeringInputActionToClick();
+	
 	if (USoundBase* SoundBase = Cast<USoundBase>(ActualThemeData.HoveredTheme.Sound.GetResourceObject()))
 	{
 		PlaySound(SoundBase);
@@ -299,6 +304,8 @@ void UThematicUiInteractable::NativeOnRemovedFromFocusPath(const FFocusEvent& In
 	Super::NativeOnFocusLost(InFocusEvent);
 	
 	SetThemeNormal();
+	UnBindTriggeringInputActionToClick();
+	
 	if (USoundBase* SoundBase = Cast<USoundBase>(ActualThemeData.NormalTheme.Sound.GetResourceObject()))
 	{
 		PlaySound(SoundBase);

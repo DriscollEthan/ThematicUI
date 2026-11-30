@@ -221,6 +221,11 @@ void UThematicUiButton::BindTriggeringInputActionToClick()
 	}
 }
 
+void UThematicUiButton::UnBindTriggeringInputActionToClick()
+{
+	DefaultTriggeringBindingHandle.Unregister();
+}
+
 bool UThematicUiButton::Initialize()
 {
 	const bool bInitializedThisCall = Super::Initialize();

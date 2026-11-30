@@ -215,7 +215,7 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	virtual void SetThemePressed();
 	
 	UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-	virtual bool TuiHasUserFocus() const { return CurrentTheme == ETuiCurrentTheme::Hovered || CurrentTheme == ETuiCurrentTheme::Pressed; }
+	virtual bool TuiHasUserFocus() const;
 
 	protected:
 	/**
@@ -251,4 +251,6 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	// @todo Make PURE_VIRTUAL
 	virtual void BindTriggeringInputActionToClick() {}
 
+	// @todo Make PURE_VIRTUAL
+	virtual void UnBindTriggeringInputActionToClick() {}
 };
