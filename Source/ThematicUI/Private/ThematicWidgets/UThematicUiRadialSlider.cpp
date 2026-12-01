@@ -359,6 +359,8 @@ void UUThematicUiRadialSlider::NativeConstruct()
 		RadialSlider->OnControllerCaptureEnd.AddUniqueDynamic(this, &UUThematicUiRadialSlider::HandleControllerUnFocused);
 	}
 	SetStepAmount(StepAmount);
+	
+	GetDefaultNavigationRules();
 }
 
 void UUThematicUiRadialSlider::SetThemeNormal()
@@ -461,10 +463,10 @@ void UUThematicUiRadialSlider::BindTriggeringInputActionToClick()
 {
 	if (CommonUI::IsEnhancedInputSupportEnabled() && TriggeringEnhancedInputAction)
 	{
-		FBindUIActionArgs BindArgs(TriggeringEnhancedInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerFocus));
-		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleControllerFocus);
-		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleControllerFocus);
-		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleControllerFocus);
+		FBindUIActionArgs BindArgs(TriggeringEnhancedInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerToggled));
+		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleControllerToggled);
 		BindArgs.bIsPersistent = bIsPersistentBinding;
 		BindArgs.InputMode = OverrideInputMode;
 
@@ -480,11 +482,11 @@ void UUThematicUiRadialSlider::BindTriggeringInputActionToClick()
 	{
 		FThematicUiModule::BindMappingContext(this);
 	
-		FBindUIActionArgs BindArgs(defaultTriggerInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerFocus));
+		FBindUIActionArgs BindArgs(defaultTriggerInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerToggled));
 		
-		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleControllerFocus);
-		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleControllerFocus);
-		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleControllerFocus);
+		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleControllerToggled);
 		BindArgs.bIsPersistent = bIsPersistentBinding;
 		BindArgs.InputMode = OverrideInputMode;
 		BindArgs.bIsPersistent = true;
@@ -493,11 +495,11 @@ void UUThematicUiRadialSlider::BindTriggeringInputActionToClick()
 	}
 	else if (!defaultTriggerAction.IsNull())
 	{
-		FBindUIActionArgs BindArgs(defaultTriggerAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerFocus));
+		FBindUIActionArgs BindArgs(defaultTriggerAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerToggled));
 		
-		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleControllerFocus);
-		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleControllerFocus);
-		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleControllerFocus);
+		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleControllerToggled);
 		BindArgs.bIsPersistent = bIsPersistentBinding;
 		BindArgs.InputMode = OverrideInputMode;
 		BindArgs.bIsPersistent = true;
@@ -524,6 +526,95 @@ void UUThematicUiRadialSlider::HandleControllerUnFocused()
 {
 	if (RadialSlider->HasAnyUserFocus())
 		SetThemeHovered();
+}
+
+void UUThematicUiRadialSlider::HandleControllerToggled()
+{
+	if (CurrentTheme == ETuiCurrentTheme::Pressed)
+	{
+		HandleControllerUnFocused();
+		
+		ResetDefaultNavigation();
+	}
+	else if (CurrentTheme == ETuiCurrentTheme::Hovered)
+	{
+		HandleControllerFocus();
+	
+		GetDefaultNavigationRules();
+		
+		FCustomWidgetNavigationDelegate subtractionDelegate; subtractionDelegate.BindDynamic(this, &ThisClass::HandleSubtractSliderValue);
+		FCustomWidgetNavigationDelegate additionDelegate; additionDelegate.BindDynamic(this, &ThisClass::HandleAddSliderValue);
+		
+		SetNavigationRuleCustom(EUINavigation::Left, subtractionDelegate);
+		SetNavigationRuleCustom(EUINavigation::Right, additionDelegate);
+	}
+}
+
+UWidget* UUThematicUiRadialSlider::HandleAddSliderValue(EUINavigation NavigationDirection)
+{
+	SetCurrentValue(CurrentValue + GetStepAmount());
+	
+	return this;
+}
+
+UWidget* UUThematicUiRadialSlider::HandleSubtractSliderValue(EUINavigation NavigationDirection)
+{
+	SetCurrentValue(CurrentValue - GetStepAmount());
+	
+	return this;
+}
+
+void UUThematicUiRadialSlider::GetDefaultNavigationRules()
+{
+	if (Navigation)
+	{
+		DefaultLeftNavigationData = Navigation->Left;
+		DefaultRightNavigationData = Navigation->Right;
+	}
+	else
+	{
+		DefaultLeftNavigationData = FWidgetNavigationData(EUINavigationRule::Escape, NAME_None, nullptr, FCustomWidgetNavigationDelegate());
+		DefaultRightNavigationData = FWidgetNavigationData(EUINavigationRule::Escape, NAME_None, nullptr, FCustomWidgetNavigationDelegate());
+	}
+}
+
+void UUThematicUiRadialSlider::ResetDefaultNavigation()
+{
+	switch (DefaultLeftNavigationData.Rule)
+	{
+	case EUINavigationRule::Custom:
+		SetNavigationRuleCustom(EUINavigation::Left, DefaultLeftNavigationData.CustomDelegate);
+		break;
+		
+	case EUINavigationRule::CustomBoundary:
+		SetNavigationRuleCustomBoundary(EUINavigation::Left, DefaultLeftNavigationData.CustomDelegate);
+		break;
+	case EUINavigationRule::Explicit:
+		SetNavigationRuleExplicit(EUINavigation::Left, DefaultLeftNavigationData.Widget.Get());
+		break;
+		
+	default:
+		SetNavigationRuleBase(EUINavigation::Left, DefaultLeftNavigationData.Rule);
+		break;
+	}
+	
+	switch (DefaultRightNavigationData.Rule)
+	{
+	case EUINavigationRule::Custom:
+		SetNavigationRuleCustom(EUINavigation::Right, DefaultRightNavigationData.CustomDelegate);
+		break;
+		
+	case EUINavigationRule::CustomBoundary:
+		SetNavigationRuleCustomBoundary(EUINavigation::Right, DefaultRightNavigationData.CustomDelegate);
+		break;
+	case EUINavigationRule::Explicit:
+		SetNavigationRuleExplicit(EUINavigation::Right, DefaultRightNavigationData.Widget.Get());
+		break;
+		
+	default:
+		SetNavigationRuleBase(EUINavigation::Right, DefaultRightNavigationData.Rule);
+		break;
+	}
 }
 
 //EDataValidationResult UUThematicUiRadialSlider::IsDataValid(class FDataValidationContext& Context) const

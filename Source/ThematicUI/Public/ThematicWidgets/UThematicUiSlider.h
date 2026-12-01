@@ -166,6 +166,8 @@ class THEMATICUI_API UUThematicUiSlider : public UThematicUiInteractable
 	UWidget* HandleSubtractSliderValue(EUINavigation NavigationDirection);
 
 	private:
+	void GetDefaultNavigationRules();
+	
 	void ResetDefaultNavigation();
 
 // Virtual Functions
@@ -184,6 +186,8 @@ class THEMATICUI_API UUThematicUiSlider : public UThematicUiInteractable
 	virtual FReply NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent) override;
 
 	virtual void BindTriggeringInputActionToClick() override;
+	
+	virtual void NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent) override;
 	
 	
 	private:

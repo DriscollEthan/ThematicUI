@@ -198,19 +198,10 @@ void UUThematicUiSlider::HandleControllerToggled()
 	{
 		HandleControllerFocus();
 	
-		if (Navigation)
-		{
-			DefaultLeftNavigationData = Navigation->Left;
-			DefaultRightNavigationData = Navigation->Right;
-		}
-		else
-		{
-			DefaultLeftNavigationData = FWidgetNavigationData(EUINavigationRule::Escape, NAME_None, nullptr, FCustomWidgetNavigationDelegate());
-			DefaultRightNavigationData = FWidgetNavigationData(EUINavigationRule::Escape, NAME_None, nullptr, FCustomWidgetNavigationDelegate());
-		}
+		GetDefaultNavigationRules();
 		
-		FCustomWidgetNavigationDelegate subtractionDelegate; subtractionDelegate.BindDynamic(this, &UUThematicUiSlider::HandleSubtractSliderValue);
-		FCustomWidgetNavigationDelegate additionDelegate; additionDelegate.BindDynamic(this, &UUThematicUiSlider::HandleAddSliderValue);
+		FCustomWidgetNavigationDelegate subtractionDelegate; subtractionDelegate.BindDynamic(this, &ThisClass::HandleSubtractSliderValue);
+		FCustomWidgetNavigationDelegate additionDelegate; additionDelegate.BindDynamic(this, &ThisClass::HandleAddSliderValue);
 		
 		SetNavigationRuleCustom(EUINavigation::Left, subtractionDelegate);
 		SetNavigationRuleCustom(EUINavigation::Right, additionDelegate);
@@ -229,6 +220,20 @@ UWidget* UUThematicUiSlider::HandleSubtractSliderValue(EUINavigation NavigationD
 	SetCurrentValue(CurrentValue - GetStepAmount());
 	
 	return this;
+}
+
+void UUThematicUiSlider::GetDefaultNavigationRules()
+{
+	if (Navigation)
+	{
+		DefaultLeftNavigationData = Navigation->Left;
+		DefaultRightNavigationData = Navigation->Right;
+	}
+	else
+	{
+		DefaultLeftNavigationData = FWidgetNavigationData(EUINavigationRule::Escape, NAME_None, nullptr, FCustomWidgetNavigationDelegate());
+		DefaultRightNavigationData = FWidgetNavigationData(EUINavigationRule::Escape, NAME_None, nullptr, FCustomWidgetNavigationDelegate());
+	}
 }
 
 void UUThematicUiSlider::ResetDefaultNavigation()
@@ -471,6 +476,8 @@ void UUThematicUiSlider::NativeConstruct()
 		Slider->OnControllerCaptureEnd.AddUniqueDynamic(this, &UUThematicUiSlider::HandleControllerUnFocused);
 	}
 	SetStepAmount(StepAmount);
+	
+	GetDefaultNavigationRules();
 }
 
 FReply UUThematicUiSlider::NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent)
@@ -530,4 +537,11 @@ void UUThematicUiSlider::BindTriggeringInputActionToClick()
 
 		TriggerBindingHandles.Add(RegisterUIActionBinding(BindArgs));
 	}
+}
+
+void UUThematicUiSlider::NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent)
+{
+	Super::NativeOnRemovedFromFocusPath(InFocusEvent);
+	
+	ResetDefaultNavigation();
 }

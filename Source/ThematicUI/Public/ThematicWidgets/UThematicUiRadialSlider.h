@@ -111,6 +111,12 @@ class THEMATICUI_API UUThematicUiRadialSlider : public UThematicUiInteractable
 	
 	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess, BindWidget))
 	TObjectPtr<class UTextBlock> TextBlock;
+	
+	UPROPERTY()
+	FWidgetNavigationData DefaultLeftNavigationData;
+	
+	UPROPERTY()
+	FWidgetNavigationData DefaultRightNavigationData;
 
 	
 // Class Functions
@@ -233,9 +239,20 @@ class THEMATICUI_API UUThematicUiRadialSlider : public UThematicUiInteractable
 	
 	UFUNCTION()
 	void HandleControllerUnFocused();
+	
+	UFUNCTION()
+	void HandleControllerToggled();
+	
+	UFUNCTION()
+	UWidget* HandleAddSliderValue(EUINavigation NavigationDirection);
+	
+	UFUNCTION()
+	UWidget* HandleSubtractSliderValue(EUINavigation NavigationDirection);
 
 	private:
+	void GetDefaultNavigationRules();
 	
+	void ResetDefaultNavigation();
 
 // Virtual Functions
 	public:
@@ -256,7 +273,17 @@ class THEMATICUI_API UUThematicUiRadialSlider : public UThematicUiInteractable
 
 	virtual void BindTriggeringInputActionToClick() override;
 	
+	virtual void NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent) override;
+	
 	
 	private:
 
 };
+
+
+inline void UUThematicUiRadialSlider::NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent)
+{
+	Super::NativeOnRemovedFromFocusPath(InFocusEvent);
+	
+	ResetDefaultNavigation();
+}
