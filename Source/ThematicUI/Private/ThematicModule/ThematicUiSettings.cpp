@@ -20,6 +20,20 @@ UInputAction* UThematicUiSettings::GetDefaultClickInputAction() const
 	return DefaultClickInputActionClass;
 }
 
+UInputAction* UThematicUiSettings::GetDefaultSliderAddInputAction() const
+{
+	ensureMsgf(bInputDataLoaded, TEXT("Warning, Thematic Ui Input data not loaded."));
+	
+	return DefaultSliderAddInputActionClass;
+}
+
+UInputAction* UThematicUiSettings::GetDefaultSliderSubtractInputAction() const
+{
+	ensureMsgf(bInputDataLoaded, TEXT("Warning, Thematic Ui Input data not loaded."));
+	
+	return DefaultSliderSubtractInputActionClass;
+}
+
 void UThematicUiSettings::LoadData()
 {
 	LoadInputData();
@@ -50,6 +64,24 @@ void UThematicUiSettings::LoadInputData()
 			if (bIsDisregardForGC)
 			{
 				DefaultClickInputActionClass->AddToRoot();
+			}
+		}
+		
+		DefaultSliderAddInputActionClass = DefaultSliderAddInputAction.LoadSynchronous();
+		if (DefaultSliderAddInputActionClass)
+		{
+			if (bIsDisregardForGC)
+			{
+				DefaultSliderAddInputActionClass->AddToRoot();
+			}
+		}
+		
+		DefaultSliderSubtractInputActionClass = DefaultSliderSubtractInputAction.LoadSynchronous();
+		if (DefaultSliderSubtractInputActionClass)
+		{
+			if (bIsDisregardForGC)
+			{
+				DefaultSliderSubtractInputActionClass->AddToRoot();
 			}
 		}
 	}

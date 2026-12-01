@@ -186,6 +186,5 @@ class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiInteractable
 	virtual void NativeDestruct() override;
 
 	private:
-	virtual void BindTriggeringInputActionToClick() override;
 	
 };

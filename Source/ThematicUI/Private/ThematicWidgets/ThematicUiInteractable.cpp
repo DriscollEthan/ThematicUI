@@ -3,6 +3,7 @@
 
 #include "ThematicWidgets/ThematicUiInteractable.h"
 
+#include <CommonInputSubsystem.h>
 #include <Misc/DataValidation.h>
 
 #include "Logging/MessageLog.h"
@@ -274,8 +275,9 @@ void UThematicUiInteractable::NativeConstruct()
 }
 
 void UThematicUiInteractable::NativeOnMouseEnter(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
-{
-	if (IsFocusable())
+{	
+	// Only do NativeOnMouseEnter if in Mouse and Keyboard Mode.	
+	if (IsFocusable() && (UCommonInputSubsystem::Get(GetOwningLocalPlayer())->GetCurrentInputType() == ECommonInputType::MouseAndKeyboard))
 	{
 		Super::NativeOnMouseEnter(InGeometry, InMouseEvent);
 	
@@ -309,5 +311,18 @@ void UThematicUiInteractable::NativeOnRemovedFromFocusPath(const FFocusEvent& In
 	if (USoundBase* SoundBase = Cast<USoundBase>(ActualThemeData.NormalTheme.Sound.GetResourceObject()))
 	{
 		PlaySound(SoundBase);
+	}
+}
+
+void UThematicUiInteractable::BindTriggeringInputActionToClick()
+{
+	TriggerBindingHandles.SetNum(2);
+}
+
+void UThematicUiInteractable::UnBindTriggeringInputActionToClick()
+{
+	for (FUIActionBindingHandle bindHandle : TriggerBindingHandles)
+	{
+		bindHandle.Unregister();
 	}
 }

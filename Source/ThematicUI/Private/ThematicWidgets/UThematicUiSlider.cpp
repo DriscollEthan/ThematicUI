@@ -3,6 +3,10 @@
 
 #include "ThematicWidgets/UThematicUiSlider.h"
 
+#include <CommonUITypes.h>
+#include <ICommonInputModule.h>
+#include <Input/CommonUIInputTypes.h>
+
 #include "Components/Border.h"
 #include "Components/TextBlock.h"
 #include "Components/ProgressBar.h"
@@ -10,6 +14,7 @@
 #include "Kismet/GameplayStatics.h"
 
 #include "Sound/SoundBase.h"
+#include "ThematicModule/ThematicUiSettings.h"
 
 const float UUThematicUiSlider::GetCurrentValue() const
 {
@@ -160,39 +165,109 @@ const float UUThematicUiSlider::CalculateCurrentValue(const float Percentage) co
 	return Value;
 }
 
-void UUThematicUiSlider::NativePreConstruct()
+void UUThematicUiSlider::HandleFloatValueChanged(const float NewValue)
 {
-	Super::NativePreConstruct();
-	
-	CurrentValue = CalculateCurrentValue(GetPercentage());
-	
-	if (TextBlock)
+	CurrentValue = CalculateCurrentValue(NewValue);
+	ProgressBar->SetPercent(GetPercentage());
+	SetText(Text);
+	TUiOnValueChanged.Broadcast(CurrentValue);
+}
+
+void UUThematicUiSlider::HandleControllerFocus()
+{
+	SetThemePressed();
+	if (USoundBase* SoundBase = Cast<USoundBase>(ActualThemeData.PressedTheme.Sound.GetResourceObject()))
+		PlaySound(SoundBase);
+}
+
+void UUThematicUiSlider::HandleControllerUnFocused()
+{
+	if (Slider->HasAnyUserFocus())
+		SetThemeHovered();
+}
+
+void UUThematicUiSlider::HandleControllerToggled()
+{
+	if (CurrentTheme == ETuiCurrentTheme::Pressed)
 	{
-		SetText(Text);
+		HandleControllerUnFocused();
+		
+		ResetDefaultNavigation();
 	}
-	if (Slider)
+	else if (CurrentTheme == ETuiCurrentTheme::Hovered)
 	{
-		Slider->SetValue(GetPercentage());
-	}
-	if (ProgressBar)
-	{
-		ProgressBar->SetPercent(GetPercentage());
-		EProgressBarFillType::Type BarFillType = (bIsHorizontal) ? EProgressBarFillType::Type::LeftToRight : EProgressBarFillType::Type::BottomToTop;
-		ProgressBar->SetBarFillType(BarFillType);
+		HandleControllerFocus();
+	
+		if (Navigation)
+		{
+			DefaultLeftNavigationData = Navigation->Left;
+			DefaultRightNavigationData = Navigation->Right;
+		}
+		else
+		{
+			DefaultLeftNavigationData = FWidgetNavigationData(EUINavigationRule::Escape, NAME_None, nullptr, FCustomWidgetNavigationDelegate());
+			DefaultRightNavigationData = FWidgetNavigationData(EUINavigationRule::Escape, NAME_None, nullptr, FCustomWidgetNavigationDelegate());
+		}
+		
+		FCustomWidgetNavigationDelegate subtractionDelegate; subtractionDelegate.BindDynamic(this, &UUThematicUiSlider::HandleSubtractSliderValue);
+		FCustomWidgetNavigationDelegate additionDelegate; additionDelegate.BindDynamic(this, &UUThematicUiSlider::HandleAddSliderValue);
+		
+		SetNavigationRuleCustom(EUINavigation::Left, subtractionDelegate);
+		SetNavigationRuleCustom(EUINavigation::Right, additionDelegate);
 	}
 }
 
-void UUThematicUiSlider::NativeConstruct()
+UWidget* UUThematicUiSlider::HandleAddSliderValue(EUINavigation NavigationDirection)
 {
-	Super::NativeConstruct();
+	SetCurrentValue(CurrentValue + GetStepAmount());
 	
-	if (Slider)
+	return this;
+}
+
+UWidget* UUThematicUiSlider::HandleSubtractSliderValue(EUINavigation NavigationDirection)
+{
+	SetCurrentValue(CurrentValue - GetStepAmount());
+	
+	return this;
+}
+
+void UUThematicUiSlider::ResetDefaultNavigation()
+{
+	switch (DefaultLeftNavigationData.Rule)
 	{
-		Slider->OnValueChanged.AddUniqueDynamic(this, &UUThematicUiSlider::HandleFloatValueChanged);
-		Slider->OnControllerCaptureBegin.AddUniqueDynamic(this, &UUThematicUiSlider::HandleControllerFocus);
-		Slider->OnControllerCaptureEnd.AddUniqueDynamic(this, &UUThematicUiSlider::HandleControllerUnFocused);
+	case EUINavigationRule::Custom:
+		SetNavigationRuleCustom(EUINavigation::Left, DefaultLeftNavigationData.CustomDelegate);
+		break;
+		
+	case EUINavigationRule::CustomBoundary:
+		SetNavigationRuleCustomBoundary(EUINavigation::Left, DefaultLeftNavigationData.CustomDelegate);
+		break;
+	case EUINavigationRule::Explicit:
+		SetNavigationRuleExplicit(EUINavigation::Left, DefaultLeftNavigationData.Widget.Get());
+		break;
+		
+	default:
+		SetNavigationRuleBase(EUINavigation::Left, DefaultLeftNavigationData.Rule);
+		break;
 	}
-	SetStepAmount(StepAmount);
+	
+	switch (DefaultRightNavigationData.Rule)
+	{
+	case EUINavigationRule::Custom:
+		SetNavigationRuleCustom(EUINavigation::Right, DefaultRightNavigationData.CustomDelegate);
+		break;
+		
+	case EUINavigationRule::CustomBoundary:
+		SetNavigationRuleCustomBoundary(EUINavigation::Right, DefaultRightNavigationData.CustomDelegate);
+		break;
+	case EUINavigationRule::Explicit:
+		SetNavigationRuleExplicit(EUINavigation::Right, DefaultRightNavigationData.Widget.Get());
+		break;
+		
+	default:
+		SetNavigationRuleBase(EUINavigation::Right, DefaultRightNavigationData.Rule);
+		break;
+	}
 }
 
 void UUThematicUiSlider::SetThemeNormal()
@@ -363,6 +438,41 @@ void UUThematicUiSlider::SetThemePressed()
 	}
 }
 
+void UUThematicUiSlider::NativePreConstruct()
+{
+	Super::NativePreConstruct();
+	
+	CurrentValue = CalculateCurrentValue(GetPercentage());
+	
+	if (TextBlock)
+	{
+		SetText(Text);
+	}
+	if (Slider)
+	{
+		Slider->SetValue(GetPercentage());
+	}
+	if (ProgressBar)
+	{
+		ProgressBar->SetPercent(GetPercentage());
+		EProgressBarFillType::Type BarFillType = (bIsHorizontal) ? EProgressBarFillType::Type::LeftToRight : EProgressBarFillType::Type::BottomToTop;
+		ProgressBar->SetBarFillType(BarFillType);
+	}
+}
+
+void UUThematicUiSlider::NativeConstruct()
+{
+	Super::NativeConstruct();
+	
+	if (Slider)
+	{
+		Slider->OnValueChanged.AddUniqueDynamic(this, &UUThematicUiSlider::HandleFloatValueChanged);
+		Slider->OnControllerCaptureBegin.AddUniqueDynamic(this, &UUThematicUiSlider::HandleControllerFocus);
+		Slider->OnControllerCaptureEnd.AddUniqueDynamic(this, &UUThematicUiSlider::HandleControllerUnFocused);
+	}
+	SetStepAmount(StepAmount);
+}
+
 FReply UUThematicUiSlider::NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent)
 {
 	if (Slider)
@@ -373,23 +483,51 @@ FReply UUThematicUiSlider::NativeOnFocusReceived(const FGeometry& InGeometry, co
 	return Super::NativeOnFocusReceived(InGeometry, InFocusEvent);
 }
 
-void UUThematicUiSlider::HandleFloatValueChanged(const float NewValue)
+void UUThematicUiSlider::BindTriggeringInputActionToClick()
 {
-	CurrentValue = CalculateCurrentValue(NewValue);
-	ProgressBar->SetPercent(GetPercentage());
-	SetText(Text);
-	TUiOnValueChanged.Broadcast(CurrentValue);
-}
+	if (CommonUI::IsEnhancedInputSupportEnabled() && TriggeringEnhancedInputAction)
+	{
+		FBindUIActionArgs BindArgs(TriggeringEnhancedInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerToggled));
+		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.bIsPersistent = bIsPersistentBinding;
+		BindArgs.InputMode = OverrideInputMode;
 
-void UUThematicUiSlider::HandleControllerFocus()
-{
-	SetThemePressed();
-	if (USoundBase* SoundBase = Cast<USoundBase>(ActualThemeData.PressedTheme.Sound.GetResourceObject()))
-		PlaySound(SoundBase);
-}
+		TriggerBindingHandles.Add(RegisterUIActionBinding(BindArgs));
+	}
+	
+	
+	
+	FDataTableRowHandle defaultTriggerAction = ICommonInputModule::Get().GetSettings().GetDefaultClickAction();
+	UInputAction* defaultTriggerInputAction = FThematicUiModule::Get().GetThematicUiSettings()->GetDefaultClickInputAction();
+	
+	if (defaultTriggerInputAction && ICommonInputModule::Get().GetSettings().GetEnableEnhancedInputSupport())
+	{
+		FThematicUiModule::BindMappingContext(this);
+	
+		FBindUIActionArgs BindArgs(defaultTriggerInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerToggled));
+		
+		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.bIsPersistent = bIsPersistentBinding;
+		BindArgs.InputMode = OverrideInputMode;
+		BindArgs.bIsPersistent = true;
 
-void UUThematicUiSlider::HandleControllerUnFocused()
-{
-	if (Slider->HasAnyUserFocus())
-		SetThemeHovered();
+		TriggerBindingHandles.Add(RegisterUIActionBinding(BindArgs));
+	}
+	else if (!defaultTriggerAction.IsNull())
+	{
+		FBindUIActionArgs BindArgs(defaultTriggerAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerToggled));
+		
+		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleControllerToggled);
+		BindArgs.bIsPersistent = bIsPersistentBinding;
+		BindArgs.InputMode = OverrideInputMode;
+		BindArgs.bIsPersistent = true;
+
+		TriggerBindingHandles.Add(RegisterUIActionBinding(BindArgs));
+	}
 }

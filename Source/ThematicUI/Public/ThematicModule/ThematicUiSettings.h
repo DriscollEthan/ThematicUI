@@ -60,6 +60,18 @@ protected:
 	
 	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> DefaultClickInputActionClass;
+	
+	UPROPERTY(Config, EditAnywhere, Category = "Default Input", Meta=(AllowAbstract=false))
+	TSoftObjectPtr<UInputAction> DefaultSliderAddInputAction;
+	
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> DefaultSliderAddInputActionClass;
+	
+	UPROPERTY(Config, EditAnywhere, Category = "Default Input", Meta=(AllowAbstract=false))
+	TSoftObjectPtr<UInputAction> DefaultSliderSubtractInputAction;
+	
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> DefaultSliderSubtractInputActionClass;
 
 private:
 	bool bInputDataLoaded = false;
@@ -69,6 +81,10 @@ public:
 	UInputMappingContext* GetDefaultInputMappingContext() const;
 	
 	UInputAction* GetDefaultClickInputAction() const;
+	
+	UInputAction* GetDefaultSliderAddInputAction() const;
+	
+	UInputAction* GetDefaultSliderSubtractInputAction() const;
 	
 	void LoadData();
 

@@ -64,6 +64,8 @@ void UThematicUiButton::SetThemeNormal()
 	
 	if (CommonButton && TextBlock) [[likely]]
 	{
+		CommonButton->SetInteractionEnabled(false);
+	
 		// Create Button Style to Change
 		FButtonStyle Style;
 
@@ -95,6 +97,8 @@ void UThematicUiButton::SetThemeHovered()
 	
 	if (CommonButton && TextBlock) [[likely]]
 	{
+		CommonButton->SetInteractionEnabled(true);
+	
 		// Create Button Style to Change
 		FButtonStyle Style;
 
@@ -174,6 +178,8 @@ void UThematicUiButton::HandleButtonReleased()
 
 void UThematicUiButton::BindTriggeringInputActionToClick()
 {
+	Super::BindTriggeringInputActionToClick();
+
 	if (CommonUI::IsEnhancedInputSupportEnabled() && TriggeringEnhancedInputAction)
 	{
 		FBindUIActionArgs BindArgs(TriggeringEnhancedInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleButtonReleased));
@@ -183,7 +189,7 @@ void UThematicUiButton::BindTriggeringInputActionToClick()
 		BindArgs.bIsPersistent = bIsPersistentBinding;
 		BindArgs.InputMode = OverrideInputMode;
 
-		TriggeringBindingHandle = RegisterUIActionBinding(BindArgs);
+		TriggerBindingHandles.Add(RegisterUIActionBinding(BindArgs));
 	}
 	
 	
@@ -204,7 +210,7 @@ void UThematicUiButton::BindTriggeringInputActionToClick()
 		BindArgs.InputMode = OverrideInputMode;
 		BindArgs.bIsPersistent = true;
 
-		DefaultTriggeringBindingHandle = RegisterUIActionBinding(BindArgs);
+		TriggerBindingHandles.Add(RegisterUIActionBinding(BindArgs));
 	}
 	else if (!defaultTriggerAction.IsNull())
 	{
@@ -217,14 +223,11 @@ void UThematicUiButton::BindTriggeringInputActionToClick()
 		BindArgs.InputMode = OverrideInputMode;
 		BindArgs.bIsPersistent = true;
 
-		DefaultTriggeringBindingHandle = RegisterUIActionBinding(BindArgs);
+		TriggerBindingHandles.Add(RegisterUIActionBinding(BindArgs));
 	}
 }
 
-void UThematicUiButton::UnBindTriggeringInputActionToClick()
-{
-	DefaultTriggeringBindingHandle.Unregister();
-}
+
 
 bool UThematicUiButton::Initialize()
 {

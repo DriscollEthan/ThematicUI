@@ -134,9 +134,14 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data", meta = (EditCondition = "CommonInput.CommonInputSettings.IsEnhancedInputSupportEnabled", EditConditionHides))
 	TObjectPtr<UInputAction> TriggeringEnhancedInputAction;
 	
-	FUIActionBindingHandle TriggeringBindingHandle;
+	/*
+	 * 0: Always Raw Input
+	 * 1: Always Default Click Action
+	 */
+	TArray<FUIActionBindingHandle> TriggerBindingHandles;
 	
-	FUIActionBindingHandle DefaultTriggeringBindingHandle;
+	UPROPERTY()
+	ETuiCurrentTheme CurrentTheme = ETuiCurrentTheme::Default;
 
 	private:
 	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess, BindWidget, DeprecatedProperty))
@@ -144,9 +149,6 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	
 	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess))
 	TObjectPtr<USizeBox> SizeBox;
-	
-	UPROPERTY()
-	ETuiCurrentTheme CurrentTheme = ETuiCurrentTheme::Default;
 
 	
 // Class Functions
@@ -199,7 +201,7 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	void AddWidgetToSizeBox(UWidget* WidgetToAdd);
 	
 	private:
-
+	virtual void UnBindTriggeringInputActionToClick();
 
 // Virtual Functions
 	public:
@@ -247,10 +249,8 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	 */
 	virtual void NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent) override; 
 
+	virtual void BindTriggeringInputActionToClick();
+	
+	
 	private:
-	// @todo Make PURE_VIRTUAL
-	virtual void BindTriggeringInputActionToClick() {}
-
-	// @todo Make PURE_VIRTUAL
-	virtual void UnBindTriggeringInputActionToClick() {}
 };

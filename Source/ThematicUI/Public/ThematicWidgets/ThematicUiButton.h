@@ -103,8 +103,8 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
 	
 	virtual FReply NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent) override;
 
-	private:
 	virtual void BindTriggeringInputActionToClick() override;
-
-	virtual void UnBindTriggeringInputActionToClick() override;
+	
+	
+	private:
 };

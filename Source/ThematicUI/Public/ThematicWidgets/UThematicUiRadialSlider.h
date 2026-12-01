@@ -254,7 +254,9 @@ class THEMATICUI_API UUThematicUiRadialSlider : public UThematicUiInteractable
 	
 	virtual FReply NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent) override;
 
-	private:
+	virtual void BindTriggeringInputActionToClick() override;
 	
+	
+	private:
 
 };

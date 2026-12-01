@@ -228,8 +228,3 @@ void UThematicUiDropDownMenu::NativeDestruct()
 	
 	DropDownButton->OnTuiButtonClickedDelegate.RemoveDynamic(this, &UThematicUiDropDownMenu::HandleDropDownButtonPressed);
 }
-
-void UThematicUiDropDownMenu::BindTriggeringInputActionToClick()
-{
-	
-}

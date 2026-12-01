@@ -3,6 +3,10 @@
 
 #include "ThematicWidgets/UThematicUiRadialSlider.h"
 
+#include <CommonUITypes.h>
+#include <ICommonInputModule.h>
+#include <Input/CommonUIInputTypes.h>
+
 #include "Blueprint/WidgetLayoutLibrary.h"
 #include "Components/RadialSlider.h"
 #include "Components/Image.h"
@@ -10,6 +14,7 @@
 #include "Components/TextBlock.h"
 
 #include "Sound/SoundBase.h"
+#include "ThematicModule/ThematicUiSettings.h"
 
 const float UUThematicUiRadialSlider::GetCurrentValue() const
 {
@@ -450,6 +455,55 @@ FReply UUThematicUiRadialSlider::NativeOnFocusReceived(const FGeometry& InGeomet
 		return FReply::Handled().SetUserFocus(RadialSlider->TakeWidget(), InFocusEvent.GetCause());
 	}
 	return Super::NativeOnFocusReceived(InGeometry, InFocusEvent);
+}
+
+void UUThematicUiRadialSlider::BindTriggeringInputActionToClick()
+{
+	if (CommonUI::IsEnhancedInputSupportEnabled() && TriggeringEnhancedInputAction)
+	{
+		FBindUIActionArgs BindArgs(TriggeringEnhancedInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerFocus));
+		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleControllerFocus);
+		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleControllerFocus);
+		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleControllerFocus);
+		BindArgs.bIsPersistent = bIsPersistentBinding;
+		BindArgs.InputMode = OverrideInputMode;
+
+		TriggerBindingHandles.Add(RegisterUIActionBinding(BindArgs));
+	}
+	
+	
+	
+	FDataTableRowHandle defaultTriggerAction = ICommonInputModule::Get().GetSettings().GetDefaultClickAction();
+	UInputAction* defaultTriggerInputAction = FThematicUiModule::Get().GetThematicUiSettings()->GetDefaultClickInputAction();
+	
+	if (defaultTriggerInputAction && ICommonInputModule::Get().GetSettings().GetEnableEnhancedInputSupport())
+	{
+		FThematicUiModule::BindMappingContext(this);
+	
+		FBindUIActionArgs BindArgs(defaultTriggerInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerFocus));
+		
+		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleControllerFocus);
+		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleControllerFocus);
+		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleControllerFocus);
+		BindArgs.bIsPersistent = bIsPersistentBinding;
+		BindArgs.InputMode = OverrideInputMode;
+		BindArgs.bIsPersistent = true;
+
+		TriggerBindingHandles.Add(RegisterUIActionBinding(BindArgs));
+	}
+	else if (!defaultTriggerAction.IsNull())
+	{
+		FBindUIActionArgs BindArgs(defaultTriggerAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerFocus));
+		
+		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleControllerFocus);
+		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleControllerFocus);
+		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleControllerFocus);
+		BindArgs.bIsPersistent = bIsPersistentBinding;
+		BindArgs.InputMode = OverrideInputMode;
+		BindArgs.bIsPersistent = true;
+
+		TriggerBindingHandles.Add(RegisterUIActionBinding(BindArgs));
+	}
 }
 
 void UUThematicUiRadialSlider::HandleFloatValueChanged(const float NewValue)

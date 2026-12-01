@@ -82,7 +82,12 @@ class THEMATICUI_API UUThematicUiSlider : public UThematicUiInteractable
 	
 	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess, BindWidget))
 	TObjectPtr<class USlider> Slider;
-
+	
+	UPROPERTY()
+	FWidgetNavigationData DefaultLeftNavigationData;
+	
+	UPROPERTY()
+	FWidgetNavigationData DefaultRightNavigationData;
 	
 // Class Functions
 	public:
@@ -150,9 +155,18 @@ class THEMATICUI_API UUThematicUiSlider : public UThematicUiInteractable
 	
 	UFUNCTION()
 	void HandleControllerUnFocused();
+	
+	UFUNCTION()
+	void HandleControllerToggled();
+	
+	UFUNCTION()
+	UWidget* HandleAddSliderValue(EUINavigation NavigationDirection);
+	
+	UFUNCTION()
+	UWidget* HandleSubtractSliderValue(EUINavigation NavigationDirection);
 
 	private:
-
+	void ResetDefaultNavigation();
 
 // Virtual Functions
 	public:
@@ -169,7 +183,9 @@ class THEMATICUI_API UUThematicUiSlider : public UThematicUiInteractable
 	
 	virtual FReply NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent) override;
 
+	virtual void BindTriggeringInputActionToClick() override;
+	
+	
 	private:
-
 
 };
