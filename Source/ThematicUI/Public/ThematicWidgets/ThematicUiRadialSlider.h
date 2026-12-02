@@ -51,7 +51,7 @@
 		float StepAmount = 0.1f;
 		
 		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
-		FVector2D StartAndEndAngles = {30.0f, 150.0f};
+		FVector2D StartAndEndAngles = {30.0f, 330.0f};
 		
 		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
 		float BarThickness = 5.0f;
@@ -66,7 +66,7 @@
 		FSlateBrush ThumbImage;
 		
 		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
-		FSlateColor SliderHandleColor;
+		FSlateColor SliderHandleColor = FSlateColor(FLinearColor::Black);
 		
 		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
 		float RadialSliderPadding = 0.0f;
@@ -84,7 +84,7 @@
 		FText Text = FText::FromString("RadialSlider");
 		
 		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text")
-		bool bAlwaysDisplayValue;
+		bool bAlwaysDisplayValue = false;
 		
 		/* X = Left Padding, Y = Top Padding, Z = Right Padding, W = Bottom Padding */
 		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text")
@@ -272,7 +272,7 @@ class THEMATICUI_API UThematicUiRadialSlider : public UThematicUiInteractable
 	
 	virtual bool Initialize() override;
 	
-	virtual void SetThemeNormal() override;
+	virtual void SetThemeDefault() override;
 	
 	virtual void SetThemeHovered() override;
 	

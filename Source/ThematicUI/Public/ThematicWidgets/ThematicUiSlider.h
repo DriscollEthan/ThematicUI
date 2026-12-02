@@ -188,7 +188,7 @@ class THEMATICUI_API UThematicUiSlider : public UThematicUiInteractable
 	
 	virtual bool Initialize() override;
 	
-	virtual void SetThemeNormal() override;
+	virtual void SetThemeDefault() override;
 	
 	virtual void SetThemeHovered() override;
 	

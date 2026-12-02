@@ -59,6 +59,22 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
 	protected:
 	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi", meta = (MultiLine = "true"))
 	FText Text = FText::FromString("Button");
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
+	TEnumAsByte<EButtonPressMethod::Type> PressMethod = EButtonPressMethod::ButtonPress;
+	
+	/** The type of mouse action required by the user to trigger the button's 'Click' */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
+	TEnumAsByte<EButtonClickMethod::Type> ClickMethod = EButtonClickMethod::DownAndUp;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
+	TEnumAsByte<EButtonTouchMethod::Type> TouchMethod = EButtonTouchMethod::DownAndUp;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
+	bool bInteractionEnabled = true;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
+	bool bButtonEnabled = true;
 
 	private:
 	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
@@ -90,7 +106,7 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
 	public:
 	virtual bool Initialize() override;
 	
-	virtual void SetThemeNormal() override;
+	virtual void SetThemeDefault() override;
 	
 	virtual void SetThemeHovered() override;
 	

@@ -94,7 +94,7 @@ class THEMATICUI_API UThematicUiTextBlock : public UThematicUiInteractable
 	public:
 	virtual bool Initialize() override;
 	
-	virtual void SetThemeNormal() override;
+	virtual void SetThemeDefault() override;
 	
 	virtual void SetThemeHovered() override;
 	

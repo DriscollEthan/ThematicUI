@@ -142,7 +142,7 @@ void UThematicUiRadialSlider::SetThumbImage(const FSlateBrush& NewThumbImage)
 	if (RadialSlider)
 	{
 		FSlateBrush ThumbBrush = GetThumbImage();
-		ThumbBrush.TintColor = ThumbBrush.TintColor.GetSpecifiedColor() * ActualThemeData.NormalTheme.Image.TintColor.GetSpecifiedColor();
+		ThumbBrush.TintColor = ThumbBrush.TintColor.GetSpecifiedColor() * GetActualThemeData().DefaultTheme.Image.TintColor.GetSpecifiedColor();
 		RadialSlider->WidgetStyle.NormalThumbImage = ThumbBrush;
 		RadialSlider->WidgetStyle.HoveredThumbImage = ThumbBrush;
 	}
@@ -320,7 +320,7 @@ void UThematicUiRadialSlider::HandleFloatValueChanged(const float NewValue)
 void UThematicUiRadialSlider::HandleControllerFocus()
 {
 	SetThemePressed();
-	if (USoundBase* SoundBase = Cast<USoundBase>(ActualThemeData.PressedTheme.Sound.GetResourceObject()))
+	if (USoundBase* SoundBase = Cast<USoundBase>(GetActualThemeData().PressedTheme.Sound.GetResourceObject()))
 		PlaySound(SoundBase);
 }
 
@@ -462,32 +462,34 @@ bool UThematicUiRadialSlider::Initialize()
 	return bInitializedThisCall;
 }
 
-void UThematicUiRadialSlider::SetThemeNormal()
+void UThematicUiRadialSlider::SetThemeDefault()
 {
-	Super::SetThemeNormal();
+	Super::SetThemeDefault();
 	
 	if (RadialSlider && Image && TextBlock)
 	{
 		// Set Slider Theme
 		FSlateBrush ThumbBrush = GetThumbImage();
-		ThumbBrush.TintColor = ThumbBrush.TintColor.GetSpecifiedColor() * ActualThemeData.NormalTheme.Image.TintColor.GetSpecifiedColor();
+		ThumbBrush.TintColor = ThumbBrush.TintColor.GetSpecifiedColor() * GetActualThemeData().DefaultTheme.Image.TintColor.GetSpecifiedColor();
 		RadialSlider->WidgetStyle.NormalThumbImage = ThumbBrush;
 		RadialSlider->WidgetStyle.HoveredThumbImage = ThumbBrush;
-		RadialSlider->SetSliderProgressColor(ActualThemeData.NormalTheme.FillColor);
+		RadialSlider->SetSliderProgressColor(GetActualThemeData().DefaultTheme.FillColor);
 		RadialSlider->SetSliderBarColor(GetSliderHandleColor().GetSpecifiedColor());
 		
 		// Set Image Theme
-		FSlateBrush ImageBrush = ActualThemeData.NormalTheme.Image;
+		FSlateBrush ImageBrush = GetActualThemeData().DefaultTheme.Image;
 		ImageBrush.OutlineSettings.RoundingType = ESlateBrushRoundingType::HalfHeightRadius;
 		Image->SetBrush(ImageBrush);
 		
 		// Set TextBlock Theme
-		TextBlock->SetFont(ActualThemeData.NormalTheme.TextFont);
-		TextBlock->SetColorAndOpacity(ActualThemeData.NormalTheme.TextColor);
+		FSlateFontInfo FontInfo = GetActualThemeData().DefaultTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().DefaultTheme.TextColor);
 	}
 	else
 	{
-		UE_LOGFMT(LogThematicUI, Error, "UThematicUiRadialSlider::SetThemeNormal : UThematicUiRadialSlider::RadialSlider == nullptr || UThematicUiRadialSlider::Image == nullptr || UThematicUiRadialSlider::TextBlock == nullptr");
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiRadialSlider::SetThemeDefault : UThematicUiRadialSlider::RadialSlider == nullptr || UThematicUiRadialSlider::Image == nullptr || UThematicUiRadialSlider::TextBlock == nullptr");
 	}
 }
 
@@ -499,20 +501,22 @@ void UThematicUiRadialSlider::SetThemeHovered()
 	{
 		// Set Slider Theme
 		FSlateBrush ThumbBrush = GetThumbImage();
-		ThumbBrush.TintColor = ThumbBrush.TintColor.GetSpecifiedColor() * ActualThemeData.HoveredTheme.Image.TintColor.GetSpecifiedColor();
+		ThumbBrush.TintColor = ThumbBrush.TintColor.GetSpecifiedColor() * GetActualThemeData().HoveredTheme.Image.TintColor.GetSpecifiedColor();
 		RadialSlider->WidgetStyle.NormalThumbImage = ThumbBrush;
 		RadialSlider->WidgetStyle.HoveredThumbImage = ThumbBrush;
-		RadialSlider->SetSliderProgressColor(ActualThemeData.HoveredTheme.FillColor);
-		RadialSlider->SetSliderBarColor(ActualThemeData.HoveredTheme.Image.TintColor.GetSpecifiedColor());
+		RadialSlider->SetSliderProgressColor(GetActualThemeData().HoveredTheme.FillColor);
+		RadialSlider->SetSliderBarColor(GetActualThemeData().HoveredTheme.Image.TintColor.GetSpecifiedColor());
 		
 		// Set Image Theme
-		FSlateBrush ImageBrush = ActualThemeData.HoveredTheme.Image;
+		FSlateBrush ImageBrush = GetActualThemeData().HoveredTheme.Image;
 		ImageBrush.OutlineSettings.RoundingType = ESlateBrushRoundingType::HalfHeightRadius;
 		Image->SetBrush(ImageBrush);
 		
 		// Set TextBlock Theme
-		TextBlock->SetFont(ActualThemeData.HoveredTheme.TextFont);
-		TextBlock->SetColorAndOpacity(ActualThemeData.HoveredTheme.TextColor);
+		FSlateFontInfo FontInfo = GetActualThemeData().HoveredTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().HoveredTheme.TextColor);
 	}
 	else
 	{
@@ -528,20 +532,22 @@ void UThematicUiRadialSlider::SetThemePressed()
 	{
 		// Set Slider Theme
 		FSlateBrush ThumbBrush = GetThumbImage();
-		ThumbBrush.TintColor = ThumbBrush.TintColor.GetSpecifiedColor() * ActualThemeData.PressedTheme.Image.TintColor.GetSpecifiedColor();
+		ThumbBrush.TintColor = ThumbBrush.TintColor.GetSpecifiedColor() * GetActualThemeData().PressedTheme.Image.TintColor.GetSpecifiedColor();
 		RadialSlider->WidgetStyle.NormalThumbImage = ThumbBrush;
 		RadialSlider->WidgetStyle.HoveredThumbImage = ThumbBrush;
-		RadialSlider->SetSliderProgressColor(ActualThemeData.PressedTheme.FillColor);
-		RadialSlider->SetSliderBarColor(ActualThemeData.PressedTheme.Image.TintColor.GetSpecifiedColor());
+		RadialSlider->SetSliderProgressColor(GetActualThemeData().PressedTheme.FillColor);
+		RadialSlider->SetSliderBarColor(GetActualThemeData().PressedTheme.Image.TintColor.GetSpecifiedColor());
 		
 		// Set Image Theme
-		FSlateBrush ImageBrush = ActualThemeData.PressedTheme.Image;
+		FSlateBrush ImageBrush = GetActualThemeData().PressedTheme.Image;
 		ImageBrush.OutlineSettings.RoundingType = ESlateBrushRoundingType::HalfHeightRadius;
 		Image->SetBrush(ImageBrush);
 		
 		// Set TextBlock Theme
-		TextBlock->SetFont(ActualThemeData.PressedTheme.TextFont);
-		TextBlock->SetColorAndOpacity(ActualThemeData.PressedTheme.TextColor);
+		FSlateFontInfo FontInfo = GetActualThemeData().PressedTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().PressedTheme.TextColor);
 	}
 	else
 	{

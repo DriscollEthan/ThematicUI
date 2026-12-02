@@ -133,17 +133,17 @@ UThematicUiDropDownMenu::UThematicUiDropDownMenu()
 	}
 }
 
-void UThematicUiDropDownMenu::SetThemeNormal()
+void UThematicUiDropDownMenu::SetThemeDefault()
 {
-	Super::SetThemeNormal();
+	Super::SetThemeDefault();
 	
 	if (DropDownButton)
 	{
-		DropDownButton->SetThemeNormal();
+		DropDownButton->SetThemeDefault();
 	}
 	else
 	{
-		UE_LOGFMT(LogThematicUI, Error, "UThematicUiDropDownMenu::SetThemeNormal : UThematicUiDropDownMenu::DropDownButton == nullptr");
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiDropDownMenu::SetThemeDefault : UThematicUiDropDownMenu::DropDownButton == nullptr");
 	}
 }
 
@@ -210,7 +210,7 @@ void UThematicUiDropDownMenu::NativePreConstruct()
 	if (DropDownButton)
 	{
 		DropDownButton->SetPrimaryWidgetData(GetPrimaryWidgetData());
-		DropDownButton->SetThemeNormal();
+		DropDownButton->SetThemeDefault();
 		
 		if (Options.IsValidIndex(0))
 		{
@@ -224,7 +224,7 @@ void UThematicUiDropDownMenu::NativePreConstruct()
 		
 		if (UOverlaySlot* OverlaySlot = UWidgetLayoutLibrary::SlotAsOverlaySlot(DropDownArrowImage))
 		{
-			OverlaySlot->SetPadding(FMargin(0.0f, 0.0f, ActualThemeData.NormalTheme.Image.OutlineSettings.Width + 2.0f, 0.0f));
+			OverlaySlot->SetPadding(FMargin(0.0f, 0.0f, GetActualThemeData().DefaultTheme.Image.OutlineSettings.Width + 2.0f, 0.0f));
 		}
 	}
 }

@@ -35,6 +35,45 @@ const FThematicUiThemeData& UThematicUiInteractable::GetActualThemeData() const
 	return ActualThemeData;
 }
 
+float UThematicUiInteractable::GetActualFontSize() const
+{
+	switch (CurrentTheme)
+	{
+		case ETuiCurrentTheme::Default:
+			return (GetActualThemeData().DefaultTheme.FontSizeOverride.UseTextFontDataFontSize) ? GetActualThemeData().DefaultTheme.TextFont.Size : GetActualThemeData().DefaultTheme.FontSizeOverride.FontSize;
+			
+		case ETuiCurrentTheme::Hovered:
+			return (GetActualThemeData().HoveredTheme.FontSizeOverride.UseTextFontDataFontSize) ? GetActualThemeData().HoveredTheme.TextFont.Size : GetActualThemeData().HoveredTheme.FontSizeOverride.FontSize;
+		
+		case ETuiCurrentTheme::Pressed:
+			return (GetActualThemeData().PressedTheme.FontSizeOverride.UseTextFontDataFontSize) ? GetActualThemeData().PressedTheme.TextFont.Size : GetActualThemeData().PressedTheme.FontSizeOverride.FontSize;
+	}
+	
+	return 0;
+}
+
+void UThematicUiInteractable::SetOverrideFontSize(float NewFontSize, ETuiCurrentTheme ThemeToChange)
+{
+	switch (ThemeToChange)
+	{
+		case ETuiCurrentTheme::Default:
+			ActualThemeData.DefaultTheme.FontSizeOverride.UseTextFontDataFontSize = NewFontSize > 0;
+			ActualThemeData.DefaultTheme.FontSizeOverride.FontSize = NewFontSize;
+			SetThemeDefault();
+			break;
+		case ETuiCurrentTheme::Hovered:
+			ActualThemeData.HoveredTheme.FontSizeOverride.UseTextFontDataFontSize = NewFontSize > 0;
+			ActualThemeData.HoveredTheme.FontSizeOverride.FontSize = NewFontSize;
+			SetThemeHovered();
+			break;
+		case ETuiCurrentTheme::Pressed:
+			ActualThemeData.PressedTheme.FontSizeOverride.UseTextFontDataFontSize = NewFontSize > 0;
+			ActualThemeData.PressedTheme.FontSizeOverride.FontSize = NewFontSize;
+			SetThemePressed();
+			break;
+	}
+}
+
 
 UThematicUiThemeDataAsset* UThematicUiInteractable::GetWidgetTheme() const
 {
@@ -69,7 +108,7 @@ void UThematicUiInteractable::NativeSetMinSizeBoxSize(const FVector2D& NewMinSiz
 {
 	if (SizeBox)
 	{
-		if (ShouldForceSizeBoxSizeToMinSize())
+		if (PrimaryWidgetData.ShouldForceSizeToSizeBoxSize)
 		{
 			SizeBox->SetWidthOverride(PrimaryWidgetData.MinSizeBoxSize.X);
 			SizeBox->SetHeightOverride(PrimaryWidgetData.MinSizeBoxSize.Y);
@@ -119,6 +158,31 @@ void UThematicUiInteractable::SetSizeBoxPressedSizeMultiplier(const FVector2D& N
 	if (CurrentTheme == ETuiCurrentTheme::Pressed)
 	{
 		NativeSetMinSizeBoxSize(GetMinSizeBoxSize() * GetSizeBoxPressedSizeMultiplier());
+	}
+}
+
+const bool UThematicUiInteractable::GetShouldForceSizeToSizeBoxSize()
+{
+	return PrimaryWidgetData.ShouldForceSizeToSizeBoxSize;
+}
+
+void UThematicUiInteractable::SetShouldForceSizeToSizeBoxSize(bool NewShouldForceSizeToSizeBoxSize)
+{
+	PrimaryWidgetData.ShouldForceSizeToSizeBoxSize = NewShouldForceSizeToSizeBoxSize;
+	
+	switch (CurrentTheme)
+	{
+		case ETuiCurrentTheme::Default:
+		SetMinSizeBoxSize(GetMinSizeBoxSize());
+		break;
+		
+		case ETuiCurrentTheme::Hovered:
+		SetMinSizeBoxSize(GetMinSizeBoxSize() * GetSizeBoxHoveredSizeMultiplier());
+		break;
+		
+		case ETuiCurrentTheme::Pressed:
+		SetMinSizeBoxSize(GetMinSizeBoxSize() * GetSizeBoxPressedSizeMultiplier());
+		break;
 	}
 }
 
@@ -176,7 +240,7 @@ bool UThematicUiInteractable::Initialize()
 	*/
 }
 
-void UThematicUiInteractable::SetThemeNormal()
+void UThematicUiInteractable::SetThemeDefault()
 {
 	UE_LOGFMT(LogThematicUI, Log, "{Name} is setting theme to normal settings", GetName());
 	
@@ -184,7 +248,7 @@ void UThematicUiInteractable::SetThemeNormal()
 	
 	SetMinSizeBoxSize(GetMinSizeBoxSize());
 	
-	OnTuiInteractableSetToNormalTheme.Broadcast(this);
+	OnTuiInteractableSetToDefaultTheme.Broadcast(this);
 }
 
 void UThematicUiInteractable::SetThemeHovered()
@@ -223,7 +287,7 @@ void UThematicUiInteractable::NativePreConstruct()
 	
 	CalculateAndSetActualWidgetThemeData();
 	
-	SetThemeNormal();
+	SetThemeDefault();
 }
 
 void UThematicUiInteractable::NativeConstruct()
@@ -252,7 +316,7 @@ void UThematicUiInteractable::NativeOnAddedToFocusPath(const FFocusEvent& InFocu
 	SetThemeHovered();
 	BindTriggeringInputActionToClick();
 	
-	if (USoundBase* SoundBase = Cast<USoundBase>(ActualThemeData.HoveredTheme.Sound.GetResourceObject()))
+	if (USoundBase* SoundBase = Cast<USoundBase>(GetActualThemeData().HoveredTheme.Sound.GetResourceObject()))
 	{
 		PlaySound(SoundBase);
 	}
@@ -262,10 +326,10 @@ void UThematicUiInteractable::NativeOnRemovedFromFocusPath(const FFocusEvent& In
 {
 	Super::NativeOnFocusLost(InFocusEvent);
 	
-	SetThemeNormal();
+	SetThemeDefault();
 	UnBindTriggeringInputActionToClick();
 	
-	if (USoundBase* SoundBase = Cast<USoundBase>(ActualThemeData.NormalTheme.Sound.GetResourceObject()))
+	if (USoundBase* SoundBase = Cast<USoundBase>(GetActualThemeData().DefaultTheme.Sound.GetResourceObject()))
 	{
 		PlaySound(SoundBase);
 	}

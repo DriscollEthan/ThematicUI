@@ -131,6 +131,4 @@ class THEMATICUI_API UThematicUiDropDownMenuSelection : public UThematicUiIntera
 	
 	private:
 	virtual bool ShouldSpawnSizeBoxAsRootWidget() override { return false; }
-	
-	virtual bool ShouldForceSizeBoxSizeToMinSize() override { return true; }
 };

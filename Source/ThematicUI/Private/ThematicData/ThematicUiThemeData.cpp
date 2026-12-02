@@ -70,14 +70,14 @@ const FThematicUIThemeDataOverride UThematicUiThemeDataAsset::GetThematicUITheme
 #if WITH_EDITOR
 EDataValidationResult UThematicUiThemeDataAsset::IsDataValid(class FDataValidationContext& Context) const
 {
-	if (ThematicUIThemeData.NormalTheme.TextFont.FontObject == nullptr)
+	if (ThematicUIThemeData.DefaultTheme.TextFont.FontObject == nullptr)
 	{
-		Context.AddError(FText::FromString(TEXT("ThematicUIThemeData.NormalTheme.TextFont.FontObject == NULL")));
+		Context.AddError(FText::FromString(TEXT("ThematicUIThemeData.DefaultTheme.TextFont.FontObject == NULL")));
 	}
 	
-	if (ThematicUIThemeDataOverride.NormalThemeOverride.TextFont.FontObject == nullptr && ParentThematicUIThemeDataAsset != nullptr)
+	if (ThematicUIThemeDataOverride.DefaultThemeOverride.TextFont.FontObject == nullptr && ParentThematicUIThemeDataAsset != nullptr)
 	{
-		Context.AddError(FText::FromString(TEXT("ThematicUIThemeDataOverride.NormalThemeOverride.TextFont.FontObject == NULL")));
+		Context.AddError(FText::FromString(TEXT("ThematicUIThemeDataOverride.DefaultThemeOverride.TextFont.FontObject == NULL")));
 	}
 
 	return Super::IsDataValid(Context);

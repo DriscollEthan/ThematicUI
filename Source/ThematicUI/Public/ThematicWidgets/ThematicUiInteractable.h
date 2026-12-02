@@ -38,7 +38,7 @@
 	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FTuiInteractableThemeChangedSignature, UThematicUiInteractable*, Interactable);
 	
 	// Helper Enums 
-	UENUM()
+	UENUM(BlueprintType)
 	enum class ETuiCurrentTheme : uint8
 	{  
 		Default,
@@ -67,11 +67,18 @@
 			
 			/* Size Box Multiplier When Hovered */
 			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
-			FVector2D MinSizeBoxHoveredSizeMultiplier = FVector2D(1.0f, 1.0f);
+			FVector2D MinSizeBoxHoveredSizeMultiplier = FVector2D(1.1f, 1.1f);
 			
 			/* Size Box Multiplier When Pressed */
 			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
-			FVector2D MinSizeBoxPressedSizeMultiplier = FVector2D(1.0f, 1.0f);
+			FVector2D MinSizeBoxPressedSizeMultiplier = FVector2D(1.25f, 1.25f);
+			
+			/* 
+			 * Turning this on makes it so that the desired size, and auto size of this widget is ALWAYS the variable "MinSizeBoxSize"
+			 * This should ONLY be turned on for very specific cases where you ALWAYS need a widget to retain a specific pixel size, no matter what.
+			 */
+			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
+			bool ShouldForceSizeToSizeBoxSize = false;
 	};
 
 
@@ -86,7 +93,7 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 // Variables 
 	public:
 	UPROPERTY(BlueprintAssignable, Category = "ThematicUi|Events")
-	FTuiInteractableThemeChangedSignature OnTuiInteractableSetToNormalTheme;
+	FTuiInteractableThemeChangedSignature OnTuiInteractableSetToDefaultTheme;
 
 	UPROPERTY(BlueprintAssignable, Category = "ThematicUi|Events")
 	FTuiInteractableThemeChangedSignature OnTuiInteractableSetToHoveredTheme;
@@ -102,25 +109,6 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	/* Actual Widget Theme Data */
 	UPROPERTY(BlueprintReadOnly, Getter, Category = "ThematicUi")
 	FThematicUiThemeData ActualThemeData;
-	
-	UPROPERTY(EditAnywhere, Category = "ThematicUi|Subclass", meta = (DeprecatedProperty, DeprecationMessage="TUI DEPCRECATED PROPERTY"))
-	TSubclassOf<UThematicUiInteractable> BlueprintVerisionSubclass;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
-	TEnumAsByte<EButtonPressMethod::Type> PressMethod = EButtonPressMethod::ButtonPress;
-	
-	/** The type of mouse action required by the user to trigger the button's 'Click' */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
-	TEnumAsByte<EButtonClickMethod::Type> ClickMethod = EButtonClickMethod::DownAndUp;
-
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
-	TEnumAsByte<EButtonTouchMethod::Type> TouchMethod = EButtonTouchMethod::DownAndUp;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
-	bool bButtonEnabled = true;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
-	bool bInteractionEnabled = true;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
 	bool bIsPersistentBinding = true;
@@ -147,7 +135,6 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	private:
 	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess))
 	TObjectPtr<USizeBox> SizeBox;
-
 	
 // Class Functions
 	public:
@@ -172,6 +159,12 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void SetWidgetThemeOverrideData(FThematicUIThemeDataOverride NewWidgetThemeOverrideData);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		float GetActualFontSize() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetOverrideFontSize(float NewFontSize, ETuiCurrentTheme ThemeToChange);
 
 		// Returns Normal MinSizeBoxSize
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
@@ -194,6 +187,12 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void SetSizeBoxPressedSizeMultiplier(const FVector2D& NewSizeBoxPressedSizeMultiplier);
 		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const bool GetShouldForceSizeToSizeBoxSize();
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetShouldForceSizeToSizeBoxSize(bool NewShouldForceSizeToSizeBoxSize);
+		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void CalculateAndSetActualWidgetThemeData();
 
@@ -212,7 +211,7 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	virtual bool Initialize() override;
 	
 	UFUNCTION(BlueprintCallable, CallInEditor, Category = "ThematicUi")
-	virtual void SetThemeNormal();
+	virtual void SetThemeDefault();
 	
 	UFUNCTION(BlueprintCallable, CallInEditor, Category = "ThematicUi")
 	virtual void SetThemeHovered();
@@ -225,7 +224,7 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 
 	protected:
 	/**
-	 * NativePreConstruct is to set active theme to NormalTheme and Calculate Actual Theme Data
+	 * NativePreConstruct is to set active theme to DefaultTheme and Calculate Actual Theme Data
 	 */
 	virtual void NativePreConstruct() override;
 
@@ -257,7 +256,4 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	
 	private:
 	virtual bool ShouldSpawnSizeBoxAsRootWidget() { return true; }
-
-	UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters", meta = (AllowPrivateAccess))
-	virtual bool ShouldForceSizeBoxSizeToMinSize() { return false; }
 };

@@ -86,8 +86,8 @@ void UThematicUiTextBlock::NativePreConstruct()
 	
 	
 	// Turn off Sounds and then Recalculate the Theme Data.
-	PrimaryWidgetData.WidgetThemeOverrideData.NormalThemeOverride.bOverrideSound = true;
-	PrimaryWidgetData.WidgetThemeOverrideData.NormalThemeOverride.Sound = FSlateSound();
+	PrimaryWidgetData.WidgetThemeOverrideData.DefaultThemeOverride.bOverrideSound = true;
+	PrimaryWidgetData.WidgetThemeOverrideData.DefaultThemeOverride.Sound = FSlateSound();
 	
 	PrimaryWidgetData.WidgetThemeOverrideData.HoveredThemeOverride.bOverrideSound = true;
 	PrimaryWidgetData.WidgetThemeOverrideData.HoveredThemeOverride.Sound = FSlateSound();
@@ -103,19 +103,21 @@ void UThematicUiTextBlock::NativeConstruct()
 	Super::NativeConstruct();
 }
 
-void UThematicUiTextBlock::SetThemeNormal()
+void UThematicUiTextBlock::SetThemeDefault()
 {
-	Super::SetThemeNormal();
+	Super::SetThemeDefault();
 	
 	if (Border && TextBlock)
 	{
-		Border->SetBrush(ActualThemeData.NormalTheme.Image);
-		TextBlock->SetFont(ActualThemeData.NormalTheme.TextFont);
-		TextBlock->SetColorAndOpacity(ActualThemeData.NormalTheme.TextColor);
+		Border->SetBrush(GetActualThemeData().DefaultTheme.Image);
+		FSlateFontInfo FontInfo = GetActualThemeData().DefaultTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().DefaultTheme.TextColor);
 	}
 	else
 	{
-		UE_LOGFMT(LogThematicUI, Error, "UThematicUiTextBlock::SetThemeNormal : UThematicUiTextBlock::Border == nullptr || UThematicUiTextBlock::TextBlock == nullptr");
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiTextBlock::SetThemeDefault : UThematicUiTextBlock::Border == nullptr || UThematicUiTextBlock::TextBlock == nullptr");
 	}
 }
 
@@ -125,8 +127,11 @@ void UThematicUiTextBlock::SetThemeHovered()
 	
 	if (Border && TextBlock)
 	{
-		Border->SetBrush(ActualThemeData.NormalTheme.Image);
-		TextBlock->SetFont(ActualThemeData.NormalTheme.TextFont);
+		Border->SetBrush(GetActualThemeData().DefaultTheme.Image);
+		FSlateFontInfo FontInfo = GetActualThemeData().DefaultTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().DefaultTheme.TextColor);
 	}
 	else
 	{
@@ -140,8 +145,11 @@ void UThematicUiTextBlock::SetThemePressed()
 	
 	if (Border && TextBlock)
 	{
-		Border->SetBrush(ActualThemeData.NormalTheme.Image);
-		TextBlock->SetFont(ActualThemeData.NormalTheme.TextFont);
+		Border->SetBrush(GetActualThemeData().DefaultTheme.Image);
+		FSlateFontInfo FontInfo = GetActualThemeData().DefaultTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().DefaultTheme.TextColor);
 	}
 	else
 	{

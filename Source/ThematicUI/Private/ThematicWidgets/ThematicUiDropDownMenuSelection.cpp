@@ -157,6 +157,7 @@ void UThematicUiDropDownMenuSelection::UpdatePosition()
 
 bool UThematicUiDropDownMenuSelection::Initialize()
 {
+
 	const bool bInitializedThisCall = Super::Initialize();
 
 	if (bInitializedThisCall)
@@ -204,6 +205,8 @@ void UThematicUiDropDownMenuSelection::NativeCreated(UThematicUiDropDownMenu* Ow
 	Options = OptionsArray;
 	
 	SelectionMenuData = NewData;
+	
+	SelectionMenuData.SelectionMenuWidgetThemeData.ShouldForceSizeToSizeBoxSize = true;
 	
 	SetPrimaryWidgetData(SelectionMenuData.SelectionMenuWidgetThemeData);
 	

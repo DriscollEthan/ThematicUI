@@ -60,9 +60,9 @@ FReply UThematicUiButton::NativeOnFocusReceived(const FGeometry& InGeometry, con
 	return Super::NativeOnFocusReceived(InGeometry, InFocusEvent);
 }
 
-void UThematicUiButton::SetThemeNormal()
+void UThematicUiButton::SetThemeDefault()
 {
-	Super::SetThemeNormal();
+	Super::SetThemeDefault();
 	
 	if (CommonButton && TextBlock) [[likely]]
 	{
@@ -72,24 +72,26 @@ void UThematicUiButton::SetThemeNormal()
 		FButtonStyle Style;
 
 		// Set Image Settings / SlateBrush
-		Style.SetNormal(ActualThemeData.NormalTheme.Image);
-		Style.SetHovered(ActualThemeData.NormalTheme.Image);
-		Style.SetPressed(ActualThemeData.NormalTheme.Image);
+		Style.SetNormal(GetActualThemeData().DefaultTheme.Image);
+		Style.SetHovered(GetActualThemeData().DefaultTheme.Image);
+		Style.SetPressed(GetActualThemeData().DefaultTheme.Image);
 	
 		// Set Sounds
-		Style.SetHoveredSound(ActualThemeData.HoveredTheme.Sound);
-		Style.SetPressedSound(ActualThemeData.PressedTheme.Sound);
+		Style.SetHoveredSound(GetActualThemeData().HoveredTheme.Sound);
+		Style.SetPressedSound(GetActualThemeData().PressedTheme.Sound);
 	
 		// Set Button Style
 		CommonButton->SetStyle(Style);
 	
 		//Set Text Style
-		TextBlock->SetFont(ActualThemeData.NormalTheme.TextFont);
-		TextBlock->SetColorAndOpacity(ActualThemeData.NormalTheme.TextColor);
+		FSlateFontInfo FontInfo = GetActualThemeData().DefaultTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().DefaultTheme.TextColor);
 	}
 	else
 	{
-		UE_LOGFMT(LogThematicUI, Error, "UThematicUiButton::SetThemeNormal : UThematicUiButton::Button == nullptr || UThematicUiButton::TextBlock == nullptr");
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiButton::SetThemeDefault : UThematicUiButton::Button == nullptr || UThematicUiButton::TextBlock == nullptr");
 	}
 }
 
@@ -105,24 +107,26 @@ void UThematicUiButton::SetThemeHovered()
 		FButtonStyle Style;
 
 		// Set Image Settings / SlateBrush
-		Style.SetNormal(ActualThemeData.HoveredTheme.Image);
-		Style.SetHovered(ActualThemeData.HoveredTheme.Image);
-		Style.SetPressed(ActualThemeData.HoveredTheme.Image);
+		Style.SetNormal(GetActualThemeData().HoveredTheme.Image);
+		Style.SetHovered(GetActualThemeData().HoveredTheme.Image);
+		Style.SetPressed(GetActualThemeData().HoveredTheme.Image);
 	
 		// Set Sounds
-		Style.SetHoveredSound(ActualThemeData.HoveredTheme.Sound);
-		Style.SetPressedSound(ActualThemeData.PressedTheme.Sound);
+		Style.SetHoveredSound(GetActualThemeData().HoveredTheme.Sound);
+		Style.SetPressedSound(GetActualThemeData().PressedTheme.Sound);
 	
 		// Set Button Style
 		CommonButton->SetStyle(Style);
 	
 		//Set Text Style
-		TextBlock->SetColorAndOpacity(ActualThemeData.HoveredTheme.TextColor);
-		TextBlock->SetFont(ActualThemeData.HoveredTheme.TextFont);
+		FSlateFontInfo FontInfo = GetActualThemeData().HoveredTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().HoveredTheme.TextColor);
 	}
 	else
 	{
-		UE_LOGFMT(LogThematicUI, Error, "UThematicUiButton::SetThemeNormal : UThematicUiButton::Button == nullptr || UThematicUiButton::TextBlock == nullptr");
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiButton::SetThemeDefault : UThematicUiButton::Button == nullptr || UThematicUiButton::TextBlock == nullptr");
 	}
 }
 
@@ -136,24 +140,26 @@ void UThematicUiButton::SetThemePressed()
 		FButtonStyle Style;
 
 		// Set Image Settings / SlateBrush
-		Style.SetNormal(ActualThemeData.PressedTheme.Image);
-		Style.SetHovered(ActualThemeData.PressedTheme.Image);
-		Style.SetPressed(ActualThemeData.PressedTheme.Image);
+		Style.SetNormal(GetActualThemeData().PressedTheme.Image);
+		Style.SetHovered(GetActualThemeData().PressedTheme.Image);
+		Style.SetPressed(GetActualThemeData().PressedTheme.Image);
 	
 		// Set Sounds
-		Style.SetHoveredSound(ActualThemeData.HoveredTheme.Sound);
-		Style.SetPressedSound(ActualThemeData.PressedTheme.Sound);
+		Style.SetHoveredSound(GetActualThemeData().HoveredTheme.Sound);
+		Style.SetPressedSound(GetActualThemeData().PressedTheme.Sound);
 	
 		// Set Button Style
 		CommonButton->SetStyle(Style);
 	
 		//Set Text Style
-		TextBlock->SetColorAndOpacity(ActualThemeData.PressedTheme.TextColor);
-		TextBlock->SetFont(ActualThemeData.PressedTheme.TextFont);
+		FSlateFontInfo FontInfo = GetActualThemeData().PressedTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().PressedTheme.TextColor);
 	}
 	else
 	{
-		UE_LOGFMT(LogThematicUI, Error, "UThematicUiButton::SetThemeNormal : UThematicUiButton::Button == nullptr || UThematicUiButton::TextBlock == nullptr");
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiButton::SetThemeDefault : UThematicUiButton::Button == nullptr || UThematicUiButton::TextBlock == nullptr");
 	}
 }
 

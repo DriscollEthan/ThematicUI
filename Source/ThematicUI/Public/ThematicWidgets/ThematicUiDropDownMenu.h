@@ -62,19 +62,19 @@
 		FVector2D SelectionMenuSize = FVector2D(250.0f, 100.0f);
 		
 		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData")
-		FVector2D SelectionMenuRelativePosition = FVector2D(0.0f, 0.0f);
+		FVector2D SelectionMenuRelativePosition = FVector2D(0.0f, 50.0f);
 		
 		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "SelectionMenuData")
 		float DelayUntilSelectionMenuDisappearsWithoutUserFocus = 1.0f;
 		
 		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData")
-		FMargin SelectionMenuOptionsPadding = FMargin();
+		FMargin SelectionMenuOptionsPadding = FMargin(0, 5);
 		
 		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData")
 		ESelectionMenuBackground SelectionMenuBackground = ESelectionMenuBackground::None;
 		
 		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData", meta = (EditCondition = "SelectionMenuBackground == ESelectionMenuBackground::Image", EditConditionHides))
-		FSlateBrush BackgroundImageBrush = FSlateBrush();
+		FSlateBrush BackgroundImageBrush;
 		
 		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData", meta = (EditCondition = "SelectionMenuBackground == ESelectionMenuBackground::BackgroundBlur", EditConditionHides))
 		float BackgroundBlurStrength = 50.0f;
@@ -173,7 +173,7 @@ class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiInteractable
 	
 	virtual bool Initialize() override;
 	
-	virtual void SetThemeNormal() override;
+	virtual void SetThemeDefault() override;
 	
 	virtual void SetThemeHovered() override;
 	

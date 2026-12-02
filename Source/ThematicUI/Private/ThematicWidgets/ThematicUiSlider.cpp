@@ -178,7 +178,7 @@ void UThematicUiSlider::HandleFloatValueChanged(const float NewValue)
 void UThematicUiSlider::HandleControllerFocus()
 {
 	SetThemePressed();
-	if (USoundBase* SoundBase = Cast<USoundBase>(ActualThemeData.PressedTheme.Sound.GetResourceObject()))
+	if (USoundBase* SoundBase = Cast<USoundBase>(GetActualThemeData().PressedTheme.Sound.GetResourceObject()))
 		PlaySound(SoundBase);
 }
 
@@ -321,9 +321,9 @@ bool UThematicUiSlider::Initialize()
 	return bInitializedThisCall;
 }
 
-void UThematicUiSlider::SetThemeNormal()
+void UThematicUiSlider::SetThemeDefault()
 {
-	Super::SetThemeNormal();
+	Super::SetThemeDefault();
 	
 	if (Slider && ProgressBar && TextBlock)
 	{
@@ -331,16 +331,16 @@ void UThematicUiSlider::SetThemeNormal()
 		FSliderStyle SliderStyle;
 		
 		// Setup Bar Style
-		FSlateBrush BarBrush = ActualThemeData.NormalTheme.Image;
+		FSlateBrush BarBrush = GetActualThemeData().DefaultTheme.Image;
 		BarBrush.DrawAs = ESlateBrushDrawType::NoDrawType;
 		SliderStyle.SetNormalBarImage(BarBrush);
 		SliderStyle.SetHoveredBarImage(BarBrush);
 		
 		// Setup Thumb Style
-		FSlateBrush ThumbBrush = ActualThemeData.NormalTheme.Image;
+		FSlateBrush ThumbBrush = GetActualThemeData().DefaultTheme.Image;
 		ThumbBrush.ImageSize = GetThumbSize();
-		ThumbBrush.OutlineSettings.CornerRadii = ActualThemeData.NormalTheme.Image.OutlineSettings.CornerRadii / 3;
-		ThumbBrush.TintColor = ActualThemeData.NormalTheme.FillColor;
+		ThumbBrush.OutlineSettings.CornerRadii = GetActualThemeData().DefaultTheme.Image.OutlineSettings.CornerRadii / 3;
+		ThumbBrush.TintColor = GetActualThemeData().DefaultTheme.FillColor;
 		SliderStyle.SetNormalThumbImage(ThumbBrush);
 		SliderStyle.SetHoveredThumbImage(ThumbBrush);
 		
@@ -350,18 +350,20 @@ void UThematicUiSlider::SetThemeNormal()
 		FProgressBarStyle BarStyle;
 		
 		// Set BackgroundImage
-		BarStyle.SetBackgroundImage(ActualThemeData.NormalTheme.Image);
+		BarStyle.SetBackgroundImage(GetActualThemeData().DefaultTheme.Image);
 		
 		// Set FillImage
-		FSlateBrush FillBrush = ActualThemeData.NormalTheme.Image;
-		FillBrush.TintColor = ActualThemeData.NormalTheme.FillColor;
+		FSlateBrush FillBrush = GetActualThemeData().DefaultTheme.Image;
+		FillBrush.TintColor = GetActualThemeData().DefaultTheme.FillColor;
 		BarStyle.SetFillImage(FillBrush);
 		
 		ProgressBar->SetWidgetStyle(BarStyle);
 		
 		// Set TextBlock
-		TextBlock->SetFont(ActualThemeData.NormalTheme.TextFont);
-		TextBlock->SetColorAndOpacity(ActualThemeData.NormalTheme.TextColor);
+		FSlateFontInfo FontInfo = GetActualThemeData().DefaultTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().DefaultTheme.TextColor);
 		if (GetText().IsEmptyOrWhitespace() && !GetAlwaysShowValue())
 		{
 			TextBlock->SetVisibility(ESlateVisibility::Collapsed);
@@ -373,7 +375,7 @@ void UThematicUiSlider::SetThemeNormal()
 	}
 	else
 	{
-		UE_LOGFMT(LogThematicUI, Error, "UThematicUiSlider::SetThemeNormal : UThematicUiSlider::Slider == nullptr || UThematicUiSlider::ProgressBar == nullptr || UThematicUiSlider::TextBlock == nullptr");
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiSlider::SetThemeDefault : UThematicUiSlider::Slider == nullptr || UThematicUiSlider::ProgressBar == nullptr || UThematicUiSlider::TextBlock == nullptr");
 	}
 }
 
@@ -387,16 +389,16 @@ void UThematicUiSlider::SetThemeHovered()
 		FSliderStyle SliderStyle;
 		
 		// Setup Bar Style
-		FSlateBrush BarBrush = ActualThemeData.HoveredTheme.Image;
+		FSlateBrush BarBrush = GetActualThemeData().HoveredTheme.Image;
 		BarBrush.DrawAs = ESlateBrushDrawType::NoDrawType;
 		SliderStyle.SetNormalBarImage(BarBrush);
 		SliderStyle.SetHoveredBarImage(BarBrush);
 		
 		// Setup Thumb Style
-		FSlateBrush ThumbBrush = ActualThemeData.HoveredTheme.Image;
+		FSlateBrush ThumbBrush = GetActualThemeData().HoveredTheme.Image;
 		ThumbBrush.ImageSize = GetThumbSize();
-		ThumbBrush.OutlineSettings.CornerRadii = ActualThemeData.HoveredTheme.Image.OutlineSettings.CornerRadii / 3;
-		ThumbBrush.TintColor = ActualThemeData.HoveredTheme.FillColor;
+		ThumbBrush.OutlineSettings.CornerRadii = GetActualThemeData().HoveredTheme.Image.OutlineSettings.CornerRadii / 3;
+		ThumbBrush.TintColor = GetActualThemeData().HoveredTheme.FillColor;
 		SliderStyle.SetNormalThumbImage(ThumbBrush);
 		SliderStyle.SetHoveredThumbImage(ThumbBrush);
 		
@@ -406,18 +408,20 @@ void UThematicUiSlider::SetThemeHovered()
 		FProgressBarStyle BarStyle;
 		
 		// Set BackgroundImage
-		BarStyle.SetBackgroundImage(ActualThemeData.HoveredTheme.Image);
+		BarStyle.SetBackgroundImage(GetActualThemeData().HoveredTheme.Image);
 		
 		// Set FillImage
-		FSlateBrush FillBrush = ActualThemeData.HoveredTheme.Image;
-		FillBrush.TintColor = ActualThemeData.HoveredTheme.FillColor;
+		FSlateBrush FillBrush = GetActualThemeData().HoveredTheme.Image;
+		FillBrush.TintColor = GetActualThemeData().HoveredTheme.FillColor;
 		BarStyle.SetFillImage(FillBrush);
 		
 		ProgressBar->SetWidgetStyle(BarStyle);
 
 		// Set TextBlock
-		TextBlock->SetFont(ActualThemeData.HoveredTheme.TextFont);
-		TextBlock->SetColorAndOpacity(ActualThemeData.HoveredTheme.TextColor);
+		FSlateFontInfo FontInfo = GetActualThemeData().HoveredTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().HoveredTheme.TextColor);
 		if (GetText().IsEmptyOrWhitespace() && !GetAlwaysShowValue())
 		{
 			TextBlock->SetVisibility(ESlateVisibility::Collapsed);
@@ -443,16 +447,16 @@ void UThematicUiSlider::SetThemePressed()
 		FSliderStyle SliderStyle;
 		
 		// Setup Bar Style
-		FSlateBrush BarBrush = ActualThemeData.PressedTheme.Image;
+		FSlateBrush BarBrush = GetActualThemeData().PressedTheme.Image;
 		BarBrush.DrawAs = ESlateBrushDrawType::NoDrawType;
 		SliderStyle.SetNormalBarImage(BarBrush);
 		SliderStyle.SetHoveredBarImage(BarBrush);
 		
 		// Setup Thumb Style
-		FSlateBrush ThumbBrush = ActualThemeData.PressedTheme.Image;
+		FSlateBrush ThumbBrush = GetActualThemeData().PressedTheme.Image;
 		ThumbBrush.ImageSize = GetThumbSize();
-		ThumbBrush.OutlineSettings.CornerRadii = ActualThemeData.PressedTheme.Image.OutlineSettings.CornerRadii / 3;
-		ThumbBrush.TintColor = ActualThemeData.PressedTheme.FillColor;
+		ThumbBrush.OutlineSettings.CornerRadii = GetActualThemeData().PressedTheme.Image.OutlineSettings.CornerRadii / 3;
+		ThumbBrush.TintColor = GetActualThemeData().PressedTheme.FillColor;
 		SliderStyle.SetNormalThumbImage(ThumbBrush);
 		SliderStyle.SetHoveredThumbImage(ThumbBrush);
 		
@@ -462,18 +466,20 @@ void UThematicUiSlider::SetThemePressed()
 		FProgressBarStyle BarStyle;
 		
 		// Set BackgroundImage
-		BarStyle.SetBackgroundImage(ActualThemeData.PressedTheme.Image);
+		BarStyle.SetBackgroundImage(GetActualThemeData().PressedTheme.Image);
 		
 		// Set FillImage
-		FSlateBrush FillBrush = ActualThemeData.PressedTheme.Image;
-		FillBrush.TintColor = ActualThemeData.PressedTheme.FillColor;
+		FSlateBrush FillBrush = GetActualThemeData().PressedTheme.Image;
+		FillBrush.TintColor = GetActualThemeData().PressedTheme.FillColor;
 		BarStyle.SetFillImage(FillBrush);
 		
 		ProgressBar->SetWidgetStyle(BarStyle);
 		
 		// Set TextBlock
-		TextBlock->SetFont(ActualThemeData.PressedTheme.TextFont);
-		TextBlock->SetColorAndOpacity(ActualThemeData.PressedTheme.TextColor);
+		FSlateFontInfo FontInfo = GetActualThemeData().PressedTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().PressedTheme.TextColor);
 		if (GetText().IsEmptyOrWhitespace() && !GetAlwaysShowValue())
 		{
 			TextBlock->SetVisibility(ESlateVisibility::Collapsed);

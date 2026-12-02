@@ -30,7 +30,19 @@
 	
 	
 	// Helper Structs 
-
+	USTRUCT(BlueprintType)
+	struct FFontSizeOverride
+	{
+		GENERATED_BODY()
+		
+		// When false it will revert back to the font size in the Theme's font data.
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi", meta = (InlineEditConditionToggle))
+		bool UseTextFontDataFontSize = false;
+		
+		/* Non Font Data Font Size */
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi", meta = (EditCondition = "UseTextFontDataFontSize == false"))
+		float FontSize = 24.0f;
+	};
 
 
 USTRUCT(BlueprintType)
@@ -54,6 +66,10 @@ struct FThematicUITheme
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
 	FSlateFontInfo TextFont;
 	
+	// When false it will revert back to the font size in the Theme's font data.
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
+	FFontSizeOverride FontSizeOverride;
+	
 	/* Sound (For Hovered and Pressed) */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
 	FSlateSound Sound;
@@ -66,7 +82,7 @@ struct FThematicUiThemeData
 	
 	/* Normal Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
-	FThematicUITheme NormalTheme;
+	FThematicUITheme DefaultTheme;
 	
 	/* Hovered Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
@@ -110,6 +126,12 @@ struct FThematicUIThemeOverride
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi", meta = (EditCondition = "bOverrideTextFont"))
 	FSlateFontInfo TextFont;
 	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi", meta = (InlineEditConditionToggle))
+	bool BOverrideFontSizeOverride = false;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi", meta = (EditCondition = "BOverrideFontSizeOverride"))
+	FFontSizeOverride FontSizeOverride;
+	
 	/* Sound (For Hovered and Pressed) */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi", meta = (InlineEditConditionToggle))
 	bool bOverrideSound = false;
@@ -127,6 +149,7 @@ struct FThematicUIThemeOverride
 		Theme.TextColor = TextColor;
 		Theme.TextFont = TextFont;
 		Theme.Sound = Sound;
+		Theme.FontSizeOverride = FontSizeOverride;
 		
 		return Theme;
 	}
@@ -140,6 +163,7 @@ struct FThematicUIThemeOverride
 		Theme.TextColor = (bOverrideTextColor) ? TextColor : InTheme.TextColor;
 		Theme.TextFont = (bOverrideTextFont) ? TextFont : InTheme.TextFont;
 		Theme.Sound = (bOverrideSound) ? Sound : InTheme.Sound;
+		Theme.FontSizeOverride = (BOverrideFontSizeOverride) ? FontSizeOverride : InTheme.FontSizeOverride;
 		
 		return Theme;
 	}
@@ -153,6 +177,7 @@ struct FThematicUIThemeOverride
 		Theme.TextColor = (bOverrideTextColor) ? TextColor : InTheme.TextColor;
 		Theme.TextFont = (bOverrideTextFont) ? TextFont : InTheme.TextFont;
 		Theme.Sound = (bOverrideSound) ? Sound : InTheme.Sound;
+		Theme.FontSizeOverride = (BOverrideFontSizeOverride) ? FontSizeOverride : InTheme.FontSizeOverride;
 		
 		return Theme;
 	}
@@ -164,6 +189,7 @@ struct FThematicUIThemeOverride
 		TextColor = (bOverrideTextColor) ? TextColor : InTheme.TextColor;
 		TextFont = (bOverrideTextFont) ? TextFont : InTheme.TextFont;
 		Sound = (bOverrideSound) ? Sound : InTheme.Sound;
+		FontSizeOverride = (BOverrideFontSizeOverride) ? FontSizeOverride : InTheme.FontSizeOverride;
 		
 		return *this;
 	}
@@ -177,12 +203,14 @@ struct FThematicUIThemeOverride
 		Theme.bOverrideTextColor = true;
 		Theme.bOverrideTextFont = true;
 		Theme.bOverrideSound = true;
+		Theme.BOverrideFontSizeOverride = true;
 		
 		Theme.Image = InTheme.Image;
 		Theme.FillColor = InTheme.FillColor;
 		Theme.TextColor = InTheme.TextColor;
 		Theme.TextFont = InTheme.TextFont;
 		Theme.Sound = InTheme.Sound;
+		Theme.FontSizeOverride = (Theme.BOverrideFontSizeOverride) ? Theme.FontSizeOverride : InTheme.FontSizeOverride;
 		
 		return Theme;
 	}
@@ -195,7 +223,7 @@ struct FThematicUIThemeDataOverride
 	
 	/* Normal Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
-	FThematicUIThemeOverride NormalThemeOverride;
+	FThematicUIThemeOverride DefaultThemeOverride;
 	
 	/* Hovered Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
@@ -210,7 +238,7 @@ struct FThematicUIThemeDataOverride
 		FThematicUiThemeData ThemeData;
 		
 		// @todo Update To New API
-		ThemeData.NormalTheme = NormalThemeOverride.ConvertToTheme();
+		ThemeData.DefaultTheme = DefaultThemeOverride.ConvertToTheme();
 		ThemeData.HoveredTheme = HoveredThemeOverride.ConvertToTheme();
 		ThemeData.PressedTheme = PressedThemeOverride.ConvertToTheme();
 		
@@ -222,7 +250,7 @@ struct FThematicUIThemeDataOverride
 		FThematicUiThemeData ThemeData;
 		
 		// @todo Update To New API
-		ThemeData.NormalTheme = NormalThemeOverride.ConvertToTheme(InThemeData.NormalTheme);
+		ThemeData.DefaultTheme = DefaultThemeOverride.ConvertToTheme(InThemeData.DefaultTheme);
 		ThemeData.HoveredTheme = HoveredThemeOverride.ConvertToTheme(InThemeData.HoveredTheme);
 		ThemeData.PressedTheme = PressedThemeOverride.ConvertToTheme(InThemeData.PressedTheme);
 		
@@ -234,7 +262,7 @@ struct FThematicUIThemeDataOverride
 		FThematicUiThemeData ThemeData;
 		
 		// @todo Update To New API
-		ThemeData.NormalTheme = NormalThemeOverride.ConvertToTheme(InThemeData.NormalThemeOverride);
+		ThemeData.DefaultTheme = DefaultThemeOverride.ConvertToTheme(InThemeData.DefaultThemeOverride);
 		ThemeData.HoveredTheme = HoveredThemeOverride.ConvertToTheme(InThemeData.HoveredThemeOverride);
 		ThemeData.PressedTheme = PressedThemeOverride.ConvertToTheme(InThemeData.PressedThemeOverride);
 		
@@ -245,7 +273,7 @@ struct FThematicUIThemeDataOverride
 	{
 		
 		// @todo Update To New API
-		NormalThemeOverride.ConvertFromTheme(InThemeData.NormalTheme);
+		DefaultThemeOverride.ConvertFromTheme(InThemeData.DefaultTheme);
 		HoveredThemeOverride.ConvertFromTheme(InThemeData.HoveredTheme);
 		PressedThemeOverride.ConvertFromTheme(InThemeData.PressedTheme);
 		
@@ -257,7 +285,7 @@ struct FThematicUIThemeDataOverride
 		FThematicUIThemeDataOverride ThemeData;
 		
 		// @todo Update To New API
-		ThemeData.NormalThemeOverride = FThematicUIThemeOverride::ForceThemeOverride(InThemeData.NormalTheme);
+		ThemeData.DefaultThemeOverride = FThematicUIThemeOverride::ForceThemeOverride(InThemeData.DefaultTheme);
 		ThemeData.HoveredThemeOverride = FThematicUIThemeOverride::ForceThemeOverride(InThemeData.HoveredTheme);
 		ThemeData.PressedThemeOverride = FThematicUIThemeOverride::ForceThemeOverride(InThemeData.PressedTheme);
 		
