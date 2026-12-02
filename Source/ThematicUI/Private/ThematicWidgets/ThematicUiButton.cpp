@@ -4,7 +4,6 @@
 #include "ThematicWidgets/ThematicUiButton.h"
 
 #include <CommonUITypes.h>
-#include <DetailCategoryBuilder.h> 
 #include <ICommonInputModule.h>
 #include <Components/ButtonSlot.h>
 #include <Components/SizeBoxSlot.h>

@@ -71,9 +71,8 @@ bool FThematicUiModule::BindMappingContext(const UObject* WorldContextObject)
 
 void FThematicUiModule::CreateThematicUiSettings()
 {
-	ThematicUiSettings = NewObject<UThematicUiSettings>(GetTransientPackage(), UThematicUiSettings::StaticClass());
+	ThematicUiSettings = GetMutableDefault<UThematicUiSettings>();
 	check(ThematicUiSettings);
-	ThematicUiSettings->AddToRoot();
 	
 	ThematicUiSettings->LoadData();
 	
