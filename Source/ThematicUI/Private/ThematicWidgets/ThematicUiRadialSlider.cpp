@@ -236,16 +236,9 @@ void UThematicUiRadialSlider::SetText(const FText& NewText)
 {
 	RadialSliderData.Text = NewText;
 	
-	if (GetText().IsEmptyOrWhitespace() && !GetAlwaysDisplayValue())
-	{
-		TextBlock->SetText(GetText());
-		return;
-	}
-	
-#define LOCTEXT_NAMESPACE "Text"
+#define LOCTEXT_NAMESPACE "OutputText"
 	FText ActualText = GetText();
-	FText Delimiter = FText();
-	if (!GetText().IsEmptyOrWhitespace()) Delimiter = FText::FromString(":");
+	FText Delimiter = FText::FromString(":");
 	FText Value = (GetShowValueAsPercentage()) ? FText::AsNumber(GetPercentage() * 100.0f) : FText::AsNumber(GetCurrentValue());
 	FText Percentage = (GetShowValueAsPercentage()) ? FText::FromString("%") : FText();
 	FFormatNamedArguments Args;
@@ -253,19 +246,46 @@ void UThematicUiRadialSlider::SetText(const FText& NewText)
 	Args.Add(TEXT("Delimiter"), Delimiter);
 	Args.Add(TEXT("Float"), Value);
 	Args.Add(TEXT("Percentage"), Percentage);
-	ActualText = FText().Format(LOCTEXT("Text", "{Text}{Delimiter} {Float}{Percentage}"), Args);
-	TextBlock->SetText(ActualText);
+	
+	switch (GetSliderTextOptions())
+	{
+	case ESliderTextOptions::NoText:
+		ActualText = FText();
+		break;
+	case ESliderTextOptions::AlwaysShowValueAsText:
+		ActualText = FText().Format(LOCTEXT("Text", "{Float}{Percentage}"), Args);
+		break;
+	case ESliderTextOptions::AlwaysShowTextNeverValue:
+		ActualText = FText().Format(LOCTEXT("Text", "{Text}"), Args);
+		break;
+	case ESliderTextOptions::OnlyShowValueWithOtherText:
+		if (!ActualText.IsEmptyOrWhitespace())
+		{
+			ActualText = FText().Format(LOCTEXT("Text", "{Text}{Delimiter} {Float}{Percentage}"), Args);
+		}
+		else
+		{
+			ActualText = FText();
+		}
+		break;
+	case ESliderTextOptions::AlwaysShowTextAndValue:
+		if (ActualText.IsEmptyOrWhitespace())
+		{
+			ActualText = FText().Format(LOCTEXT("Text", "{Float}{Percentage}"), Args);
+		}
+		else
+		{
+			ActualText = FText().Format(LOCTEXT("Text", "{Text}{Delimiter} {Float}{Percentage}"), Args);
+		}
+		break;
+	}
+	
+	if (TextBlock)
+	{
+		TextBlock->SetText(ActualText);
+		return;
+	}
 #undef LOCTEXT_NAMESPACE
-}
-
-const bool UThematicUiRadialSlider::GetAlwaysDisplayValue() const
-{
-	return RadialSliderData.bAlwaysDisplayValue;
-}
-
-void UThematicUiRadialSlider::SetAlwaysDisplayValue(const bool bNewAlwaysDisplayValue)
-{
-	RadialSliderData.bAlwaysDisplayValue = bNewAlwaysDisplayValue;
 }
 
 const FMargin& UThematicUiRadialSlider::GetTextPadding() const
@@ -282,6 +302,16 @@ void UThematicUiRadialSlider::SetTextPadding(const FMargin& NewTextPadding)
 		UOverlaySlot* OverlaySlot = UWidgetLayoutLibrary::SlotAsOverlaySlot(TextBlock);
 		OverlaySlot->SetPadding(GetTextPadding());
 	}
+}
+
+ESliderTextOptions UThematicUiRadialSlider::GetSliderTextOptions() const
+{
+	return RadialSliderData.SliderTextOptions;
+}
+
+void UThematicUiRadialSlider::SetSliderTextOptions(ESliderTextOptions NewSliderTextOptions)
+{
+	RadialSliderData.SliderTextOptions = NewSliderTextOptions;
 }
 
 const bool UThematicUiRadialSlider::GetShowValueAsPercentage() const

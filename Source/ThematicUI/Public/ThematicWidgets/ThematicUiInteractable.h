@@ -45,6 +45,17 @@
 		Hovered,
 		Pressed
 	};
+
+
+	UENUM(BlueprintType)
+	enum class ESliderTextOptions : uint8 
+	{ 
+		NoText UMETA(ToolTip = "Never show the text input, or values as text."),
+		AlwaysShowValueAsText UMETA(ToolTip = "Only show the value in the text field."),
+		AlwaysShowTextNeverValue UMETA(ToolTip = "Only show the text you input in the text field, never show the value."),
+		OnlyShowValueWithOtherText UMETA(ToolTip = "If there is no text, show nothing. If there is text, append the value to the end of the text."),
+		AlwaysShowTextAndValue UMETA(ToolTip = "Always show any text data, and the value.")
+	};
 	
 	// Helper Structs 
 	USTRUCT(BlueprintType, Blueprintable)

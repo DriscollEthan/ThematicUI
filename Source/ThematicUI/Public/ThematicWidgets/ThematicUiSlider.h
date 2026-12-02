@@ -58,8 +58,8 @@
 		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Text", meta = (MultiLine = "true"))
 		FText Text = FText::FromString("Slider");
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Text")
-		bool bAlwaysShowValue = false;
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text")
+		ESliderTextOptions SliderTextOptions = ESliderTextOptions::AlwaysShowTextAndValue;
 		
 		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Text")
 		bool bShowValueAsPercentage = false;
@@ -140,11 +140,11 @@ class THEMATICUI_API UThematicUiSlider : public UThematicUiInteractable
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 	void SetText(const FText& NewText);
 	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const bool GetAlwaysShowValue() const;
+	UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+	ESliderTextOptions GetSliderTextOptions() const;
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetAlwaysShowValue(const bool NewbAlwaysShowValue);
+	void SetSliderTextOptions(ESliderTextOptions NewSliderTextOptions);
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
 	const bool GetShowValueAsPercentage() const;

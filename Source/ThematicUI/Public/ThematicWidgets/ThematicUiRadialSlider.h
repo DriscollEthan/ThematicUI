@@ -83,12 +83,12 @@
 		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text", meta = (MultiLine = "true"))
 		FText Text = FText::FromString("RadialSlider");
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text")
-		bool bAlwaysDisplayValue = false;
-		
 		/* X = Left Padding, Y = Top Padding, Z = Right Padding, W = Bottom Padding */
 		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text")
 		FMargin TextPadding = 0.0f;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text")
+		ESliderTextOptions SliderTextOptions = ESliderTextOptions::AlwaysShowTextAndValue;
 		
 		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Text")
 		bool bShowValueAsPercentage = false;
@@ -219,16 +219,16 @@ class THEMATICUI_API UThematicUiRadialSlider : public UThematicUiInteractable
 	void SetText(const FText& NewText);
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const bool GetAlwaysDisplayValue() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetAlwaysDisplayValue(bool bNewAlwaysDisplayValue);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
 	const FMargin& GetTextPadding() const;
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 	void SetTextPadding(const FMargin& NewTextPadding);
+	
+	UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+	ESliderTextOptions GetSliderTextOptions() const;
+	
+	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+	void SetSliderTextOptions(ESliderTextOptions NewSliderTextOptions);
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
 	const bool GetShowValueAsPercentage() const;
