@@ -31,7 +31,7 @@ protected:
 	
 	
 private:
-	void CreateInputSettings();
+	void CreateThematicUiSettings();
 	
 	UThematicUiSettings* ThematicUiSettings = nullptr;
 };

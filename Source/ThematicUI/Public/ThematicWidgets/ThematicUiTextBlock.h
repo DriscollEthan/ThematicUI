@@ -36,7 +36,7 @@
 /**
  * 
  */
-UCLASS(HideDropdown, NotPlaceable, Abstract, Category = "ThematicUi", PrioritizeCategories("ThematicUi"))
+UCLASS(Placeable, Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_TextBlock"))
 class THEMATICUI_API UThematicUiTextBlock : public UThematicUiInteractable
 {
 	GENERATED_BODY()
@@ -47,7 +47,7 @@ class THEMATICUI_API UThematicUiTextBlock : public UThematicUiInteractable
 
 	protected:
 	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Setter, Category = "ThematicUi", meta = (MultiLine = "true"))
-	FText Text;
+	FText Text = FText::FromString("TextBlock");
 	
 	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi")
 	float LineHeightPercentage = 1.0f;
@@ -56,10 +56,10 @@ class THEMATICUI_API UThematicUiTextBlock : public UThematicUiInteractable
 	TEnumAsByte<ETextJustify::Type> Justification = ETextJustify::Left;
 
 	private:
-	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess, BindWidget))
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
 	TObjectPtr<class UBorder> Border;
 	
-	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess, BindWidget))
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
 	TObjectPtr<class UTextBlock> TextBlock;
 
 	
@@ -92,6 +92,8 @@ class THEMATICUI_API UThematicUiTextBlock : public UThematicUiInteractable
 
 // Virtual Functions
 	public:
+	virtual bool Initialize() override;
+	
 	virtual void SetThemeNormal() override;
 	
 	virtual void SetThemeHovered() override;

@@ -19,12 +19,15 @@
 
 
 // UE Generated Includes
-	#include "UThematicUiRadialSlider.generated.h"
+	#include "ThematicUiRadialSlider.generated.h"
 
 
 // Class Details
 	// Forward Declarations 
-	
+	class UOverlay;
+	class UImage;
+	class URadialSlider;
+	class UTextBlock;
 	
 	// Delegate Declarations 
 	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FTuiSliderValueChangedDelegate, float, NewValue);
@@ -33,83 +36,92 @@
 	
 	
 	// Helper Structs 
+	USTRUCT(BlueprintType, Blueprintable)
+	struct FThematicUiRadialSliderData
+	{
+		GENERATED_BODY()
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Value")
+		float CurrentValue = 0.5f;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadWrite,Category = "Value")
+		FVector2D ValueRange = FVector2D(0.0f, 1.0f);
+		
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Value")
+		float StepAmount = 0.1f;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		FVector2D StartAndEndAngles = {30.0f, 150.0f};
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		float BarThickness = 5.0f;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		bool bShowSliderThumb = true;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		bool bShowSliderHandle = false;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		FSlateBrush ThumbImage;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		FSlateColor SliderHandleColor;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		float RadialSliderPadding = 0.0f;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		FMargin ImagePadding = 4.0f;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		TEnumAsByte<EHorizontalAlignment> TextHorizontalAlignment = HAlign_Center;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		TEnumAsByte<EVerticalAlignment> TextVerticalAlignment = VAlign_Center;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text", meta = (MultiLine = "true"))
+		FText Text = FText::FromString("RadialSlider");
+		
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text")
+		bool bAlwaysDisplayValue;
+		
+		/* X = Left Padding, Y = Top Padding, Z = Right Padding, W = Bottom Padding */
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text")
+		FMargin TextPadding = 0.0f;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Text")
+		bool bShowValueAsPercentage = false;
+	};
 
 /**
  * 
  */
-UCLASS(HideDropdown, NotPlaceable, Abstract, Category = "ThematicUi", PrioritizeCategories("ThematicUi"))
-class THEMATICUI_API UUThematicUiRadialSlider : public UThematicUiInteractable
+UCLASS(Placeable, Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_RadialSlider"))
+class THEMATICUI_API UThematicUiRadialSlider : public UThematicUiInteractable
 {
 	GENERATED_BODY()
 
 	// Variables 
 	public:
-
-
-	protected:
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Getter, Category = "ThematicUi|Slider")
-	float CurrentValue = 0.5f;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadWrite, Getter, Setter, Category = "ThematicUi|Slider")
-	FVector2D ValueRange = FVector2D(0.0f, 1.0f);
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadWrite, Getter, Setter, Category = "ThematicUi|Slider")
-	float StepAmount = 0.1f;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi|Slider")
-	FVector2D StartAndEndAngles = {30.0f, 150.0f};
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi|Slider")
-	float BarThickness = 5.0f;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi|Slider")
-	bool bShowSliderThumb = true;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi|Slider")
-	bool bShowSliderHandle = false;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi|Slider")
-	FSlateBrush ThumbImage;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi|Slider")
-	FSlateColor SliderHandleColor;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi|Slider")
-	float RadialSliderPadding = 0.0f;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi|Image")
-	FMargin ImagePadding = 4.0f;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi|Image")
-	TEnumAsByte<EHorizontalAlignment> TextHorizontalAlignment = HAlign_Center;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi|Image")
-	TEnumAsByte<EVerticalAlignment> TextVerticalAlignment = VAlign_Center;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Setter, Category = "ThematicUi|Text", meta = (MultiLine = "true"))
-	FText Text;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi|Text")
-	bool bAlwaysDisplayValue;
-	
-	/* X = Left Padding, Y = Top Padding, Z = Right Padding, W = Bottom Padding */
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi|Text")
-	FMargin TextPadding = 0.0f;
-	
-	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadWrite, Category = "ThematicUi|Text")
-	bool bShowValueAsPercentage = false;
-	
 	UPROPERTY(BlueprintAssignable, Category = "ThematicUi")
 	FTuiSliderValueChangedDelegate TUiValueChanged;
 
+	protected:
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
+	FThematicUiRadialSliderData RadialSliderData;
+
 	private:
-	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess, BindWidget))
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
+	TObjectPtr<UOverlay> Overlay;
+	
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
 	TObjectPtr<class UImage> Image;
 	
-	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess, BindWidget))
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
 	TObjectPtr<class URadialSlider> RadialSlider;
 	
-	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess, BindWidget))
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
 	TObjectPtr<class UTextBlock> TextBlock;
 	
 	UPROPERTY()
@@ -153,16 +165,16 @@ class THEMATICUI_API UUThematicUiRadialSlider : public UThematicUiInteractable
 	void SetBarThickness(float NewBarThickness);
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const bool GetbShowSliderThumb() const;
+	const bool GetShowSliderThumb() const;
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetbShowSliderThumb(bool bNewShowSliderThumb);
+	void SetShowSliderThumb(bool bNewShowSliderThumb);
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const bool GetbShowSliderHandle() const;
+	const bool GetShowSliderHandle() const;
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetbShowSliderHandle(bool bNewShowSliderHandle);
+	void SetShowSliderHandle(bool bNewShowSliderHandle);
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
 	const FSlateBrush& GetThumbImage() const;
@@ -207,10 +219,10 @@ class THEMATICUI_API UUThematicUiRadialSlider : public UThematicUiInteractable
 	void SetText(const FText& NewText);
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const bool GetbAlwaysDisplayValue() const;
+	const bool GetAlwaysDisplayValue() const;
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetbAlwaysDisplayValue(bool bNewAlwaysDisplayValue);
+	void SetAlwaysDisplayValue(bool bNewAlwaysDisplayValue);
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
 	const FMargin& GetTextPadding() const;
@@ -219,10 +231,10 @@ class THEMATICUI_API UUThematicUiRadialSlider : public UThematicUiInteractable
 	void SetTextPadding(const FMargin& NewTextPadding);
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const bool GetbShowValueAsPercentage() const;
+	const bool GetShowValueAsPercentage() const;
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetbShowValueAsPercentage(const bool NewbShowValueAsPercentage);
+	void SetShowValueAsPercentage(const bool NewbShowValueAsPercentage);
 	
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
 	const float GetPercentage() const;
@@ -256,7 +268,9 @@ class THEMATICUI_API UUThematicUiRadialSlider : public UThematicUiInteractable
 
 // Virtual Functions
 	public:
-	//virtual EDataValidationResult IsDataValid(class FDataValidationContext& Context) const override;
+	UThematicUiRadialSlider();
+	
+	virtual bool Initialize() override;
 	
 	virtual void SetThemeNormal() override;
 	
@@ -279,11 +293,3 @@ class THEMATICUI_API UUThematicUiRadialSlider : public UThematicUiInteractable
 	private:
 
 };
-
-
-inline void UUThematicUiRadialSlider::NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent)
-{
-	Super::NativeOnRemovedFromFocusPath(InFocusEvent);
-	
-	ResetDefaultNavigation();
-}

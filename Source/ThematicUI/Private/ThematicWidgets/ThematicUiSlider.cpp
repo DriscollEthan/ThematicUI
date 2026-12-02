@@ -1,10 +1,12 @@
 ﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "ThematicWidgets/UThematicUiSlider.h"
+#include "ThematicWidgets/ThematicUiSlider.h"
 
 #include <CommonUITypes.h>
 #include <ICommonInputModule.h>
+#include <Components/Overlay.h>
+#include <Components/OverlaySlot.h>
 #include <Input/CommonUIInputTypes.h>
 
 #include "Components/Border.h"
@@ -16,14 +18,14 @@
 #include "Sound/SoundBase.h"
 #include "ThematicModule/ThematicUiSettings.h"
 
-const float UUThematicUiSlider::GetCurrentValue() const
+const float UThematicUiSlider::GetCurrentValue() const
 {
-	return CurrentValue;
+	return SliderData.CurrentValue;
 }
 
-void UUThematicUiSlider::SetCurrentValue(const float NewCurrentValue)
+void UThematicUiSlider::SetCurrentValue(const float NewCurrentValue)
 {
-	CurrentValue = NewCurrentValue;
+	SliderData.CurrentValue = NewCurrentValue;
 
 	if (Slider)
 	{
@@ -35,34 +37,34 @@ void UUThematicUiSlider::SetCurrentValue(const float NewCurrentValue)
 	}
 }
 
-FVector2D UUThematicUiSlider::GetValueRange() const
+FVector2D UThematicUiSlider::GetValueRange() const
 {
-	return ValueRange;
+	return SliderData.ValueRange;
 }
 
-void UUThematicUiSlider::SetValueRange(const FVector2D& NewValueRange)
+void UThematicUiSlider::SetValueRange(const FVector2D& NewValueRange)
 {
-	ValueRange = NewValueRange;
+	SliderData.ValueRange = NewValueRange;
 	
 	float Percentage = GetPercentage();
-	Percentage = (CurrentValue - ValueRange.X + StepAmount) / (ValueRange.Y - ValueRange.X) - Percentage;
+	Percentage = (GetCurrentValue() - GetValueRange().X + GetStepAmount()) / (GetValueRange().Y - GetValueRange().X) - Percentage;
 	
 	Slider->SetStepSize(Percentage);
 	
-	CurrentValue = CalculateCurrentValue(Slider->GetValue());
+	SetCurrentValue(CalculateCurrentValue(Slider->GetValue()));
 }
 
-float UUThematicUiSlider::GetStepAmount() const
+float UThematicUiSlider::GetStepAmount() const
 {
-	return StepAmount;
+	return SliderData.StepAmount;
 }
 
-void UUThematicUiSlider::SetStepAmount(const float NewStepAmount)
+void UThematicUiSlider::SetStepAmount(const float NewStepAmount)
 {
-	StepAmount = NewStepAmount;
+	SliderData.StepAmount = NewStepAmount;
 	
 	float Percentage = GetPercentage();
-	Percentage = (CurrentValue - ValueRange.X + StepAmount) / (ValueRange.Y - ValueRange.X) - Percentage;
+	Percentage = (GetCurrentValue() - GetValueRange().X + GetStepAmount()) / (GetValueRange().Y - GetValueRange().X) - Percentage;
 	
 	if (Slider)
 	{
@@ -70,54 +72,54 @@ void UUThematicUiSlider::SetStepAmount(const float NewStepAmount)
 	}
 }
 
-const bool UUThematicUiSlider::GetbIsHorizontal() const
+const bool UThematicUiSlider::GetIsHorizontal() const
 {
-	return bIsHorizontal;
+	return SliderData.bIsHorizontal;
 }
 
-void UUThematicUiSlider::SetbIsHorizontal(const bool NewbIsHorizontal)
+void UThematicUiSlider::SetIsHorizontal(const bool NewbIsHorizontal)
 {
-	bIsHorizontal = NewbIsHorizontal;
+	SliderData.bIsHorizontal = NewbIsHorizontal;
 	
 	if (ProgressBar)
 	{
-		EProgressBarFillType::Type BarFillType = (bIsHorizontal) ? EProgressBarFillType::Type::LeftToRight : EProgressBarFillType::Type::BottomToTop;
+		EProgressBarFillType::Type BarFillType = (GetIsHorizontal()) ? EProgressBarFillType::Type::LeftToRight : EProgressBarFillType::Type::BottomToTop;
 		ProgressBar->SetBarFillType(BarFillType);
 	}
 }
 
-const FVector2D& UUThematicUiSlider::GetThumbSize() const
+const FVector2D& UThematicUiSlider::GetThumbSize() const
 {
-	return ThumbSize;
+	return SliderData.ThumbSize;
 }
 
-void UUThematicUiSlider::SetThumbSize(const FVector2D& NewThumbSize)
+void UThematicUiSlider::SetThumbSize(const FVector2D& NewThumbSize)
 {
-	ThumbSize = NewThumbSize;
+	SliderData.ThumbSize = NewThumbSize;
 }
 
 
-const FText& UUThematicUiSlider::GetText() const
+const FText& UThematicUiSlider::GetText() const
 {
-	return Text;
+	return SliderData.Text;
 }
 
-void UUThematicUiSlider::SetText(const FText& NewText)
+void UThematicUiSlider::SetText(const FText& NewText)
 {
-	Text = NewText;
+	SliderData.Text = NewText;
 	
-	if (Text.IsEmptyOrWhitespace() && !bAlwaysShowValue)
+	if (GetText().IsEmptyOrWhitespace() && !GetAlwaysShowValue())
 	{
-		TextBlock->SetText(Text);
+		TextBlock->SetText(GetText());
 		return;
 	}
 	
 #define LOCTEXT_NAMESPACE "Text"
-	FText ActualText = Text;
+	FText ActualText = GetText();
 	FText Delimiter = FText();
-	if (!Text.IsEmptyOrWhitespace()) Delimiter = FText::FromString(":");
-	FText Value = (bShowValueAsPercentage) ? FText::AsNumber(GetPercentage() * 100.0f) : FText::AsNumber(CurrentValue);
-	FText Percentage = (bShowValueAsPercentage) ? FText::FromString("%") : FText();
+	if (!GetText().IsEmptyOrWhitespace()) Delimiter = FText::FromString(":");
+	FText Value = (GetShowValueAsPercentage()) ? FText::AsNumber(GetPercentage() * 100.0f) : FText::AsNumber(GetCurrentValue());
+	FText Percentage = (GetShowValueAsPercentage()) ? FText::FromString("%") : FText();
 	FFormatNamedArguments Args;
 	Args.Add(TEXT("Text"), ActualText);
 	Args.Add(TEXT("Delimiter"), Delimiter);
@@ -128,65 +130,65 @@ void UUThematicUiSlider::SetText(const FText& NewText)
 #undef LOCTEXT_NAMESPACE
 }
 
-const bool UUThematicUiSlider::GetbAlwaysShowValue() const
+const bool UThematicUiSlider::GetAlwaysShowValue() const
 {
-	return bAlwaysShowValue;
+	return SliderData.bAlwaysShowValue;
 }
 
-void UUThematicUiSlider::SetbAlwaysShowValue(const bool NewbAlwaysShowValue)
+void UThematicUiSlider::SetAlwaysShowValue(const bool NewbAlwaysShowValue)
 {
-	bAlwaysShowValue = NewbAlwaysShowValue;
+	SliderData.bAlwaysShowValue = NewbAlwaysShowValue;
 	
-	SetText(Text);
+	SetText(GetText());
 }
 
-const bool UUThematicUiSlider::GetbShowValueAsPercentage() const
+const bool UThematicUiSlider::GetShowValueAsPercentage() const
 {
-	return bShowValueAsPercentage;
+	return SliderData.bShowValueAsPercentage;
 }
 
-void UUThematicUiSlider::SetbShowValueAsPercentage(const bool NewbShowValueAsPercentage)
+void UThematicUiSlider::SetShowValueAsPercentage(const bool NewbShowValueAsPercentage)
 {
-	bShowValueAsPercentage = NewbShowValueAsPercentage;
-	SetText(Text);
+	SliderData.bShowValueAsPercentage = NewbShowValueAsPercentage;
+	SetText(GetText());
 }
 
-const float UUThematicUiSlider::GetPercentage() const
+const float UThematicUiSlider::GetPercentage() const
 {
-	return ((CurrentValue - ValueRange.X) / (ValueRange.Y - ValueRange.X));
+	return ((GetCurrentValue() - GetValueRange().X) / (GetValueRange().Y - GetValueRange().X));
 }
 
-const float UUThematicUiSlider::CalculateCurrentValue(const float Percentage) const
+const float UThematicUiSlider::CalculateCurrentValue(const float Percentage) const
 {
-	float Value = ValueRange.Y - ValueRange.X;
+	float Value = GetValueRange().Y - GetValueRange().X;
 	Value *= Percentage;
-	Value += ValueRange.X;
-	Value = FMath::Clamp(Value, ValueRange.X, ValueRange.Y);
+	Value += GetValueRange().X;
+	Value = FMath::Clamp(Value, GetValueRange().X, GetValueRange().Y);
 	return Value;
 }
 
-void UUThematicUiSlider::HandleFloatValueChanged(const float NewValue)
+void UThematicUiSlider::HandleFloatValueChanged(const float NewValue)
 {
-	CurrentValue = CalculateCurrentValue(NewValue);
+	SetCurrentValue(CalculateCurrentValue(NewValue));
 	ProgressBar->SetPercent(GetPercentage());
-	SetText(Text);
-	TUiOnValueChanged.Broadcast(CurrentValue);
+	SetText(GetText());
+	TUiOnValueChanged.Broadcast(GetCurrentValue());
 }
 
-void UUThematicUiSlider::HandleControllerFocus()
+void UThematicUiSlider::HandleControllerFocus()
 {
 	SetThemePressed();
 	if (USoundBase* SoundBase = Cast<USoundBase>(ActualThemeData.PressedTheme.Sound.GetResourceObject()))
 		PlaySound(SoundBase);
 }
 
-void UUThematicUiSlider::HandleControllerUnFocused()
+void UThematicUiSlider::HandleControllerUnFocused()
 {
 	if (Slider->HasAnyUserFocus())
 		SetThemeHovered();
 }
 
-void UUThematicUiSlider::HandleControllerToggled()
+void UThematicUiSlider::HandleControllerToggled()
 {
 	if (CurrentTheme == ETuiCurrentTheme::Pressed)
 	{
@@ -208,21 +210,21 @@ void UUThematicUiSlider::HandleControllerToggled()
 	}
 }
 
-UWidget* UUThematicUiSlider::HandleAddSliderValue(EUINavigation NavigationDirection)
+UWidget* UThematicUiSlider::HandleAddSliderValue(EUINavigation NavigationDirection)
 {
-	SetCurrentValue(CurrentValue + GetStepAmount());
+	SetCurrentValue(GetCurrentValue() + GetStepAmount());
 	
 	return this;
 }
 
-UWidget* UUThematicUiSlider::HandleSubtractSliderValue(EUINavigation NavigationDirection)
+UWidget* UThematicUiSlider::HandleSubtractSliderValue(EUINavigation NavigationDirection)
 {
-	SetCurrentValue(CurrentValue - GetStepAmount());
+	SetCurrentValue(GetCurrentValue() - GetStepAmount());
 	
 	return this;
 }
 
-void UUThematicUiSlider::GetDefaultNavigationRules()
+void UThematicUiSlider::GetDefaultNavigationRules()
 {
 	if (Navigation)
 	{
@@ -236,7 +238,7 @@ void UUThematicUiSlider::GetDefaultNavigationRules()
 	}
 }
 
-void UUThematicUiSlider::ResetDefaultNavigation()
+void UThematicUiSlider::ResetDefaultNavigation()
 {
 	switch (DefaultLeftNavigationData.Rule)
 	{
@@ -275,7 +277,51 @@ void UUThematicUiSlider::ResetDefaultNavigation()
 	}
 }
 
-void UUThematicUiSlider::SetThemeNormal()
+UThematicUiSlider::UThematicUiSlider()
+{
+	FThematicUiModule& ThematicUiModule = FThematicUiModule::Get();
+	
+	if (UThematicUiSettings* ThematicUiSettings = ThematicUiModule.GetThematicUiSettings())
+	{
+		SliderData = ThematicUiSettings->GetDefaultSliderData();	
+	}
+}
+
+bool UThematicUiSlider::Initialize()
+{
+	const bool bInitializedThisCall = Super::Initialize();
+
+	if (bInitializedThisCall)
+	{
+		Overlay = WidgetTree->ConstructWidget<UOverlay>(UOverlay::StaticClass(), FName(TEXT("Overlay")));
+		AddWidgetToSizeBox(Overlay);
+		
+		ProgressBar = WidgetTree->ConstructWidget<UProgressBar>(UProgressBar::StaticClass(), FName(TEXT("ProgressBar")));
+		Slider = WidgetTree->ConstructWidget<USlider>(USlider::StaticClass(), FName(TEXT("Slider")));
+		TextBlock = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), FName(TEXT("TextBlock")));
+		
+		if (UOverlaySlot* overlaySlot = Overlay->AddChildToOverlay(ProgressBar))
+		{
+			overlaySlot->SetHorizontalAlignment(HAlign_Fill);
+			overlaySlot->SetVerticalAlignment(VAlign_Fill);
+			
+		}
+		if (UOverlaySlot* overlaySlot = Overlay->AddChildToOverlay(Slider))
+		{
+			overlaySlot->SetHorizontalAlignment(HAlign_Fill);
+			overlaySlot->SetVerticalAlignment(VAlign_Fill);
+		}
+		if (UOverlaySlot* overlaySlot = Overlay->AddChildToOverlay(TextBlock))
+		{
+			overlaySlot->SetHorizontalAlignment(HAlign_Center);
+			overlaySlot->SetVerticalAlignment(VAlign_Center);
+		}
+	}
+	
+	return bInitializedThisCall;
+}
+
+void UThematicUiSlider::SetThemeNormal()
 {
 	Super::SetThemeNormal();
 	
@@ -292,7 +338,7 @@ void UUThematicUiSlider::SetThemeNormal()
 		
 		// Setup Thumb Style
 		FSlateBrush ThumbBrush = ActualThemeData.NormalTheme.Image;
-		ThumbBrush.ImageSize = ThumbSize;
+		ThumbBrush.ImageSize = GetThumbSize();
 		ThumbBrush.OutlineSettings.CornerRadii = ActualThemeData.NormalTheme.Image.OutlineSettings.CornerRadii / 3;
 		ThumbBrush.TintColor = ActualThemeData.NormalTheme.FillColor;
 		SliderStyle.SetNormalThumbImage(ThumbBrush);
@@ -316,7 +362,7 @@ void UUThematicUiSlider::SetThemeNormal()
 		// Set TextBlock
 		TextBlock->SetFont(ActualThemeData.NormalTheme.TextFont);
 		TextBlock->SetColorAndOpacity(ActualThemeData.NormalTheme.TextColor);
-		if (Text.IsEmptyOrWhitespace() && !bAlwaysShowValue)
+		if (GetText().IsEmptyOrWhitespace() && !GetAlwaysShowValue())
 		{
 			TextBlock->SetVisibility(ESlateVisibility::Collapsed);
 		}
@@ -327,11 +373,11 @@ void UUThematicUiSlider::SetThemeNormal()
 	}
 	else
 	{
-		UE_LOGFMT(LogThematicUI, Error, "UUThematicUiSlider::SetThemeNormal : UUThematicUiSlider::Slider == nullptr || UUThematicUiSlider::ProgressBar == nullptr || UUThematicUiSlider::TextBlock == nullptr");
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiSlider::SetThemeNormal : UThematicUiSlider::Slider == nullptr || UThematicUiSlider::ProgressBar == nullptr || UThematicUiSlider::TextBlock == nullptr");
 	}
 }
 
-void UUThematicUiSlider::SetThemeHovered()
+void UThematicUiSlider::SetThemeHovered()
 {
 	Super::SetThemeHovered();
 	
@@ -348,7 +394,7 @@ void UUThematicUiSlider::SetThemeHovered()
 		
 		// Setup Thumb Style
 		FSlateBrush ThumbBrush = ActualThemeData.HoveredTheme.Image;
-		ThumbBrush.ImageSize = ThumbSize;
+		ThumbBrush.ImageSize = GetThumbSize();
 		ThumbBrush.OutlineSettings.CornerRadii = ActualThemeData.HoveredTheme.Image.OutlineSettings.CornerRadii / 3;
 		ThumbBrush.TintColor = ActualThemeData.HoveredTheme.FillColor;
 		SliderStyle.SetNormalThumbImage(ThumbBrush);
@@ -372,7 +418,7 @@ void UUThematicUiSlider::SetThemeHovered()
 		// Set TextBlock
 		TextBlock->SetFont(ActualThemeData.HoveredTheme.TextFont);
 		TextBlock->SetColorAndOpacity(ActualThemeData.HoveredTheme.TextColor);
-		if (Text.IsEmptyOrWhitespace() && !bAlwaysShowValue)
+		if (GetText().IsEmptyOrWhitespace() && !GetAlwaysShowValue())
 		{
 			TextBlock->SetVisibility(ESlateVisibility::Collapsed);
 		}
@@ -383,11 +429,11 @@ void UUThematicUiSlider::SetThemeHovered()
 	}
 	else
 	{
-		UE_LOGFMT(LogThematicUI, Error, "UUThematicUiSlider::SetThemeHovered : UUThematicUiSlider::Slider == nullptr || UUThematicUiSlider::ProgressBar == nullptr || UUThematicUiSlider::TextBlock == nullptr");
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiSlider::SetThemeHovered : UThematicUiSlider::Slider == nullptr || UThematicUiSlider::ProgressBar == nullptr || UThematicUiSlider::TextBlock == nullptr");
 	}
 }
 
-void UUThematicUiSlider::SetThemePressed()
+void UThematicUiSlider::SetThemePressed()
 {
 	Super::SetThemePressed();
 	
@@ -404,7 +450,7 @@ void UUThematicUiSlider::SetThemePressed()
 		
 		// Setup Thumb Style
 		FSlateBrush ThumbBrush = ActualThemeData.PressedTheme.Image;
-		ThumbBrush.ImageSize = ThumbSize;
+		ThumbBrush.ImageSize = GetThumbSize();
 		ThumbBrush.OutlineSettings.CornerRadii = ActualThemeData.PressedTheme.Image.OutlineSettings.CornerRadii / 3;
 		ThumbBrush.TintColor = ActualThemeData.PressedTheme.FillColor;
 		SliderStyle.SetNormalThumbImage(ThumbBrush);
@@ -428,7 +474,7 @@ void UUThematicUiSlider::SetThemePressed()
 		// Set TextBlock
 		TextBlock->SetFont(ActualThemeData.PressedTheme.TextFont);
 		TextBlock->SetColorAndOpacity(ActualThemeData.PressedTheme.TextColor);
-		if (Text.IsEmptyOrWhitespace() && !bAlwaysShowValue)
+		if (GetText().IsEmptyOrWhitespace() && !GetAlwaysShowValue())
 		{
 			TextBlock->SetVisibility(ESlateVisibility::Collapsed);
 		}
@@ -439,19 +485,19 @@ void UUThematicUiSlider::SetThemePressed()
 	}
 	else
 	{
-		UE_LOGFMT(LogThematicUI, Error, "UUThematicUiSlider::SetThemePressed : UUThematicUiSlider::Slider == nullptr || UUThematicUiSlider::ProgressBar == nullptr || UUThematicUiSlider::TextBlock == nullptr");
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiSlider::SetThemePressed : UThematicUiSlider::Slider == nullptr || UThematicUiSlider::ProgressBar == nullptr || UThematicUiSlider::TextBlock == nullptr");
 	}
 }
 
-void UUThematicUiSlider::NativePreConstruct()
+void UThematicUiSlider::NativePreConstruct()
 {
 	Super::NativePreConstruct();
 	
-	CurrentValue = CalculateCurrentValue(GetPercentage());
+	SetCurrentValue(CalculateCurrentValue(GetPercentage()));
 	
 	if (TextBlock)
 	{
-		SetText(Text);
+		SetText(GetText());
 	}
 	if (Slider)
 	{
@@ -460,27 +506,27 @@ void UUThematicUiSlider::NativePreConstruct()
 	if (ProgressBar)
 	{
 		ProgressBar->SetPercent(GetPercentage());
-		EProgressBarFillType::Type BarFillType = (bIsHorizontal) ? EProgressBarFillType::Type::LeftToRight : EProgressBarFillType::Type::BottomToTop;
+		EProgressBarFillType::Type BarFillType = (GetIsHorizontal()) ? EProgressBarFillType::Type::LeftToRight : EProgressBarFillType::Type::BottomToTop;
 		ProgressBar->SetBarFillType(BarFillType);
 	}
 }
 
-void UUThematicUiSlider::NativeConstruct()
+void UThematicUiSlider::NativeConstruct()
 {
 	Super::NativeConstruct();
 	
 	if (Slider)
 	{
-		Slider->OnValueChanged.AddUniqueDynamic(this, &UUThematicUiSlider::HandleFloatValueChanged);
-		Slider->OnControllerCaptureBegin.AddUniqueDynamic(this, &UUThematicUiSlider::HandleControllerFocus);
-		Slider->OnControllerCaptureEnd.AddUniqueDynamic(this, &UUThematicUiSlider::HandleControllerUnFocused);
+		Slider->OnValueChanged.AddUniqueDynamic(this, &UThematicUiSlider::HandleFloatValueChanged);
+		Slider->OnControllerCaptureBegin.AddUniqueDynamic(this, &UThematicUiSlider::HandleControllerFocus);
+		Slider->OnControllerCaptureEnd.AddUniqueDynamic(this, &UThematicUiSlider::HandleControllerUnFocused);
 	}
-	SetStepAmount(StepAmount);
+	SetStepAmount(GetStepAmount());
 	
 	GetDefaultNavigationRules();
 }
 
-FReply UUThematicUiSlider::NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent)
+FReply UThematicUiSlider::NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent)
 {
 	if (Slider)
 	{
@@ -490,7 +536,7 @@ FReply UUThematicUiSlider::NativeOnFocusReceived(const FGeometry& InGeometry, co
 	return Super::NativeOnFocusReceived(InGeometry, InFocusEvent);
 }
 
-void UUThematicUiSlider::BindTriggeringInputActionToClick()
+void UThematicUiSlider::BindTriggeringInputActionToClick()
 {
 	if (CommonUI::IsEnhancedInputSupportEnabled() && TriggeringEnhancedInputAction)
 	{
@@ -539,7 +585,7 @@ void UUThematicUiSlider::BindTriggeringInputActionToClick()
 	}
 }
 
-void UUThematicUiSlider::NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent)
+void UThematicUiSlider::NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent)
 {
 	Super::NativeOnRemovedFromFocusPath(InFocusEvent);
 	

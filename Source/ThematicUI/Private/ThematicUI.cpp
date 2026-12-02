@@ -18,7 +18,7 @@ void FThematicUiModule::StartupModule()
 {
 	// This code will execute after your module is loaded into memory; the exact timing is specified in the .uplugin file per-module
 	
-	CreateInputSettings();
+	CreateThematicUiSettings();
 }
 
 void FThematicUiModule::ShutdownModule()
@@ -69,7 +69,7 @@ bool FThematicUiModule::BindMappingContext(const UObject* WorldContextObject)
 	return didAddMappingContext;
 }
 
-void FThematicUiModule::CreateInputSettings()
+void FThematicUiModule::CreateThematicUiSettings()
 {
 	ThematicUiSettings = NewObject<UThematicUiSettings>(GetTransientPackage(), UThematicUiSettings::StaticClass());
 	check(ThematicUiSettings);

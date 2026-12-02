@@ -4,6 +4,7 @@
 #include "ThematicWidgets/ThematicUiInteractable.h"
 
 #include <CommonInputSubsystem.h>
+#include <Components/SizeBoxSlot.h>
 #include <Misc/DataValidation.h>
 
 #include "Logging/MessageLog.h"
@@ -12,6 +13,7 @@
 #include "Components/SizeBox.h"
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundBase.h"
+#include "ThematicModule/ThematicUiSettings.h"
 
 
 const FThematicUIMainWidgetData& UThematicUiInteractable::GetPrimaryWidgetData() const
@@ -25,11 +27,6 @@ void UThematicUiInteractable::SetPrimaryWidgetData(const FThematicUIMainWidgetDa
 	
 	CalculateAndSetActualWidgetThemeData();
 	
-	if (OldSizeBox)
-	{
-		OldSizeBox->SetWidthOverride(PrimaryWidgetData.SizeBoxSize.X);
-		OldSizeBox->SetHeightOverride(PrimaryWidgetData.SizeBoxSize.Y);
-	}
 	if (SizeBox)
 	{
 		SizeBox->SetWidthOverride(PrimaryWidgetData.SizeBoxSize.X);
@@ -75,12 +72,7 @@ const FVector2D& UThematicUiInteractable::GetSizeBoxSize() const
 void UThematicUiInteractable::SetSizeBoxSize(const FVector2D& NewSizeBoxSize)
 {
 	PrimaryWidgetData.SizeBoxSize = NewSizeBoxSize;
-	
-	if (OldSizeBox)
-	{
-		OldSizeBox->SetWidthOverride(PrimaryWidgetData.SizeBoxSize.X);
-		OldSizeBox->SetHeightOverride(PrimaryWidgetData.SizeBoxSize.Y);
-	}
+
 	if (SizeBox)
 	{
 		SizeBox->SetWidthOverride(PrimaryWidgetData.SizeBoxSize.X);
@@ -97,11 +89,6 @@ void UThematicUiInteractable::SetSizeBoxHoveredSizeMultiplier(const FVector2D& N
 {
 	PrimaryWidgetData.SizeBoxHoveredSizeMultiplier = NewGetSizeBoxHoveredSizeMultiplier;
 	
-	if (OldSizeBox)
-	{
-		OldSizeBox->SetWidthOverride(GetSizeBoxSize().X * GetSizeBoxHoveredSizeMultiplier().X);
-		OldSizeBox->SetHeightOverride(GetSizeBoxSize().Y * GetSizeBoxHoveredSizeMultiplier().Y);
-	}
 	if (SizeBox)
 	{
 		SizeBox->SetWidthOverride(GetSizeBoxSize().X * GetSizeBoxHoveredSizeMultiplier().X);
@@ -118,11 +105,6 @@ void UThematicUiInteractable::SetSizeBoxPressedSizeMultiplier(const FVector2D& N
 {
 	PrimaryWidgetData.SizeBoxPressedSizeMultiplier = NewSizeBoxPressedSizeMultiplier;
 	
-	if (OldSizeBox)
-	{
-		OldSizeBox->SetWidthOverride(GetSizeBoxSize().X * GetSizeBoxPressedSizeMultiplier().X);
-		OldSizeBox->SetHeightOverride(GetSizeBoxSize().Y * GetSizeBoxPressedSizeMultiplier().Y);
-	}
 	if (SizeBox)
 	{
 		SizeBox->SetWidthOverride(GetSizeBoxSize().X * GetSizeBoxPressedSizeMultiplier().X);
@@ -144,28 +126,30 @@ void UThematicUiInteractable::CalculateAndSetActualWidgetThemeData()
 	
 }
 
-void UThematicUiInteractable::AddWidgetToSizeBox(UWidget* WidgetToAdd)
+USizeBox* UThematicUiInteractable::SpawnSizeBox()
 {
-	//@todo Replace With proper SizeBox when OldSizeBox is Fully Removed
+	return SizeBox = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass(), FName(TEXT("SizeBox")));
+}
+
+USizeBoxSlot* UThematicUiInteractable::AddWidgetToSizeBox(UWidget* WidgetToAdd)
+{
+	if (!SizeBox) { return nullptr; }
 	
-	if (!OldSizeBox) { return; }
-	
-	if (OldSizeBox->HasAnyChildren()) 
+	if (!SizeBox->CanAddMoreChildren()) 
 	{
-		UE_LOGFMT(LogThematicUI, Warning, "{Name}: Attemping to add child to SizeBox. But SizeBox already has a child.", GetName());
+		UE_LOGFMT(LogThematicUI, Warning, "{Name}: Attempting to add child to SizeBox. But SizeBox can not except more children.", GetName());
 	}
 
-	OldSizeBox->AddChild(WidgetToAdd);
+	return Cast<USizeBoxSlot>(SizeBox->AddChild(WidgetToAdd));
 }
 
 bool UThematicUiInteractable::Initialize()
 {
 	const bool bInitializedThisCall = Super::Initialize();
 
-	if (bInitializedThisCall)
+	if (bInitializedThisCall && ShouldSpawnSizeBoxAsRootWidget())
 	{
-		//SizeBox = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass(), FName(TEXT("SizeBox")));
-		//WidgetTree->RootWidget = SizeBox;
+		WidgetTree->RootWidget = SpawnSizeBox();
 	}
 	
 	return bInitializedThisCall;
@@ -188,11 +172,6 @@ void UThematicUiInteractable::SetThemeNormal()
 	
 	CurrentTheme = ETuiCurrentTheme::Default;
 	
-	if (OldSizeBox)
-	{
-		OldSizeBox->SetWidthOverride(GetSizeBoxSize().X);
-		OldSizeBox->SetHeightOverride(GetSizeBoxSize().Y);
-	}
 	if (SizeBox)
 	{
 		SizeBox->SetWidthOverride(GetSizeBoxSize().X);
@@ -208,11 +187,6 @@ void UThematicUiInteractable::SetThemeHovered()
 	
 	CurrentTheme = ETuiCurrentTheme::Hovered;
 	
-	if (OldSizeBox)
-	{
-		OldSizeBox->SetWidthOverride(GetSizeBoxSize().X * GetSizeBoxHoveredSizeMultiplier().X);
-		OldSizeBox->SetHeightOverride(GetSizeBoxSize().Y * GetSizeBoxHoveredSizeMultiplier().Y);
-	}
 	if (SizeBox)
 	{
 		SizeBox->SetWidthOverride(GetSizeBoxSize().X * GetSizeBoxHoveredSizeMultiplier().X);
@@ -228,11 +202,6 @@ void UThematicUiInteractable::SetThemePressed()
 	
 	CurrentTheme = ETuiCurrentTheme::Pressed;
 	
-	if (OldSizeBox)
-	{
-		OldSizeBox->SetWidthOverride(GetSizeBoxSize().X * GetSizeBoxPressedSizeMultiplier().X);
-		OldSizeBox->SetHeightOverride(GetSizeBoxSize().Y * GetSizeBoxPressedSizeMultiplier().Y);
-	}
 	if (SizeBox)
 	{
 		SizeBox->SetWidthOverride(GetSizeBoxSize().X * GetSizeBoxPressedSizeMultiplier().X);
@@ -253,11 +222,6 @@ void UThematicUiInteractable::NativePreConstruct()
 	
 	SetIsFocusable(true);
 	
-	if (OldSizeBox)
-	{
-		OldSizeBox->SetWidthOverride(GetSizeBoxSize().X);
-		OldSizeBox->SetHeightOverride(GetSizeBoxSize().Y);
-	}
 	if (SizeBox)
 	{
 		SizeBox->SetWidthOverride(GetSizeBoxSize().X);
@@ -324,5 +288,15 @@ void UThematicUiInteractable::UnBindTriggeringInputActionToClick()
 	for (FUIActionBindingHandle bindHandle : TriggerBindingHandles)
 	{
 		bindHandle.Unregister();
+	}
+}
+
+UThematicUiInteractable::UThematicUiInteractable()
+{
+	FThematicUiModule& ThematicUiModule = FThematicUiModule::Get();
+	
+	if (UThematicUiSettings* ThematicUiSettings = ThematicUiModule.GetThematicUiSettings())
+	{
+		PrimaryWidgetData = ThematicUiSettings->GetDefaultWidgetData();
 	}
 }

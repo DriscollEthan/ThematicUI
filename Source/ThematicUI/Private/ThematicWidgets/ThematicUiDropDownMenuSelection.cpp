@@ -3,7 +3,11 @@
 
 #include "ThematicWidgets/ThematicUiDropDownMenuSelection.h"
 
+#include <Components/CanvasPanel.h>
 #include <Components/CanvasPanelSlot.h>
+#include <Components/Overlay.h>
+#include <Components/OverlaySlot.h>
+#include <Components/SizeBox.h>
 
 #include "Components/ScrollBox.h"
 #include "Blueprint/SlateBlueprintLibrary.h"
@@ -148,6 +152,45 @@ void UThematicUiDropDownMenuSelection::UpdatePosition()
 	SelectionMenuPosition += SelectionMenuData.SelectionMenuRelativePosition;
 	
 	SetRenderTranslation(SelectionMenuPosition);
+}
+
+bool UThematicUiDropDownMenuSelection::Initialize()
+{
+	const bool bInitializedThisCall = Super::Initialize();
+
+	if (bInitializedThisCall)
+	{
+		// Create Canvas Panel, as the root widget, since this widget requires a CanvasPanel on top to ensure everything is scaled correctly.
+		CanvasPanel = WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), FName(TEXT("CanvasPanel")));
+		WidgetTree->RootWidget = CanvasPanel;
+		CanvasPanel->AddChild(SpawnSizeBox());
+		
+		// Do the rest of the widget initialization similar to the old blueprint verision.
+		Overlay = WidgetTree->ConstructWidget<UOverlay>(UOverlay::StaticClass(), FName(TEXT("Overlay")));
+		AddWidgetToSizeBox(Overlay);
+		
+		BackgroundBlur = WidgetTree->ConstructWidget<UBackgroundBlur>(UBackgroundBlur::StaticClass(), FName(TEXT("BackgroundBlur")));
+		BackgroundImage = WidgetTree->ConstructWidget<UImage>(UImage::StaticClass(), FName(TEXT("BackgroundImage")));
+		ScrollBox = WidgetTree->ConstructWidget<UScrollBox>(UScrollBox::StaticClass(), FName(TEXT("ScrollBox")));
+		
+		if (UOverlaySlot* overlaySlot = Overlay->AddChildToOverlay(BackgroundBlur))
+		{
+			overlaySlot->SetHorizontalAlignment(HAlign_Fill);
+			overlaySlot->SetVerticalAlignment(VAlign_Fill);
+		}
+		if (UOverlaySlot* overlaySlot = Overlay->AddChildToOverlay(BackgroundImage))
+		{
+			overlaySlot->SetHorizontalAlignment(HAlign_Fill);
+			overlaySlot->SetVerticalAlignment(VAlign_Fill);
+		}
+		if (UOverlaySlot* overlaySlot = Overlay->AddChildToOverlay(ScrollBox))
+		{
+			overlaySlot->SetHorizontalAlignment(HAlign_Fill);
+			overlaySlot->SetVerticalAlignment(VAlign_Fill);
+		}
+	}
+	
+	return bInitializedThisCall;
 }
 
 void UThematicUiDropDownMenuSelection::NativeCreated(UThematicUiDropDownMenu* OwnerMenu, TArray<FText>& OptionsArray, const FThematicUISelectionMenuData& NewData)

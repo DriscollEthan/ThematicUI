@@ -6,6 +6,8 @@
 #include <CommonUITypes.h>
 #include <DetailCategoryBuilder.h> 
 #include <ICommonInputModule.h>
+#include <Components/ButtonSlot.h>
+#include <Components/SizeBoxSlot.h>
 #include <Input/CommonUIInputTypes.h>
 
 #include "Components/Button.h"
@@ -237,7 +239,11 @@ bool UThematicUiButton::Initialize()
 	{
 		CommonButton = WidgetTree->ConstructWidget<UCommonButtonInternalBase>(UCommonButtonInternalBase::StaticClass(), FName(TEXT("CommonButton")));
 		
-		AddWidgetToSizeBox(CommonButton);
+		if (USizeBoxSlot* sizeBoxSlot = AddWidgetToSizeBox(CommonButton))
+		{
+			sizeBoxSlot->SetHorizontalAlignment(HAlign_Fill);
+			sizeBoxSlot->SetVerticalAlignment(VAlign_Fill);
+		}
 		CommonButton->SetClickMethod(ClickMethod);
 		CommonButton->SetTouchMethod(TouchMethod);
 		CommonButton->SetPressMethod(PressMethod);
@@ -246,7 +252,11 @@ bool UThematicUiButton::Initialize()
 		CommonButton->SetInteractionEnabled(bInteractionEnabled);
 		
 		TextBlock = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), FName(TEXT("TextBlock")));
-		CommonButton->AddChild(TextBlock);
+		if (UButtonSlot* buttonSlot = Cast<UButtonSlot>(CommonButton->AddChild(TextBlock)))
+		{
+			buttonSlot->SetHorizontalAlignment(HAlign_Center);
+			buttonSlot->SetVerticalAlignment(VAlign_Center);
+		}
 	}
 
 	return bInitializedThisCall;

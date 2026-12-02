@@ -23,6 +23,8 @@
 
 // Class Details
 	// Forward Declarations 
+	class UCanvasPanel;
+	class UOverlay;
 	class UBackgroundBlur;
 	class UImage;
 	class UScrollBox;
@@ -65,13 +67,19 @@ class THEMATICUI_API UThematicUiDropDownMenuSelection : public UThematicUiIntera
 	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess))
 	TObjectPtr<UThematicUiDropDownMenu> OwningDropDownMenuRef;
 	
-	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess, BindWidget))
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess))
+	TObjectPtr<UCanvasPanel> CanvasPanel;
+	
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess))
+	TObjectPtr<UOverlay> Overlay;
+	
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess))
 	TObjectPtr<UBackgroundBlur> BackgroundBlur;
 	
-	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess, BindWidget))
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess))
 	TObjectPtr<UImage> BackgroundImage;
 	
-	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess, BindWidget))
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess))
 	TObjectPtr<UScrollBox> ScrollBox;
 	
 	/**
@@ -109,6 +117,8 @@ class THEMATICUI_API UThematicUiDropDownMenuSelection : public UThematicUiIntera
 
 // Virtual Functions
 	public:
+	virtual bool Initialize() override;
+	
 	virtual void NativeCreated(UThematicUiDropDownMenu* OwnerMenu, TArray<FText>& OptionsArray, const FThematicUISelectionMenuData& NewData);
 	
 	virtual bool TuiHasUserFocus() const override;
@@ -120,6 +130,5 @@ class THEMATICUI_API UThematicUiDropDownMenuSelection : public UThematicUiIntera
 	virtual void NativeDestruct() override;
 	
 	private:
-	
-	
+	virtual bool ShouldSpawnSizeBoxAsRootWidget() override { return false; }
 };

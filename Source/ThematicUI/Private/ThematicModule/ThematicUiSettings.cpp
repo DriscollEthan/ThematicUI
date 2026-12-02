@@ -20,17 +20,53 @@ UInputAction* UThematicUiSettings::GetDefaultClickInputAction() const
 	return DefaultClickInputActionClass;
 }
 
+const FThematicUIMainWidgetData& UThematicUiSettings::GetDefaultWidgetData() const
+{
+	ensureMsgf(bThemeDataLoaded, TEXT("Warning, ThematicUi Theme data not loaded."));
+
+	return DefaultWidgetData;
+}
+
+const FSlateBrush& UThematicUiSettings::GetDefaultDropDownArrowBrush() const
+{
+	ensureMsgf(bThemeDataLoaded, TEXT("Warning, ThematicUi Theme data not loaded."));
+	
+	return DefaultDropDownArrowBrush;
+}
+
+const FThematicUISelectionMenuData& UThematicUiSettings::GetDefaultSelectionMenuData() const
+{
+	ensureMsgf(bThemeDataLoaded, TEXT("Warning, ThematicUi Theme data not loaded."));
+	
+	return DefaultDropDownMenuData;
+}
+
+const FThematicUiRadialSliderData& UThematicUiSettings::GetDefaultRadialSliderData() const
+{
+	ensureMsgf(bThemeDataLoaded, TEXT("Warning, ThematicUi Theme data not loaded."));
+	
+	return DefaultRadialSliderData;
+}
+
+const FThematicUiSliderData& UThematicUiSettings::GetDefaultSliderData() const
+{
+	ensureMsgf(bThemeDataLoaded, TEXT("Warning, ThematicUi Theme data not loaded."));
+	
+	return DefaultSliderData;
+}
+
 void UThematicUiSettings::LoadData()
 {
 	LoadInputData();
-	
-	bInputDataLoaded = true;
+	LoadThemeData();
 }
 
 void UThematicUiSettings::LoadInputData()
 {
 	if (!bInputDataLoaded)
 	{
+		bool bIsAllDataLoaded = true;
+	
 		// If we were created early enough to be disregarded by the GC (which we should be), then we need to 
 		// add all of our members to the root set, since our hard reference to them is totally meaningless to the GC.
 		const bool bIsDisregardForGC = GUObjectArray.IsDisregardForGC(this);
@@ -43,6 +79,7 @@ void UThematicUiSettings::LoadInputData()
 				DefaultCommonInputMappingContextClass->AddToRoot();
 			}
 		}
+		else { bIsAllDataLoaded = false; }
 		
 		DefaultClickInputActionClass = DefaultClickInputAction.LoadSynchronous();
 		if (DefaultClickInputActionClass)
@@ -52,5 +89,27 @@ void UThematicUiSettings::LoadInputData()
 				DefaultClickInputActionClass->AddToRoot();
 			}
 		}
+		else { bIsAllDataLoaded = false; }
+		
+		bInputDataLoaded = bIsAllDataLoaded;
+	}
+}
+
+void UThematicUiSettings::LoadThemeData()
+{
+	if (!bThemeDataLoaded)
+	{
+		bool bAllDataLoaded = true;
+	
+		// If we were created early enough to be disregarded by the GC (which we should be), then we need to 
+		// add all of our members to the root set, since our hard reference to them is totally meaningless to the GC.
+		const bool bIsDisregardForGC = GUObjectArray.IsDisregardForGC(this);
+		
+		if (bIsDisregardForGC)
+		{
+			
+		}
+		
+		bThemeDataLoaded = bAllDataLoaded;
 	}
 }

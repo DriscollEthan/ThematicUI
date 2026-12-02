@@ -22,7 +22,8 @@
 
 
 // Class Details
-	// Forward Declarations 
+	// Forward Declarations
+	class UOverlay;
 	class UThematicUiButton;
 	class UImage;
 	class UThematicUiDropDownMenuSelection;
@@ -54,28 +55,28 @@
 		GENERATED_BODY()
 		
 		/* Selection Menu Widget Theme Data */
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|SelectionMenuData")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData")
 		FThematicUIMainWidgetData SelectionMenuWidgetThemeData;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|SelectionMenuData")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData")
 		FVector2D SelectionMenuSize = FVector2D(250.0f, 100.0f);
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|SelectionMenuData")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData")
 		FVector2D SelectionMenuRelativePosition = FVector2D(0.0f, 0.0f);
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|SelectionMenuData")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "SelectionMenuData")
 		float DelayUntilSelectionMenuDisappearsWithoutUserFocus = 1.0f;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|SelectionMenuData")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData")
 		FMargin SelectionMenuOptionsPadding = FMargin();
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|SelectionMenuData")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData")
 		ESelectionMenuBackground SelectionMenuBackground = ESelectionMenuBackground::None;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|SelectionMenuData", meta = (EditCondition = "SelectionMenuBackground == ESelectionMenuBackground::Image", EditConditionHides))
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData", meta = (EditCondition = "SelectionMenuBackground == ESelectionMenuBackground::Image", EditConditionHides))
 		FSlateBrush BackgroundImageBrush = FSlateBrush();
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|SelectionMenuData", meta = (EditCondition = "SelectionMenuBackground == ESelectionMenuBackground::BackgroundBlur", EditConditionHides))
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData", meta = (EditCondition = "SelectionMenuBackground == ESelectionMenuBackground::BackgroundBlur", EditConditionHides))
 		float BackgroundBlurStrength = 50.0f;
 	};
 	
@@ -83,7 +84,7 @@
 /**
  * 
  */
-UCLASS(HideDropdown, NotPlaceable, Abstract, Category = "ThematicUi", PrioritizeCategories("ThematicUi"))
+UCLASS(Placeable, Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_DropDownMenu"))
 class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiInteractable
 {
 	GENERATED_BODY()
@@ -110,10 +111,13 @@ class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiInteractable
 	FThematicUISelectionMenuData SelectionMenuData;
 
 	private:
-	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess, BindWidget))
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
+	TObjectPtr<UOverlay> Overlay;
+	
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
 	TObjectPtr<UThematicUiButton> DropDownButton;
 	
-	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess, BindWidget))
+	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
 	TObjectPtr<UImage> DropDownArrowImage;
 	
 	UPROPERTY()
@@ -168,6 +172,10 @@ class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiInteractable
 
 // Virtual Functions
 	public:
+	UThematicUiDropDownMenu();
+	
+	virtual bool Initialize() override;
+	
 	virtual void SetThemeNormal() override;
 	
 	virtual void SetThemeHovered() override;
@@ -175,8 +183,6 @@ class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiInteractable
 	virtual void SetThemePressed() override;
 
 	protected:
-	virtual bool Initialize() override;
-	
 	virtual void NativePreConstruct() override;
 	
 	virtual void NativeConstruct() override;

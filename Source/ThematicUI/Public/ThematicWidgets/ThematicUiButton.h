@@ -40,7 +40,7 @@
 /**
  * 
  */
-UCLASS(HideDropdown, Category = "ThematicUi", PrioritizeCategories("ThematicUi"))
+UCLASS(Placeable, Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_Button"))
 class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
 {
 	GENERATED_BODY()
@@ -58,7 +58,7 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
 
 	protected:
 	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi", meta = (MultiLine = "true"))
-	FText Text;
+	FText Text = FText::FromString("Button");
 
 	private:
 	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))

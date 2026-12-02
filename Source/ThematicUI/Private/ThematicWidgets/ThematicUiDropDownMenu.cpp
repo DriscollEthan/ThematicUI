@@ -14,12 +14,14 @@
 
 	// Class Specific Includes
 #include <Blueprint/GameViewportSubsystem.h>
+#include <Components/Overlay.h>
 
 #include "Blueprint/WidgetLayoutLibrary.h"
 #include "Components/Image.h"
 #include "Components/OverlaySlot.h"
 #include "Sound/SoundBase.h"
-	#include "ThematicWidgets/ThematicUiButton.h"
+#include "ThematicModule/ThematicUiSettings.h"
+#include "ThematicWidgets/ThematicUiButton.h"
 #include "ThematicWidgets/ThematicUiDropDownMenuSelection.h"
 
 
@@ -127,6 +129,17 @@ void UThematicUiDropDownMenu::HandleOptionSelected(int SelectedOptionIndex)
 	}
 }
 
+UThematicUiDropDownMenu::UThematicUiDropDownMenu()
+{
+	FThematicUiModule& ThematicUiModule = FThematicUiModule::Get();
+	
+	if (UThematicUiSettings* ThematicUiSettings = ThematicUiModule.GetThematicUiSettings())
+	{
+		DropDownArrowBrush = ThematicUiSettings->GetDefaultDropDownArrowBrush();
+		SelectionMenuData = ThematicUiSettings->GetDefaultSelectionMenuData();
+	}
+}
+
 void UThematicUiDropDownMenu::SetThemeNormal()
 {
 	Super::SetThemeNormal();
@@ -172,6 +185,26 @@ void UThematicUiDropDownMenu::SetThemePressed()
 bool UThematicUiDropDownMenu::Initialize()
 {
 	bool bIsInitializedThisFrame = Super::Initialize();
+	
+	if (bIsInitializedThisFrame)
+	{
+		Overlay = WidgetTree->ConstructWidget<UOverlay>(UOverlay::StaticClass(), FName(TEXT("Overlay")));
+		AddWidgetToSizeBox(Overlay);
+		
+		DropDownButton = WidgetTree->ConstructWidget<UThematicUiButton>(UThematicUiButton::StaticClass(), FName(TEXT("DropDownButton")));
+		DropDownArrowImage = WidgetTree->ConstructWidget<UImage>(UImage::StaticClass(), FName(TEXT("DropDownArrowImage")));
+		
+		if (UOverlaySlot* overlaySlot = Overlay->AddChildToOverlay(DropDownButton))
+		{
+			overlaySlot->SetHorizontalAlignment(HAlign_Fill);
+			overlaySlot->SetVerticalAlignment(VAlign_Fill);
+		}
+		if (UOverlaySlot* overlaySlot = Overlay->AddChildToOverlay(DropDownArrowImage))
+		{
+			overlaySlot->SetHorizontalAlignment(HAlign_Right);
+			overlaySlot->SetVerticalAlignment(VAlign_Center);
+		}
+	}
 	
 	return bIsInitializedThisFrame;
 }

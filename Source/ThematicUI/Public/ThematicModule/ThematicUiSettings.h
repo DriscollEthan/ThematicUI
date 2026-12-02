@@ -14,6 +14,11 @@
 // Project Library Includes
 #include <Engine/DeveloperSettings.h>
 
+#include "ThematicWidgets/ThematicUiDropDownMenu.h"
+#include "ThematicWidgets/ThematicUiInteractable.h"
+#include "ThematicWidgets/ThematicUiRadialSlider.h"
+#include "ThematicWidgets/ThematicUiSlider.h"
+
 // Class Specific Includes
 
 
@@ -38,7 +43,7 @@
 /**
  * 
  */
-UCLASS(config = Game, defaultconfig)
+UCLASS(config = ThematicUi, defaultconfig, meta = (DisplayName = "Thematic Ui Plugin"))
 class THEMATICUI_API UThematicUiSettings : public UDeveloperSettings
 {
 	GENERATED_BODY()
@@ -49,27 +54,53 @@ public:
 
 
 protected:
-	UPROPERTY(Config, EditAnywhere, Category = "Default Input", Meta=(AllowAbstract=false))
+	UPROPERTY(Config, EditAnywhere, Category = "DefaultInput", meta=(AllowAbstract = false, ConfigRestartRequired = true))
 	TSoftObjectPtr<UInputMappingContext> DefaultInputMappingContext;
 	
 	UPROPERTY(Transient)
 	TObjectPtr<UInputMappingContext> DefaultCommonInputMappingContextClass;
 	
-	UPROPERTY(Config, EditAnywhere, Category = "Default Input", Meta=(AllowAbstract=false))
+	UPROPERTY(Config, EditAnywhere, Category = "DefaultInput", meta=(AllowAbstract = false, ConfigRestartRequired = true))
 	TSoftObjectPtr<UInputAction> DefaultClickInputAction;
 	
 	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> DefaultClickInputActionClass;
 	
-
+	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme", meta=(AllowAbstract = false, ConfigRestartRequired = true))
+	FThematicUIMainWidgetData DefaultWidgetData;
+	
+	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|DropDownMenu", meta=(AllowAbstract = false, ConfigRestartRequired = true))
+	FSlateBrush DefaultDropDownArrowBrush;
+	
+	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|DropDownMenu", meta=(AllowAbstract = false, ConfigRestartRequired = true))
+	FThematicUISelectionMenuData DefaultDropDownMenuData;
+	
+	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|RadialSlider", meta=(AllowAbstract = false, ConfigRestartRequired = true))
+	FThematicUiRadialSliderData DefaultRadialSliderData;
+	
+	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|Slider", meta=(AllowAbstract = false, ConfigRestartRequired = true))
+	FThematicUiSliderData DefaultSliderData;
+	
 private:
 	bool bInputDataLoaded = false;
+	
+	bool bThemeDataLoaded = false;
 
 	// Class Functions
 public:
 	UInputMappingContext* GetDefaultInputMappingContext() const;
 	
 	UInputAction* GetDefaultClickInputAction() const;
+	
+	const FThematicUIMainWidgetData& GetDefaultWidgetData() const;
+	
+	const FSlateBrush& GetDefaultDropDownArrowBrush() const;
+	
+		const FThematicUISelectionMenuData& GetDefaultSelectionMenuData() const;
+	
+	const FThematicUiRadialSliderData& GetDefaultRadialSliderData() const;
+	
+	const FThematicUiSliderData& GetDefaultSliderData() const;
 	
 	void LoadData();
 
@@ -78,6 +109,8 @@ protected:
 
 private:
 	void LoadInputData();
+	
+	void LoadThemeData();
 
 	// Project Class Virtual Functions
 public:

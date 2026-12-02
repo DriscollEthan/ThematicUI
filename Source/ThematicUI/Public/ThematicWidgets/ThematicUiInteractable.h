@@ -32,6 +32,7 @@
 	struct FDataTableRowHandle;
 	class UInputAction;
 	struct FUIActionBindingHandle;
+	class USizeBoxSlot;
 	
 	// Delegate Declarations 
 	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FTuiInteractableThemeChangedSignature, UThematicUiInteractable*, Interactable);
@@ -144,9 +145,6 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	ETuiCurrentTheme CurrentTheme = ETuiCurrentTheme::Default;
 
 	private:
-	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess, BindWidget, DeprecatedProperty))
-	TObjectPtr<USizeBox> OldSizeBox;
-	
 	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta = (AllowPrivateAccess))
 	TObjectPtr<USizeBox> SizeBox;
 
@@ -198,13 +196,17 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 		void CalculateAndSetActualWidgetThemeData();
 
 	protected:
-	void AddWidgetToSizeBox(UWidget* WidgetToAdd);
+	USizeBox* SpawnSizeBox();
+
+	USizeBoxSlot* AddWidgetToSizeBox(UWidget* WidgetToAdd);
 	
 	private:
 	virtual void UnBindTriggeringInputActionToClick();
 
 // Virtual Functions
 	public:
+	UThematicUiInteractable();
+	
 	virtual bool Initialize() override;
 	
 	UFUNCTION(BlueprintCallable, CallInEditor, Category = "ThematicUi")
@@ -251,6 +253,6 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 
 	virtual void BindTriggeringInputActionToClick();
 	
-	
 	private:
+	virtual bool ShouldSpawnSizeBoxAsRootWidget() { return true; }
 };

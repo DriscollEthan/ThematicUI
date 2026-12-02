@@ -3,6 +3,8 @@
 
 #include "ThematicWidgets/ThematicUiTextBlock.h"
 
+#include <Components/BorderSlot.h>
+
 #include "Components/Border.h"
 #include "Components/TextBlock.h"
 
@@ -49,6 +51,26 @@ void UThematicUiTextBlock::SetJustification(const ETextJustify::Type& NewJustifi
 	{
 		TextBlock->SetJustification(Justification);
 	}
+}
+
+bool UThematicUiTextBlock::Initialize()
+{
+	const bool bInitializedThisCall = Super::Initialize();
+
+	if (bInitializedThisCall)
+	{
+		Border = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), FName(TEXT("Border")));
+		AddWidgetToSizeBox(Border);
+		
+		TextBlock = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), FName(TEXT("TextBlock")));
+		if (UBorderSlot* borderSlot = Cast<UBorderSlot>(Border->AddChild(TextBlock)))
+		{
+			borderSlot->SetHorizontalAlignment(HAlign_Fill);
+			borderSlot->SetVerticalAlignment(VAlign_Center);
+		}
+	}
+	
+	return bInitializedThisCall;
 }
 
 void UThematicUiTextBlock::NativePreConstruct()
