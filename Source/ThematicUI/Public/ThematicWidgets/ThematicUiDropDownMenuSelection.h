@@ -106,6 +106,9 @@ class THEMATICUI_API UThematicUiDropDownMenuSelection : public UThematicUiIntera
 	UFUNCTION()
 	void HandleOptionSelected(UThematicUiButton* ButtonPressed);
 	
+	UFUNCTION()
+	void HandleOptionButtonFocused(UThematicUiInteractable* Interactable);
+	
 	private:
 	void HandleOptionSelected(int32 SelectedIndex);
 	

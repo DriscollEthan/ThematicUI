@@ -90,7 +90,7 @@ void UThematicUiDropDownMenu::HandleDropDownButtonPressed(UThematicUiButton* Pre
 	
 	verifyf(SelectionMenu->IsValidLowLevel(), TEXT("UThematicUiDropDownMenu::HandleDropDownButtonPressed, SelectionMenu == nullptr || Failed To Create"));
 	
-	SelectionMenu->AddToViewport(MAX_int32 - 10);
+	SelectionMenu->AddToViewport(MAX_int32 - 100);
 	
 	SelectionMenu->SetOwningPlayer(GetOwningPlayer());
 	SelectionMenu->NativeCreated(this, Options, SelectionMenuData);

@@ -73,6 +73,7 @@ void UThematicUiDropDownMenuSelection::CreateOptionButtons()
 		}
 		
 		Button->OnTuiButtonClickedDelegate.AddUniqueDynamic(this, &ThisClass::HandleOptionSelected);
+		Button->OnTuiInteractableSetToHoveredTheme.AddUniqueDynamic(this, &ThisClass::HandleOptionButtonFocused);
 	}
 }
 
@@ -116,6 +117,11 @@ void UThematicUiDropDownMenuSelection::HandleOptionSelected(UThematicUiButton* B
 	{
 		HandleOptionSelected(SelectionButtonsMap.FindRef(ButtonPressed));
 	}
+}
+
+void UThematicUiDropDownMenuSelection::HandleOptionButtonFocused(UThematicUiInteractable* Interactable)
+{
+	ScrollBox->ScrollWidgetIntoView(Interactable, true, EDescendantScrollDestination::IntoView, 5);
 }
 
 void UThematicUiDropDownMenuSelection::HandleOptionSelected(int32 SelectedIndex)
