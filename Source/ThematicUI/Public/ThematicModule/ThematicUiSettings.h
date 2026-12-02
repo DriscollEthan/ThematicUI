@@ -108,7 +108,11 @@ protected:
 
 
 private:
+	bool IsInputDataLoaded();
+
 	void LoadInputData();
+	
+	bool IsThemeDataLoaded();
 	
 	void LoadThemeData();
 

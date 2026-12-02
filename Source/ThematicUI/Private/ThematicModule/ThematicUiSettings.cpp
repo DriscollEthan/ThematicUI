@@ -61,6 +61,16 @@ void UThematicUiSettings::LoadData()
 	LoadThemeData();
 }
 
+bool UThematicUiSettings::IsInputDataLoaded()
+{
+	if (!bInputDataLoaded)
+	{
+		LoadInputData();
+	}
+	
+	return bInputDataLoaded;
+}
+
 void UThematicUiSettings::LoadInputData()
 {
 	if (!bInputDataLoaded)
@@ -93,6 +103,16 @@ void UThematicUiSettings::LoadInputData()
 		
 		bInputDataLoaded = bIsAllDataLoaded;
 	}
+}
+
+bool UThematicUiSettings::IsThemeDataLoaded()
+{
+	if (!bThemeDataLoaded)
+	{
+		LoadThemeData();
+	}
+	
+	return bThemeDataLoaded;
 }
 
 void UThematicUiSettings::LoadThemeData()

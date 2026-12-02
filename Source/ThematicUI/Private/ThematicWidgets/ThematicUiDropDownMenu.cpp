@@ -85,15 +85,8 @@ void UThematicUiDropDownMenu::SetSelectionMenuOptionsPadding(const FMargin& NewS
 }
 
 void UThematicUiDropDownMenu::HandleDropDownButtonPressed(UThematicUiButton* PressedButton)
-{
-	// @todo Creation and Setup Options Logic
-	if (!SelectionMenuSubclass->IsValidLowLevel() || DropDownButton != PressedButton)
-	{
-		UE_LOGFMT(LogThematicUI, Error, "UThematicUiDropDownMenu::HandleDropDownButtonPressed(), {Name}::SelectionMenuSubclass is INVALID", GetName());
-		return;
-	}
-	
-	SelectionMenu = CreateWidget<UThematicUiDropDownMenuSelection>(GetOwningPlayer(), SelectionMenuSubclass, NAME_None);
+{	
+	SelectionMenu = CreateWidget<UThematicUiDropDownMenuSelection>(GetOwningPlayer(), UThematicUiDropDownMenuSelection::StaticClass(), NAME_None);
 	
 	verifyf(SelectionMenu->IsValidLowLevel(), TEXT("UThematicUiDropDownMenu::HandleDropDownButtonPressed, SelectionMenu == nullptr || Failed To Create"));
 	

@@ -14,10 +14,10 @@
 	// Project Library Includes
 	#include "ThematicUiInteractable.h"
 	
-// Class Specific Includes
+	// Class Specific Includes
 	#include "ThematicWidgets/ThematicUiDropDownMenu.h"
 	
-// UE Generated Includes
+	// UE Generated Includes
 	#include "ThematicUiDropDownMenuSelection.generated.h"
 
 
@@ -56,9 +56,6 @@ class THEMATICUI_API UThematicUiDropDownMenuSelection : public UThematicUiIntera
 	protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
 	TArray<FText> Options;
-	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "ThematicUi")
-	TSubclassOf<UThematicUiButton> DropDownButtonSubclass;
 	
 	UPROPERTY(BlueprintReadWrite, Category = "ThematicUi")
 	FThematicUISelectionMenuData SelectionMenuData;
@@ -131,4 +128,6 @@ class THEMATICUI_API UThematicUiDropDownMenuSelection : public UThematicUiIntera
 	
 	private:
 	virtual bool ShouldSpawnSizeBoxAsRootWidget() override { return false; }
+	
+	virtual bool ShouldForceSizeBoxSizeToMinSize() override { return true; }
 };

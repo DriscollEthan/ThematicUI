@@ -40,7 +40,7 @@
 /**
  * 
  */
-UCLASS(Placeable, Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_Button"))
+UCLASS(Placeable, ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_Button"))
 class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
 {
 	GENERATED_BODY()

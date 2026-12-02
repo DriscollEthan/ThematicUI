@@ -8,6 +8,7 @@
 #include <Components/Overlay.h>
 #include <Components/OverlaySlot.h>
 #include <Components/SizeBox.h>
+#include <Components/SizeBoxSlot.h>
 
 #include "Components/ScrollBox.h"
 #include "Blueprint/SlateBlueprintLibrary.h"
@@ -49,15 +50,9 @@ void UThematicUiDropDownMenuSelection::HandleTickCheckForUserFocus()
 
 void UThematicUiDropDownMenuSelection::CreateOptionButtons()
 {
-	if (!DropDownButtonSubclass->IsValidLowLevel())
-	{
-		UE_LOGFMT(LogThematicUI, Error, "UThematicUiDropDownMenuSelection::NativeCreated, {Name}::DropDownButtonSubclass is NOT VALID", GetName());
-		return;
-	}
-	
 	for (int i = 0; i < Options.Num(); i++)
 	{
-		UThematicUiButton* Button = CreateWidget<UThematicUiButton>(this, DropDownButtonSubclass, NAME_None);
+		UThematicUiButton* Button = WidgetTree->ConstructWidget<UThematicUiButton>(UThematicUiButton::StaticClass(), NAME_None);
 		
 		verifyf(Button != nullptr, TEXT("UThematicUiDropDownMenuSelection::NativeCreated, Button Created For Options Menu == nullptr"));
 		
@@ -163,7 +158,10 @@ bool UThematicUiDropDownMenuSelection::Initialize()
 		// Create Canvas Panel, as the root widget, since this widget requires a CanvasPanel on top to ensure everything is scaled correctly.
 		CanvasPanel = WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), FName(TEXT("CanvasPanel")));
 		WidgetTree->RootWidget = CanvasPanel;
-		CanvasPanel->AddChild(SpawnSizeBox());
+		if (UCanvasPanelSlot* CanvasPanelSlot = Cast<UCanvasPanelSlot>(CanvasPanel->AddChild(SpawnSizeBox())))
+		{
+			CanvasPanelSlot->SetAutoSize(true);
+		}
 		
 		// Do the rest of the widget initialization similar to the old blueprint verision.
 		Overlay = WidgetTree->ConstructWidget<UOverlay>(UOverlay::StaticClass(), FName(TEXT("Overlay")));
@@ -203,7 +201,7 @@ void UThematicUiDropDownMenuSelection::NativeCreated(UThematicUiDropDownMenu* Ow
 	
 	SetPrimaryWidgetData(SelectionMenuData.SelectionMenuWidgetThemeData);
 	
-	SetSizeBoxSize(SelectionMenuData.SelectionMenuSize);
+	SetMinSizeBoxSize(SelectionMenuData.SelectionMenuSize);
 	
 	switch (SelectionMenuData.SelectionMenuBackground)
 	{

@@ -84,7 +84,7 @@
 /**
  * 
  */
-UCLASS(Placeable, Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_DropDownMenu"))
+UCLASS(Placeable, ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_DropDownMenu"))
 class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiInteractable
 {
 	GENERATED_BODY()
@@ -103,9 +103,6 @@ class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiInteractable
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Getter, Setter, Category = "ThematicUi")
 	FSlateBrush DropDownArrowBrush;
-	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "ThematicUi")
-	TSubclassOf<UThematicUiDropDownMenuSelection> SelectionMenuSubclass;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
 	FThematicUISelectionMenuData SelectionMenuData;

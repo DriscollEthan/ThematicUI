@@ -27,11 +27,7 @@ void UThematicUiInteractable::SetPrimaryWidgetData(const FThematicUIMainWidgetDa
 	
 	CalculateAndSetActualWidgetThemeData();
 	
-	if (SizeBox)
-	{
-		SizeBox->SetWidthOverride(PrimaryWidgetData.SizeBoxSize.X);
-		SizeBox->SetHeightOverride(PrimaryWidgetData.SizeBoxSize.Y);
-	}
+	SetMinSizeBoxSize(GetMinSizeBoxSize());
 }
 
 const FThematicUiThemeData& UThematicUiInteractable::GetActualThemeData() const
@@ -64,51 +60,65 @@ void UThematicUiInteractable::SetWidgetThemeOverrideData(FThematicUIThemeDataOve
 	CalculateAndSetActualWidgetThemeData();
 }
 
-const FVector2D& UThematicUiInteractable::GetSizeBoxSize() const
+const FVector2D& UThematicUiInteractable::GetMinSizeBoxSize() const
 {
-	return PrimaryWidgetData.SizeBoxSize;
+	return PrimaryWidgetData.MinSizeBoxSize;
 }
 
-void UThematicUiInteractable::SetSizeBoxSize(const FVector2D& NewSizeBoxSize)
+void UThematicUiInteractable::NativeSetMinSizeBoxSize(const FVector2D& NewMinSizeBoxSize)
 {
-	PrimaryWidgetData.SizeBoxSize = NewSizeBoxSize;
-
 	if (SizeBox)
 	{
-		SizeBox->SetWidthOverride(PrimaryWidgetData.SizeBoxSize.X);
-		SizeBox->SetHeightOverride(PrimaryWidgetData.SizeBoxSize.Y);
+		if (ShouldForceSizeBoxSizeToMinSize())
+		{
+			SizeBox->SetWidthOverride(PrimaryWidgetData.MinSizeBoxSize.X);
+			SizeBox->SetHeightOverride(PrimaryWidgetData.MinSizeBoxSize.Y);
+		}
+		else
+		{
+			SizeBox->ClearWidthOverride();
+			SizeBox->ClearHeightOverride();
+		
+			SizeBox->SetMinDesiredWidth(PrimaryWidgetData.MinSizeBoxSize.X);
+			SizeBox->SetMinDesiredHeight(PrimaryWidgetData.MinSizeBoxSize.Y);
+		}
 	}
+}
+
+void UThematicUiInteractable::SetMinSizeBoxSize(const FVector2D& NewMinSizeBoxSize)
+{
+	PrimaryWidgetData.MinSizeBoxSize = NewMinSizeBoxSize;
+	
+	NativeSetMinSizeBoxSize(GetMinSizeBoxSize());
 }
 
 const FVector2D& UThematicUiInteractable::GetSizeBoxHoveredSizeMultiplier() const
 {
-	return PrimaryWidgetData.SizeBoxHoveredSizeMultiplier;
+	return PrimaryWidgetData.MinSizeBoxHoveredSizeMultiplier;
 }
 
 void UThematicUiInteractable::SetSizeBoxHoveredSizeMultiplier(const FVector2D& NewGetSizeBoxHoveredSizeMultiplier)
 {
-	PrimaryWidgetData.SizeBoxHoveredSizeMultiplier = NewGetSizeBoxHoveredSizeMultiplier;
+	PrimaryWidgetData.MinSizeBoxHoveredSizeMultiplier = NewGetSizeBoxHoveredSizeMultiplier;
 	
-	if (SizeBox)
+	if (CurrentTheme == ETuiCurrentTheme::Hovered)
 	{
-		SizeBox->SetWidthOverride(GetSizeBoxSize().X * GetSizeBoxHoveredSizeMultiplier().X);
-		SizeBox->SetHeightOverride(GetSizeBoxSize().Y * GetSizeBoxHoveredSizeMultiplier().Y);
+		NativeSetMinSizeBoxSize(GetMinSizeBoxSize()* GetSizeBoxHoveredSizeMultiplier());
 	}
 }
 
 const FVector2D& UThematicUiInteractable::GetSizeBoxPressedSizeMultiplier() const
 {
-	return PrimaryWidgetData.SizeBoxPressedSizeMultiplier;
+	return PrimaryWidgetData.MinSizeBoxPressedSizeMultiplier;
 }
 
 void UThematicUiInteractable::SetSizeBoxPressedSizeMultiplier(const FVector2D& NewSizeBoxPressedSizeMultiplier)
 {
-	PrimaryWidgetData.SizeBoxPressedSizeMultiplier = NewSizeBoxPressedSizeMultiplier;
+	PrimaryWidgetData.MinSizeBoxPressedSizeMultiplier = NewSizeBoxPressedSizeMultiplier;
 	
-	if (SizeBox)
+	if (CurrentTheme == ETuiCurrentTheme::Pressed)
 	{
-		SizeBox->SetWidthOverride(GetSizeBoxSize().X * GetSizeBoxPressedSizeMultiplier().X);
-		SizeBox->SetHeightOverride(GetSizeBoxSize().Y * GetSizeBoxPressedSizeMultiplier().Y);
+		NativeSetMinSizeBoxSize(GetMinSizeBoxSize() * GetSizeBoxPressedSizeMultiplier());
 	}
 }
 
@@ -172,11 +182,7 @@ void UThematicUiInteractable::SetThemeNormal()
 	
 	CurrentTheme = ETuiCurrentTheme::Default;
 	
-	if (SizeBox)
-	{
-		SizeBox->SetWidthOverride(GetSizeBoxSize().X);
-		SizeBox->SetHeightOverride(GetSizeBoxSize().Y);
-	}
+	SetMinSizeBoxSize(GetMinSizeBoxSize());
 	
 	OnTuiInteractableSetToNormalTheme.Broadcast(this);
 }
@@ -186,12 +192,7 @@ void UThematicUiInteractable::SetThemeHovered()
 	UE_LOGFMT(LogThematicUI, Log, "{Name} is setting theme to hovered settings", GetName());
 	
 	CurrentTheme = ETuiCurrentTheme::Hovered;
-	
-	if (SizeBox)
-	{
-		SizeBox->SetWidthOverride(GetSizeBoxSize().X * GetSizeBoxHoveredSizeMultiplier().X);
-		SizeBox->SetHeightOverride(GetSizeBoxSize().Y * GetSizeBoxHoveredSizeMultiplier().Y);
-	}
+	NativeSetMinSizeBoxSize(GetMinSizeBoxSize() * GetSizeBoxHoveredSizeMultiplier());
 	
 	OnTuiInteractableSetToHoveredTheme.Broadcast(this);
 }
@@ -202,11 +203,7 @@ void UThematicUiInteractable::SetThemePressed()
 	
 	CurrentTheme = ETuiCurrentTheme::Pressed;
 	
-	if (SizeBox)
-	{
-		SizeBox->SetWidthOverride(GetSizeBoxSize().X * GetSizeBoxPressedSizeMultiplier().X);
-		SizeBox->SetHeightOverride(GetSizeBoxSize().Y * GetSizeBoxPressedSizeMultiplier().Y);
-	}
+	NativeSetMinSizeBoxSize(GetMinSizeBoxSize() * GetSizeBoxPressedSizeMultiplier());
 	
 	OnTuiInteractableSetToPressedTheme.Broadcast(this);
 }
@@ -222,11 +219,7 @@ void UThematicUiInteractable::NativePreConstruct()
 	
 	SetIsFocusable(true);
 	
-	if (SizeBox)
-	{
-		SizeBox->SetWidthOverride(GetSizeBoxSize().X);
-		SizeBox->SetHeightOverride(GetSizeBoxSize().Y);
-	}
+	SetMinSizeBoxSize(GetMinSizeBoxSize());
 	
 	CalculateAndSetActualWidgetThemeData();
 	

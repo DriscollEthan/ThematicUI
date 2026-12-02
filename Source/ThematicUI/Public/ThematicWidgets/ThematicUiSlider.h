@@ -68,7 +68,7 @@
 /**
  * 
  */
-UCLASS(Placeable, Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_Slider"))
+UCLASS(Placeable, ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_Slider"))
 class THEMATICUI_API UThematicUiSlider : public UThematicUiInteractable
 {
 	GENERATED_BODY()

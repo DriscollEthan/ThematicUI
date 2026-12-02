@@ -96,6 +96,11 @@ void FThematicUiModule::CreateThematicUiSettings()
 
 class UThematicUiSettings* FThematicUiModule::GetThematicUiSettings()
 {
+	if (ThematicUiSettings)
+	{
+		ThematicUiSettings->LoadData();
+	}
+
 	return ThematicUiSettings;
 }
 

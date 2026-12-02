@@ -63,15 +63,15 @@
 			
 			/* Size Box Data */
 			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
-			FVector2D SizeBoxSize = FVector2D(250.0f, 50.0f);
+			FVector2D MinSizeBoxSize = FVector2D(250.0f, 50.0f);
 			
 			/* Size Box Multiplier When Hovered */
 			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
-			FVector2D SizeBoxHoveredSizeMultiplier = FVector2D(1.0f, 1.0f);
+			FVector2D MinSizeBoxHoveredSizeMultiplier = FVector2D(1.0f, 1.0f);
 			
 			/* Size Box Multiplier When Pressed */
 			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
-			FVector2D SizeBoxPressedSizeMultiplier = FVector2D(1.0f, 1.0f);
+			FVector2D MinSizeBoxPressedSizeMultiplier = FVector2D(1.0f, 1.0f);
 	};
 
 
@@ -173,12 +173,14 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void SetWidgetThemeOverrideData(FThematicUIThemeDataOverride NewWidgetThemeOverrideData);
 
-		// Returns Normal SizeBoxSize
+		// Returns Normal MinSizeBoxSize
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-		const FVector2D& GetSizeBoxSize() const;
+		const FVector2D& GetMinSizeBoxSize() const;
+
+		void NativeSetMinSizeBoxSize(const FVector2D& NewMinSizeBoxSize);
 
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-		void SetSizeBoxSize(const FVector2D& NewSizeBoxSize);
+		void SetMinSizeBoxSize(const FVector2D& NewMinSizeBoxSize);
 		
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
 		const FVector2D& GetSizeBoxHoveredSizeMultiplier() const;
@@ -255,4 +257,7 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	
 	private:
 	virtual bool ShouldSpawnSizeBoxAsRootWidget() { return true; }
+
+	UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters", meta = (AllowPrivateAccess))
+	virtual bool ShouldForceSizeBoxSizeToMinSize() { return false; }
 };
