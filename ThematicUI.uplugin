@@ -1,9 +1,9 @@
 {
 	"FileVersion": 3,
 	"Version": 1,
-	"VersionName": "1.0",
-	"FriendlyName": "Thematic UI",
-	"Description": "Thematic UI was designed to stop the need to go through many different widgets just to change the color of your UI Theme. I got tired of doing this too many times, so I created Thematic UI whcih also has preset Widgets.",
+	"VersionName": "3.0",
+	"FriendlyName": "Thematic Ui",
+	"Description": "Thematic Ui is a set of widgets, that adhere to one pre set theme. Tying into Common UI's input system for full controller support, it provides all the tools you need to rapidely create, and tweak UI.",
 	"Category": "UI",
 	"CreatedBy": "Ethan Driscoll",
 	"CreatedByURL": "",
