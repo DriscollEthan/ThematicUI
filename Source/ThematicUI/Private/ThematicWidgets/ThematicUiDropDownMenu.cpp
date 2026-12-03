@@ -137,6 +137,9 @@ void UThematicUiDropDownMenu::SetThemeDefault()
 {
 	Super::SetThemeDefault();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (DropDownButton)
 	{
 		DropDownButton->SetThemeDefault();
@@ -150,6 +153,9 @@ void UThematicUiDropDownMenu::SetThemeDefault()
 void UThematicUiDropDownMenu::SetThemeHovered()
 {
 	Super::SetThemeHovered();
+	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
 	
 	if (DropDownButton)
 	{
@@ -165,6 +171,9 @@ void UThematicUiDropDownMenu::SetThemePressed()
 {
 	Super::SetThemePressed();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (DropDownButton)
 	{
 		DropDownButton->SetThemePressed();
@@ -172,6 +181,20 @@ void UThematicUiDropDownMenu::SetThemePressed()
 	else
 	{
 		UE_LOGFMT(LogThematicUI, Error, "UThematicUiDropDownMenu::SetThemePressed : UThematicUiDropDownMenu::DropDownButton == nullptr");
+	}
+}
+
+void UThematicUiDropDownMenu::SetThemeDisabled()
+{
+	Super::SetThemeDisabled();
+	
+	if (DropDownButton)
+	{
+		DropDownButton->SetThemeDisabled();
+	}
+	else
+	{
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiDropDownMenu::SetThemeDisabled : UThematicUiDropDownMenu::DropDownButton == nullptr");
 	}
 }
 

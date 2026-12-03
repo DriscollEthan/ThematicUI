@@ -111,6 +111,8 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
 	virtual void SetThemeHovered() override;
 	
 	virtual void SetThemePressed() override;
+	
+	virtual void SetThemeDisabled() override;
 
 	protected:
 	virtual void NativePreConstruct() override;

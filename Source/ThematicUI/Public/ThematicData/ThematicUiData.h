@@ -91,6 +91,10 @@ struct FThematicUiThemeData
 	/* Pressed Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
 	FThematicUITheme PressedTheme;
+	
+	/* Disabled Theme */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
+	FThematicUITheme DisabledTheme;
 };
 
 USTRUCT(BlueprintType)
@@ -233,6 +237,10 @@ struct FThematicUIThemeDataOverride
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
 	FThematicUIThemeOverride PressedThemeOverride;
 	
+	/* Disabled Theme */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
+	FThematicUIThemeOverride DisabledThemeOverride;
+	
 	FThematicUiThemeData ConvertToThemeData() const
 	{
 		FThematicUiThemeData ThemeData;
@@ -241,6 +249,7 @@ struct FThematicUIThemeDataOverride
 		ThemeData.DefaultTheme = DefaultThemeOverride.ConvertToTheme();
 		ThemeData.HoveredTheme = HoveredThemeOverride.ConvertToTheme();
 		ThemeData.PressedTheme = PressedThemeOverride.ConvertToTheme();
+		ThemeData.DisabledTheme = DisabledThemeOverride.ConvertToTheme();
 		
 		return ThemeData;
 	}
@@ -253,6 +262,7 @@ struct FThematicUIThemeDataOverride
 		ThemeData.DefaultTheme = DefaultThemeOverride.ConvertToTheme(InThemeData.DefaultTheme);
 		ThemeData.HoveredTheme = HoveredThemeOverride.ConvertToTheme(InThemeData.HoveredTheme);
 		ThemeData.PressedTheme = PressedThemeOverride.ConvertToTheme(InThemeData.PressedTheme);
+		ThemeData.DisabledTheme = DisabledThemeOverride.ConvertToTheme(InThemeData.DisabledTheme);
 		
 		return ThemeData;
 	}
@@ -265,6 +275,7 @@ struct FThematicUIThemeDataOverride
 		ThemeData.DefaultTheme = DefaultThemeOverride.ConvertToTheme(InThemeData.DefaultThemeOverride);
 		ThemeData.HoveredTheme = HoveredThemeOverride.ConvertToTheme(InThemeData.HoveredThemeOverride);
 		ThemeData.PressedTheme = PressedThemeOverride.ConvertToTheme(InThemeData.PressedThemeOverride);
+		ThemeData.DisabledTheme = DisabledThemeOverride.ConvertToTheme(InThemeData.DisabledThemeOverride);
 		
 		return ThemeData;
 	}
@@ -276,6 +287,7 @@ struct FThematicUIThemeDataOverride
 		DefaultThemeOverride.ConvertFromTheme(InThemeData.DefaultTheme);
 		HoveredThemeOverride.ConvertFromTheme(InThemeData.HoveredTheme);
 		PressedThemeOverride.ConvertFromTheme(InThemeData.PressedTheme);
+		DisabledThemeOverride.ConvertFromTheme(InThemeData.DisabledTheme);
 		
 		return *this;
 	}
@@ -288,6 +300,7 @@ struct FThematicUIThemeDataOverride
 		ThemeData.DefaultThemeOverride = FThematicUIThemeOverride::ForceThemeOverride(InThemeData.DefaultTheme);
 		ThemeData.HoveredThemeOverride = FThematicUIThemeOverride::ForceThemeOverride(InThemeData.HoveredTheme);
 		ThemeData.PressedThemeOverride = FThematicUIThemeOverride::ForceThemeOverride(InThemeData.PressedTheme);
+		ThemeData.DisabledThemeOverride = FThematicUIThemeOverride::ForceThemeOverride(InThemeData.DisabledTheme);
 		
 		return ThemeData;
 	}

@@ -342,6 +342,12 @@ const float UThematicUiRadialSlider::CalculateCurrentValue(const float Percentag
 
 void UThematicUiRadialSlider::HandleFloatValueChanged(const float NewValue)
 {
+	if (GetIsDisabled())
+	{
+		SetCurrentValue(GetCurrentValue());
+		return;
+	}
+
 	SetCurrentValue(CalculateCurrentValue(NewValue));
 	SetText(GetText());
 	TUiValueChanged.Broadcast(GetCurrentValue());
@@ -362,13 +368,13 @@ void UThematicUiRadialSlider::HandleControllerUnFocused()
 
 void UThematicUiRadialSlider::HandleControllerToggled()
 {
-	if (CurrentTheme == ETuiCurrentTheme::Pressed)
+	if (CurrentTheme == ETuiCurrentTheme::Pressed && TuiHasUserFocus())
 	{
 		HandleControllerUnFocused();
 		
 		ResetDefaultNavigation();
 	}
-	else if (CurrentTheme == ETuiCurrentTheme::Hovered)
+	else if (CurrentTheme == ETuiCurrentTheme::Hovered && TuiHasUserFocus())
 	{
 		HandleControllerFocus();
 	
@@ -455,7 +461,9 @@ UThematicUiRadialSlider::UThematicUiRadialSlider()
 	
 	if (UThematicUiSettings* ThematicUiSettings = ThematicUiModule.GetThematicUiSettings())
 	{
-		RadialSliderData = ThematicUiSettings->GetDefaultRadialSliderData();	
+		RadialSliderData = ThematicUiSettings->GetDefaultRadialSliderData();
+		SetMinSizeBoxSize(FVector2D(GetMinSizeBoxSize().X, GetMinSizeBoxSize().X));
+		SetShouldForceSizeToSizeBoxSize(true);
 	}
 }
 
@@ -496,13 +504,19 @@ void UThematicUiRadialSlider::SetThemeDefault()
 {
 	Super::SetThemeDefault();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (RadialSlider && Image && TextBlock)
 	{
+		RadialSlider->SetIsEnabled(true);
+	
 		// Set Slider Theme
 		FSlateBrush ThumbBrush = GetThumbImage();
 		ThumbBrush.TintColor = ThumbBrush.TintColor.GetSpecifiedColor() * GetActualThemeData().DefaultTheme.Image.TintColor.GetSpecifiedColor();
 		RadialSlider->WidgetStyle.NormalThumbImage = ThumbBrush;
 		RadialSlider->WidgetStyle.HoveredThumbImage = ThumbBrush;
+		RadialSlider->WidgetStyle.DisabledThumbImage = ThumbBrush;
 		RadialSlider->SetSliderProgressColor(GetActualThemeData().DefaultTheme.FillColor);
 		RadialSlider->SetSliderBarColor(GetSliderHandleColor().GetSpecifiedColor());
 		
@@ -527,13 +541,19 @@ void UThematicUiRadialSlider::SetThemeHovered()
 {
 	Super::SetThemeHovered();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (RadialSlider && Image && TextBlock)
 	{
+		RadialSlider->SetIsEnabled(true);
+	
 		// Set Slider Theme
 		FSlateBrush ThumbBrush = GetThumbImage();
 		ThumbBrush.TintColor = ThumbBrush.TintColor.GetSpecifiedColor() * GetActualThemeData().HoveredTheme.Image.TintColor.GetSpecifiedColor();
 		RadialSlider->WidgetStyle.NormalThumbImage = ThumbBrush;
 		RadialSlider->WidgetStyle.HoveredThumbImage = ThumbBrush;
+		RadialSlider->WidgetStyle.DisabledThumbImage = ThumbBrush;
 		RadialSlider->SetSliderProgressColor(GetActualThemeData().HoveredTheme.FillColor);
 		RadialSlider->SetSliderBarColor(GetActualThemeData().HoveredTheme.Image.TintColor.GetSpecifiedColor());
 		
@@ -558,13 +578,19 @@ void UThematicUiRadialSlider::SetThemePressed()
 {
 	Super::SetThemePressed();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (RadialSlider && Image && TextBlock)
 	{
+		RadialSlider->SetIsEnabled(true);
+	
 		// Set Slider Theme
 		FSlateBrush ThumbBrush = GetThumbImage();
 		ThumbBrush.TintColor = ThumbBrush.TintColor.GetSpecifiedColor() * GetActualThemeData().PressedTheme.Image.TintColor.GetSpecifiedColor();
 		RadialSlider->WidgetStyle.NormalThumbImage = ThumbBrush;
 		RadialSlider->WidgetStyle.HoveredThumbImage = ThumbBrush;
+		RadialSlider->WidgetStyle.DisabledThumbImage = ThumbBrush;
 		RadialSlider->SetSliderProgressColor(GetActualThemeData().PressedTheme.FillColor);
 		RadialSlider->SetSliderBarColor(GetActualThemeData().PressedTheme.Image.TintColor.GetSpecifiedColor());
 		
@@ -582,6 +608,40 @@ void UThematicUiRadialSlider::SetThemePressed()
 	else
 	{
 		UE_LOGFMT(LogThematicUI, Error, "UThematicUiRadialSlider::SetThemePressed : UThematicUiRadialSlider::RadialSlider == nullptr || UThematicUiRadialSlider::Image == nullptr || UThematicUiRadialSlider::TextBlock == nullptr");
+	}
+}
+
+void UThematicUiRadialSlider::SetThemeDisabled()
+{
+	Super::SetThemeDisabled();
+	
+	if (RadialSlider && Image && TextBlock)
+	{
+		RadialSlider->SetIsEnabled(false);
+	
+		// Set Slider Theme
+		FSlateBrush ThumbBrush = GetThumbImage();
+		ThumbBrush.TintColor = ThumbBrush.TintColor.GetSpecifiedColor() * GetActualThemeData().DisabledTheme.Image.TintColor.GetSpecifiedColor();
+		RadialSlider->WidgetStyle.NormalThumbImage = ThumbBrush;
+		RadialSlider->WidgetStyle.HoveredThumbImage = ThumbBrush;
+		RadialSlider->WidgetStyle.DisabledThumbImage = ThumbBrush;
+		RadialSlider->SetSliderProgressColor(GetActualThemeData().DisabledTheme.FillColor);
+		RadialSlider->SetSliderBarColor(GetSliderHandleColor().GetSpecifiedColor());
+		
+		// Set Image Theme
+		FSlateBrush ImageBrush = GetActualThemeData().DisabledTheme.Image;
+		ImageBrush.OutlineSettings.RoundingType = ESlateBrushRoundingType::HalfHeightRadius;
+		Image->SetBrush(ImageBrush);
+		
+		// Set TextBlock Theme
+		FSlateFontInfo FontInfo = GetActualThemeData().DisabledTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().DisabledTheme.TextColor);
+	}
+	else
+	{
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiRadialSlider::SetThemeDisabled : UThematicUiRadialSlider::RadialSlider == nullptr || UThematicUiRadialSlider::Image == nullptr || UThematicUiRadialSlider::TextBlock == nullptr");
 	}
 }
 
@@ -650,6 +710,8 @@ FReply UThematicUiRadialSlider::NativeOnFocusReceived(const FGeometry& InGeometr
 
 void UThematicUiRadialSlider::BindTriggeringInputActionToClick()
 {
+	Super::BindTriggeringInputActionToClick();
+
 	if (CommonUI::IsEnhancedInputSupportEnabled() && TriggeringEnhancedInputAction)
 	{
 		FBindUIActionArgs BindArgs(TriggeringEnhancedInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerToggled));

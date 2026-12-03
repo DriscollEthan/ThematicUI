@@ -107,6 +107,9 @@ void UThematicUiTextBlock::SetThemeDefault()
 {
 	Super::SetThemeDefault();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (Border && TextBlock)
 	{
 		Border->SetBrush(GetActualThemeData().DefaultTheme.Image);
@@ -124,6 +127,9 @@ void UThematicUiTextBlock::SetThemeDefault()
 void UThematicUiTextBlock::SetThemeHovered()
 {
 	Super::SetThemeHovered();
+	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
 	
 	if (Border && TextBlock)
 	{
@@ -143,6 +149,9 @@ void UThematicUiTextBlock::SetThemePressed()
 {
 	Super::SetThemePressed();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (Border && TextBlock)
 	{
 		Border->SetBrush(GetActualThemeData().DefaultTheme.Image);
@@ -154,5 +163,23 @@ void UThematicUiTextBlock::SetThemePressed()
 	else
 	{
 		UE_LOGFMT(LogThematicUI, Error, "UThematicUiTextBlock::SetThemePressed : UThematicUiTextBlock::Border == nullptr || UThematicUiTextBlock::TextBlock == nullptr");
+	}
+}
+
+void UThematicUiTextBlock::SetThemeDisabled()
+{
+	Super::SetThemeDisabled();
+	
+	if (Border && TextBlock)
+	{
+		Border->SetBrush(GetActualThemeData().DisabledTheme.Image);
+		FSlateFontInfo FontInfo = GetActualThemeData().DisabledTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().DisabledTheme.TextColor);
+	}
+	else
+	{
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiTextBlock::SetThemeDisabled : UThematicUiTextBlock::Border == nullptr || UThematicUiTextBlock::TextBlock == nullptr");
 	}
 }

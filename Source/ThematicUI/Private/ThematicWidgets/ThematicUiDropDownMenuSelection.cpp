@@ -206,7 +206,7 @@ void UThematicUiDropDownMenuSelection::NativeCreated(UThematicUiDropDownMenu* Ow
 	
 	SelectionMenuData = NewData;
 	
-	SelectionMenuData.SelectionMenuWidgetThemeData.ShouldForceSizeToSizeBoxSize = true;
+	SelectionMenuData.SelectionMenuWidgetThemeData.bShouldForceSizeToSizeBoxSize = true;
 	
 	SetPrimaryWidgetData(SelectionMenuData.SelectionMenuWidgetThemeData);
 	

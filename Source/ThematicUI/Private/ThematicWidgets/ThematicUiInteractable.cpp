@@ -108,7 +108,7 @@ void UThematicUiInteractable::NativeSetMinSizeBoxSize(const FVector2D& NewMinSiz
 {
 	if (SizeBox)
 	{
-		if (PrimaryWidgetData.ShouldForceSizeToSizeBoxSize)
+		if (PrimaryWidgetData.bShouldForceSizeToSizeBoxSize)
 		{
 			SizeBox->SetWidthOverride(PrimaryWidgetData.MinSizeBoxSize.X);
 			SizeBox->SetHeightOverride(PrimaryWidgetData.MinSizeBoxSize.Y);
@@ -161,14 +161,14 @@ void UThematicUiInteractable::SetSizeBoxPressedSizeMultiplier(const FVector2D& N
 	}
 }
 
-const bool UThematicUiInteractable::GetShouldForceSizeToSizeBoxSize()
+const bool UThematicUiInteractable::GetShouldForceSizeToSizeBoxSize() const
 {
-	return PrimaryWidgetData.ShouldForceSizeToSizeBoxSize;
+	return PrimaryWidgetData.bShouldForceSizeToSizeBoxSize;
 }
 
 void UThematicUiInteractable::SetShouldForceSizeToSizeBoxSize(bool NewShouldForceSizeToSizeBoxSize)
 {
-	PrimaryWidgetData.ShouldForceSizeToSizeBoxSize = NewShouldForceSizeToSizeBoxSize;
+	PrimaryWidgetData.bShouldForceSizeToSizeBoxSize = NewShouldForceSizeToSizeBoxSize;
 	
 	switch (CurrentTheme)
 	{
@@ -183,6 +183,32 @@ void UThematicUiInteractable::SetShouldForceSizeToSizeBoxSize(bool NewShouldForc
 		case ETuiCurrentTheme::Pressed:
 		SetMinSizeBoxSize(GetMinSizeBoxSize() * GetSizeBoxPressedSizeMultiplier());
 		break;
+	}
+}
+
+const bool UThematicUiInteractable::GetIsDisabled() const
+{
+	return PrimaryWidgetData.bIsDisabled;
+}
+
+void UThematicUiInteractable::SetIsDisabled(bool NewIsDisabled)
+{
+	PrimaryWidgetData.bIsDisabled = NewIsDisabled;
+	
+	SetIsFocusable(GetIsDisabled());
+	
+	if (GetIsDisabled())
+	{
+		SetThemeDisabled();
+		UnBindTriggeringInputActionToClick();
+	}
+	else
+	{
+		if (TuiHasUserFocus())
+		{
+			SetThemeHovered();
+			BindTriggeringInputActionToClick();
+		}
 	}
 }
 
@@ -246,6 +272,12 @@ void UThematicUiInteractable::SetThemeDefault()
 	
 	CurrentTheme = ETuiCurrentTheme::Default;
 	
+	if (GetIsDisabled())
+	{
+		SetThemeDisabled();
+		return;
+	}
+	
 	SetMinSizeBoxSize(GetMinSizeBoxSize());
 	
 	OnTuiInteractableSetToDefaultTheme.Broadcast(this);
@@ -272,9 +304,18 @@ void UThematicUiInteractable::SetThemePressed()
 	OnTuiInteractableSetToPressedTheme.Broadcast(this);
 }
 
+void UThematicUiInteractable::SetThemeDisabled()
+{
+	UE_LOGFMT(LogThematicUI, Log, "{Name} is setting theme to disabled settings", GetName());
+	
+	NativeSetMinSizeBoxSize(GetMinSizeBoxSize());
+	
+	OnTuiInteractableSetToDisabledTheme.Broadcast(this);
+}
+
 bool UThematicUiInteractable::TuiHasUserFocus() const
 {
-	return CurrentTheme == ETuiCurrentTheme::Hovered || CurrentTheme == ETuiCurrentTheme::Pressed;
+	return CurrentTheme == ETuiCurrentTheme::Hovered || CurrentTheme == ETuiCurrentTheme::Pressed && !GetIsDisabled();
 }
 
 void UThematicUiInteractable::NativePreConstruct()
@@ -337,7 +378,11 @@ void UThematicUiInteractable::NativeOnRemovedFromFocusPath(const FFocusEvent& In
 
 void UThematicUiInteractable::BindTriggeringInputActionToClick()
 {
-	TriggerBindingHandles.SetNum(2);
+	if (GetIsDisabled())
+	{
+		UnBindTriggeringInputActionToClick();
+		return;
+	}
 }
 
 void UThematicUiInteractable::UnBindTriggeringInputActionToClick()

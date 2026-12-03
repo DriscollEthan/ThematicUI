@@ -89,7 +89,10 @@
 			 * This should ONLY be turned on for very specific cases where you ALWAYS need a widget to retain a specific pixel size, no matter what.
 			 */
 			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
-			bool ShouldForceSizeToSizeBoxSize = false;
+			bool bShouldForceSizeToSizeBoxSize = false;
+			
+			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
+			bool bIsDisabled = false;
 	};
 
 
@@ -111,6 +114,9 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 
 	UPROPERTY(BlueprintAssignable, Category = "ThematicUi|Events")
 	FTuiInteractableThemeChangedSignature OnTuiInteractableSetToPressedTheme;
+	
+	UPROPERTY(BlueprintAssignable, Category = "ThematicUi|Events")
+	FTuiInteractableThemeChangedSignature OnTuiInteractableSetToDisabledTheme;
 	
 	protected:
 	/* Primary Widget Data */
@@ -199,10 +205,16 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 		void SetSizeBoxPressedSizeMultiplier(const FVector2D& NewSizeBoxPressedSizeMultiplier);
 		
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-		const bool GetShouldForceSizeToSizeBoxSize();
+		const bool GetShouldForceSizeToSizeBoxSize() const;
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void SetShouldForceSizeToSizeBoxSize(bool NewShouldForceSizeToSizeBoxSize);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const bool GetIsDisabled() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetIsDisabled(bool NewIsDisabled);
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void CalculateAndSetActualWidgetThemeData();
@@ -229,6 +241,9 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 	
 	UFUNCTION(BlueprintCallable, CallInEditor, Category = "ThematicUi")
 	virtual void SetThemePressed();
+	
+	UFUNCTION(BlueprintCallable, CallInEditor, Category = "ThematicUi")
+	virtual void SetThemeDisabled();
 	
 	UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
 	virtual bool TuiHasUserFocus() const;

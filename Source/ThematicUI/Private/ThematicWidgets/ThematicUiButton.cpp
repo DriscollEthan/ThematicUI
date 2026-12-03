@@ -63,8 +63,13 @@ void UThematicUiButton::SetThemeDefault()
 {
 	Super::SetThemeDefault();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (CommonButton && TextBlock) [[likely]]
 	{
+		CommonButton->SetIsEnabled(true);
+	
 		CommonButton->SetInteractionEnabled(false);
 	
 		// Create Button Style to Change
@@ -74,6 +79,7 @@ void UThematicUiButton::SetThemeDefault()
 		Style.SetNormal(GetActualThemeData().DefaultTheme.Image);
 		Style.SetHovered(GetActualThemeData().DefaultTheme.Image);
 		Style.SetPressed(GetActualThemeData().DefaultTheme.Image);
+		Style.SetDisabled(GetActualThemeData().DefaultTheme.Image);
 	
 		// Set Sounds
 		Style.SetHoveredSound(GetActualThemeData().HoveredTheme.Sound);
@@ -98,8 +104,13 @@ void UThematicUiButton::SetThemeHovered()
 {
 	Super::SetThemeHovered();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (CommonButton && TextBlock) [[likely]]
 	{
+		CommonButton->SetIsEnabled(true);
+	
 		CommonButton->SetInteractionEnabled(true);
 	
 		// Create Button Style to Change
@@ -109,6 +120,7 @@ void UThematicUiButton::SetThemeHovered()
 		Style.SetNormal(GetActualThemeData().HoveredTheme.Image);
 		Style.SetHovered(GetActualThemeData().HoveredTheme.Image);
 		Style.SetPressed(GetActualThemeData().HoveredTheme.Image);
+		Style.SetDisabled(GetActualThemeData().HoveredTheme.Image);
 	
 		// Set Sounds
 		Style.SetHoveredSound(GetActualThemeData().HoveredTheme.Sound);
@@ -125,7 +137,7 @@ void UThematicUiButton::SetThemeHovered()
 	}
 	else
 	{
-		UE_LOGFMT(LogThematicUI, Error, "UThematicUiButton::SetThemeDefault : UThematicUiButton::Button == nullptr || UThematicUiButton::TextBlock == nullptr");
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiButton::SetThemeHovered : UThematicUiButton::Button == nullptr || UThematicUiButton::TextBlock == nullptr");
 	}
 }
 
@@ -133,8 +145,13 @@ void UThematicUiButton::SetThemePressed()
 {
 	Super::SetThemePressed();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (CommonButton && TextBlock) [[likely]]
 	{
+		CommonButton->SetIsEnabled(true);
+	
 		// Create Button Style to Change
 		FButtonStyle Style;
 
@@ -142,6 +159,7 @@ void UThematicUiButton::SetThemePressed()
 		Style.SetNormal(GetActualThemeData().PressedTheme.Image);
 		Style.SetHovered(GetActualThemeData().PressedTheme.Image);
 		Style.SetPressed(GetActualThemeData().PressedTheme.Image);
+		Style.SetDisabled(GetActualThemeData().PressedTheme.Image);
 	
 		// Set Sounds
 		Style.SetHoveredSound(GetActualThemeData().HoveredTheme.Sound);
@@ -155,6 +173,42 @@ void UThematicUiButton::SetThemePressed()
 		FontInfo.Size = GetActualFontSize();
 		TextBlock->SetFont(FontInfo);
 		TextBlock->SetColorAndOpacity(GetActualThemeData().PressedTheme.TextColor);
+	}
+	else
+	{
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiButton::SetThemePressed : UThematicUiButton::Button == nullptr || UThematicUiButton::TextBlock == nullptr");
+	}
+}
+
+void UThematicUiButton::SetThemeDisabled()
+{
+	Super::SetThemeDisabled();
+	
+	if (CommonButton && TextBlock) [[likely]]
+	{
+		CommonButton->SetIsEnabled(false);
+	
+		// Create Button Style to Change
+		FButtonStyle Style;
+
+		// Set Image Settings / SlateBrush
+		Style.SetNormal(GetActualThemeData().DisabledTheme.Image);
+		Style.SetHovered(GetActualThemeData().DisabledTheme.Image);
+		Style.SetPressed(GetActualThemeData().DisabledTheme.Image);
+		Style.SetDisabled(GetActualThemeData().DisabledTheme.Image);
+	
+		// Set Sounds
+		Style.SetHoveredSound(GetActualThemeData().DisabledTheme.Sound);
+		Style.SetPressedSound(GetActualThemeData().DisabledTheme.Sound);
+	
+		// Set Button Style
+		CommonButton->SetStyle(Style);
+	
+		//Set Text Style
+		FSlateFontInfo FontInfo = GetActualThemeData().DisabledTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().DisabledTheme.TextColor);
 	}
 	else
 	{
@@ -198,8 +252,6 @@ void UThematicUiButton::BindTriggeringInputActionToClick()
 
 		TriggerBindingHandles.Add(RegisterUIActionBinding(BindArgs));
 	}
-	
-	
 	
 	FDataTableRowHandle defaultTriggerAction = ICommonInputModule::Get().GetSettings().GetDefaultClickAction();
 	UInputAction* defaultTriggerInputAction = FThematicUiModule::Get().GetThematicUiSettings()->GetDefaultClickInputAction();

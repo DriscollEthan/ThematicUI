@@ -198,14 +198,21 @@ const float UThematicUiSlider::CalculateCurrentValue(const float Percentage) con
 
 void UThematicUiSlider::HandleFloatValueChanged(const float NewValue)
 {
+	if (GetIsDisabled())
+	{
+		SetCurrentValue(GetCurrentValue());
+		return;
+	}
+
 	SetCurrentValue(CalculateCurrentValue(NewValue));
-	ProgressBar->SetPercent(GetPercentage());
 	SetText(GetText());
 	TUiOnValueChanged.Broadcast(GetCurrentValue());
 }
 
 void UThematicUiSlider::HandleControllerFocus()
 {
+	if (GetIsDisabled()) { return; }
+	
 	SetThemePressed();
 	if (USoundBase* SoundBase = Cast<USoundBase>(GetActualThemeData().PressedTheme.Sound.GetResourceObject()))
 		PlaySound(SoundBase);
@@ -219,13 +226,13 @@ void UThematicUiSlider::HandleControllerUnFocused()
 
 void UThematicUiSlider::HandleControllerToggled()
 {
-	if (CurrentTheme == ETuiCurrentTheme::Pressed)
+	if (CurrentTheme == ETuiCurrentTheme::Pressed && TuiHasUserFocus())
 	{
 		HandleControllerUnFocused();
 		
 		ResetDefaultNavigation();
 	}
-	else if (CurrentTheme == ETuiCurrentTheme::Hovered)
+	else if (CurrentTheme == ETuiCurrentTheme::Hovered && TuiHasUserFocus())
 	{
 		HandleControllerFocus();
 	
@@ -354,8 +361,13 @@ void UThematicUiSlider::SetThemeDefault()
 {
 	Super::SetThemeDefault();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (Slider && ProgressBar && TextBlock)
 	{
+		Slider->SetIsEnabled(true);
+	
 		// Set Slider
 		FSliderStyle SliderStyle;
 		
@@ -364,6 +376,7 @@ void UThematicUiSlider::SetThemeDefault()
 		BarBrush.DrawAs = ESlateBrushDrawType::NoDrawType;
 		SliderStyle.SetNormalBarImage(BarBrush);
 		SliderStyle.SetHoveredBarImage(BarBrush);
+		SliderStyle.SetDisabledBarImage(BarBrush);
 		
 		// Setup Thumb Style
 		FSlateBrush ThumbBrush = GetActualThemeData().DefaultTheme.Image;
@@ -372,6 +385,7 @@ void UThematicUiSlider::SetThemeDefault()
 		ThumbBrush.TintColor = GetActualThemeData().DefaultTheme.FillColor;
 		SliderStyle.SetNormalThumbImage(ThumbBrush);
 		SliderStyle.SetHoveredThumbImage(ThumbBrush);
+		SliderStyle.SetDisabledThumbImage(ThumbBrush);
 		
 		Slider->SetWidgetStyle(SliderStyle);
 		
@@ -404,8 +418,13 @@ void UThematicUiSlider::SetThemeHovered()
 {
 	Super::SetThemeHovered();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (Slider && ProgressBar && TextBlock)
 	{
+		Slider->SetIsEnabled(true);
+	
 		// Set Slider
 		FSliderStyle SliderStyle;
 		
@@ -414,6 +433,7 @@ void UThematicUiSlider::SetThemeHovered()
 		BarBrush.DrawAs = ESlateBrushDrawType::NoDrawType;
 		SliderStyle.SetNormalBarImage(BarBrush);
 		SliderStyle.SetHoveredBarImage(BarBrush);
+		SliderStyle.SetDisabledBarImage(BarBrush);
 		
 		// Setup Thumb Style
 		FSlateBrush ThumbBrush = GetActualThemeData().HoveredTheme.Image;
@@ -422,6 +442,7 @@ void UThematicUiSlider::SetThemeHovered()
 		ThumbBrush.TintColor = GetActualThemeData().HoveredTheme.FillColor;
 		SliderStyle.SetNormalThumbImage(ThumbBrush);
 		SliderStyle.SetHoveredThumbImage(ThumbBrush);
+		SliderStyle.SetDisabledThumbImage(ThumbBrush);
 		
 		Slider->SetWidgetStyle(SliderStyle);
 		
@@ -454,8 +475,13 @@ void UThematicUiSlider::SetThemePressed()
 {
 	Super::SetThemePressed();
 	
+	// Early Return if Disabled
+	if (GetIsDisabled()) { return; }
+	
 	if (Slider && ProgressBar && TextBlock)
 	{
+		Slider->SetIsEnabled(true);
+	
 		// Set Slider
 		FSliderStyle SliderStyle;
 		
@@ -464,6 +490,7 @@ void UThematicUiSlider::SetThemePressed()
 		BarBrush.DrawAs = ESlateBrushDrawType::NoDrawType;
 		SliderStyle.SetNormalBarImage(BarBrush);
 		SliderStyle.SetHoveredBarImage(BarBrush);
+		SliderStyle.SetDisabledBarImage(BarBrush);
 		
 		// Setup Thumb Style
 		FSlateBrush ThumbBrush = GetActualThemeData().PressedTheme.Image;
@@ -472,6 +499,7 @@ void UThematicUiSlider::SetThemePressed()
 		ThumbBrush.TintColor = GetActualThemeData().PressedTheme.FillColor;
 		SliderStyle.SetNormalThumbImage(ThumbBrush);
 		SliderStyle.SetHoveredThumbImage(ThumbBrush);
+		SliderStyle.SetDisabledThumbImage(ThumbBrush);
 		
 		Slider->SetWidgetStyle(SliderStyle);
 		
@@ -497,6 +525,60 @@ void UThematicUiSlider::SetThemePressed()
 	else
 	{
 		UE_LOGFMT(LogThematicUI, Error, "UThematicUiSlider::SetThemePressed : UThematicUiSlider::Slider == nullptr || UThematicUiSlider::ProgressBar == nullptr || UThematicUiSlider::TextBlock == nullptr");
+	}
+}
+
+void UThematicUiSlider::SetThemeDisabled()
+{
+	Super::SetThemeDisabled();
+	
+	if (Slider && ProgressBar && TextBlock)
+	{
+		Slider->SetIsEnabled(false);
+	
+		// Set Slider
+		FSliderStyle SliderStyle;
+		
+		// Setup Bar Style
+		FSlateBrush BarBrush = GetActualThemeData().DisabledTheme.Image;
+		BarBrush.DrawAs = ESlateBrushDrawType::NoDrawType;
+		SliderStyle.SetNormalBarImage(BarBrush);
+		SliderStyle.SetHoveredBarImage(BarBrush);
+		SliderStyle.SetDisabledBarImage(BarBrush);
+		
+		// Setup Thumb Style
+		FSlateBrush ThumbBrush = GetActualThemeData().DisabledTheme.Image;
+		ThumbBrush.ImageSize = GetThumbSize();
+		ThumbBrush.OutlineSettings.CornerRadii = GetActualThemeData().DisabledTheme.Image.OutlineSettings.CornerRadii / 3;
+		ThumbBrush.TintColor = GetActualThemeData().DisabledTheme.FillColor;
+		SliderStyle.SetNormalThumbImage(ThumbBrush);
+		SliderStyle.SetHoveredThumbImage(ThumbBrush);
+		SliderStyle.SetDisabledThumbImage(ThumbBrush);
+		
+		Slider->SetWidgetStyle(SliderStyle);
+		
+		// Set Progress Bar
+		FProgressBarStyle BarStyle;
+		
+		// Set BackgroundImage
+		BarStyle.SetBackgroundImage(GetActualThemeData().DisabledTheme.Image);
+		
+		// Set FillImage
+		FSlateBrush FillBrush = GetActualThemeData().DisabledTheme.Image;
+		FillBrush.TintColor = GetActualThemeData().DisabledTheme.FillColor;
+		BarStyle.SetFillImage(FillBrush);
+		
+		ProgressBar->SetWidgetStyle(BarStyle);
+		
+		// Set TextBlock
+		FSlateFontInfo FontInfo = GetActualThemeData().DisabledTheme.TextFont;
+		FontInfo.Size = GetActualFontSize();
+		TextBlock->SetFont(FontInfo);
+		TextBlock->SetColorAndOpacity(GetActualThemeData().DisabledTheme.TextColor);
+	}
+	else
+	{
+		UE_LOGFMT(LogThematicUI, Error, "UThematicUiSlider::SetThemeDisabled : UThematicUiSlider::Slider == nullptr || UThematicUiSlider::ProgressBar == nullptr || UThematicUiSlider::TextBlock == nullptr");
 	}
 }
 
@@ -549,6 +631,8 @@ FReply UThematicUiSlider::NativeOnFocusReceived(const FGeometry& InGeometry, con
 
 void UThematicUiSlider::BindTriggeringInputActionToClick()
 {
+	Super::BindTriggeringInputActionToClick();
+
 	if (CommonUI::IsEnhancedInputSupportEnabled() && TriggeringEnhancedInputAction)
 	{
 		FBindUIActionArgs BindArgs(TriggeringEnhancedInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleControllerToggled));
