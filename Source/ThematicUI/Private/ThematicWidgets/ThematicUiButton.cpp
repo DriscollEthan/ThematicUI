@@ -28,6 +28,39 @@ void UThematicUiButton::SetText(const FText& value)
 	}
 }
 
+TEnumAsByte<EButtonPressMethod::Type> UThematicUiButton::GetPressMethod() const
+{
+	return PressMethod;
+}
+
+void UThematicUiButton::SetPressMethod(EButtonPressMethod::Type NewPressMethod)
+{
+	PressMethod = NewPressMethod;
+	CommonButton->SetPressMethod(PressMethod);
+}
+
+TEnumAsByte<EButtonClickMethod::Type> UThematicUiButton::GetClickMethod() const
+{
+	return ClickMethod;
+}
+
+void UThematicUiButton::SetClickMethod(EButtonClickMethod::Type NewClickMethod)
+{
+	ClickMethod = NewClickMethod;
+	CommonButton->SetClickMethod(ClickMethod);
+}
+
+TEnumAsByte<EButtonTouchMethod::Type> UThematicUiButton::GetTouchMethod() const
+{
+	return TouchMethod;
+}
+
+void UThematicUiButton::SetTouchMethod(EButtonTouchMethod::Type NewTouchMethod)
+{
+	TouchMethod = NewTouchMethod;
+	CommonButton->SetTouchMethod(TouchMethod);
+}
+
 void UThematicUiButton::NativePreConstruct()
 {
 	Super::NativePreConstruct();
@@ -44,9 +77,11 @@ void UThematicUiButton::NativeConstruct()
 	
 	CommonButton->OnPressed.AddUniqueDynamic(this, &ThisClass::HandleButtonPressed);
 	CommonButton->OnReleased.AddUniqueDynamic(this, &ThisClass::HandleButtonReleased);
-	CommonButton->SetButtonEnabled(true);
+	CommonButton->SetInteractionEnabled(true);
 	CommonButton->SetButtonFocusable(true);
-	CommonButton->SetPressMethod(EButtonPressMethod::Type::ButtonPress);
+	CommonButton->SetPressMethod(PressMethod);
+	CommonButton->SetClickMethod(ClickMethod);
+	CommonButton->SetTouchMethod(TouchMethod);
 }
 
 FReply UThematicUiButton::NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent)
@@ -301,12 +336,6 @@ bool UThematicUiButton::Initialize()
 			sizeBoxSlot->SetHorizontalAlignment(HAlign_Fill);
 			sizeBoxSlot->SetVerticalAlignment(VAlign_Fill);
 		}
-		CommonButton->SetClickMethod(ClickMethod);
-		CommonButton->SetTouchMethod(TouchMethod);
-		CommonButton->SetPressMethod(PressMethod);
-		CommonButton->SetButtonFocusable(IsFocusable());
-		CommonButton->SetButtonEnabled(bButtonEnabled);
-		CommonButton->SetInteractionEnabled(bInteractionEnabled);
 		
 		TextBlock = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), FName(TEXT("TextBlock")));
 		if (UButtonSlot* buttonSlot = Cast<UButtonSlot>(CommonButton->AddChild(TextBlock)))

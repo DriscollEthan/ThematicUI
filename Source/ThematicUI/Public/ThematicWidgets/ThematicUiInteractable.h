@@ -205,13 +205,13 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 		void SetSizeBoxPressedSizeMultiplier(const FVector2D& NewSizeBoxPressedSizeMultiplier);
 		
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-		const bool GetShouldForceSizeToSizeBoxSize() const;
+		bool GetShouldForceSizeToSizeBoxSize() const;
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void SetShouldForceSizeToSizeBoxSize(bool NewShouldForceSizeToSizeBoxSize);
 		
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-		const bool GetIsDisabled() const;
+		bool GetIsDisabled() const;
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void SetIsDisabled(bool NewIsDisabled);

@@ -69,12 +69,6 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
 	TEnumAsByte<EButtonTouchMethod::Type> TouchMethod = EButtonTouchMethod::DownAndUp;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
-	bool bInteractionEnabled = true;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
-	bool bButtonEnabled = true;
 
 	private:
 	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
@@ -87,11 +81,35 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
 // Class Functions
 	public:
 	/* Getters and Setters */
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const FText& GetText() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetText(const FText& NewText);
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
+		const FText& GetText() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetText(const FText& NewText);
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
+		TEnumAsByte<EButtonPressMethod::Type> GetPressMethod() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetPressMethod(EButtonPressMethod::Type NewPressMethod);
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
+		TEnumAsByte<EButtonClickMethod::Type> GetClickMethod() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetClickMethod(EButtonClickMethod::Type NewClickMethod);
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
+		TEnumAsByte<EButtonTouchMethod::Type> GetTouchMethod() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetTouchMethod(EButtonTouchMethod::Type NewTouchMethod);
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
+		bool GetIsInteractionEnabled() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetIsInteractionEnabled(bool NewIsInteractionEnabled);
 	
 	protected:
 	UFUNCTION()

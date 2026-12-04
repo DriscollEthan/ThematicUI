@@ -64,6 +64,7 @@
 		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData")
 		FVector2D SelectionMenuRelativePosition = FVector2D(0.0f, 50.0f);
 		
+		/* @todo NEW NAME ADD COMMENT?! */
 		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "SelectionMenuData")
 		float DelayUntilSelectionMenuDisappearsWithoutUserFocus = 1.0f;
 		
@@ -152,10 +153,46 @@ class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiInteractable
 		void SetSelectionMenuSize(const FVector2D& NewSelectionMenuSize);
 		
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const FVector2D& GetSelectionMenuPosition() const;
+		
+		// Doesn't change size until you reopen the selection menu
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetSelectionMenuPosition(const FVector2D& NewSelectionMenuPosition);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		float GetDelayUntilSelectionMenuDisappearsWithoutUserFocus() const;
+		
+		// Doesn't change size until you reopen the selection menu
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetDelayUntilSelectionMenuDisappearsWithoutUserFocus(float NewDelayUntilSelectionMenuDisappearsWithoutUserFocus);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
 		const FMargin& GetSelectionMenuOptionsPadding() const;
 		
+		// Doesn't change size until you reopen the selection menu
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void SetSelectionMenuOptionsPadding(const FMargin& NewSelectionMenuOptionsPadding);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		ESelectionMenuBackground GetSelectionMenuBackground() const;
+		
+		// Doesn't change size until you reopen the selection menu
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetSelectionMenuBackground(ESelectionMenuBackground NewSelectionMenuBackground);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const FSlateBrush& GetSelectionMenuBackgroundBrush() const;
+		
+		// Doesn't change size until you reopen the selection menu
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetSelectionMenuBackgroundBrush(const FSlateBrush& NewSelectionMenuBackgroundBrush);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		 float GetSelectionMenuBackgroundBlurStrength() const;
+		
+		// Doesn't change size until you reopen the selection menu
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetSelectionMenuBackgroundBlurStrength(float NewSelectionMenuBackgroundBlurStrength);
 
 	protected:
 	UFUNCTION()

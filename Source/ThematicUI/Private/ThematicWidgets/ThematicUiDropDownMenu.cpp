@@ -74,6 +74,26 @@ void UThematicUiDropDownMenu::SetSelectionMenuSize(const FVector2D& NewSelection
 	SelectionMenuData.SelectionMenuSize = NewSelectionMenuSize;
 }
 
+const FVector2D& UThematicUiDropDownMenu::GetSelectionMenuPosition() const
+{
+	return SelectionMenuData.SelectionMenuRelativePosition;
+}
+
+void UThematicUiDropDownMenu::SetSelectionMenuPosition(const FVector2D& NewSelectionMenuPosition)
+{
+	SelectionMenuData.SelectionMenuRelativePosition = NewSelectionMenuPosition;
+}
+
+float UThematicUiDropDownMenu::GetDelayUntilSelectionMenuDisappearsWithoutUserFocus() const
+{
+	return SelectionMenuData.DelayUntilSelectionMenuDisappearsWithoutUserFocus;
+}
+
+void UThematicUiDropDownMenu::SetDelayUntilSelectionMenuDisappearsWithoutUserFocus(float NewDelayUntilSelectionMenuDisappearsWithoutUserFocus)
+{
+	SelectionMenuData.DelayUntilSelectionMenuDisappearsWithoutUserFocus = NewDelayUntilSelectionMenuDisappearsWithoutUserFocus;
+}
+
 const FMargin& UThematicUiDropDownMenu::GetSelectionMenuOptionsPadding() const
 {	
 	return SelectionMenuData.SelectionMenuOptionsPadding;
@@ -82,6 +102,36 @@ const FMargin& UThematicUiDropDownMenu::GetSelectionMenuOptionsPadding() const
 void UThematicUiDropDownMenu::SetSelectionMenuOptionsPadding(const FMargin& NewSelectionMenuOptionsPadding)
 {
 	SelectionMenuData.SelectionMenuOptionsPadding = NewSelectionMenuOptionsPadding;
+}
+
+ESelectionMenuBackground UThematicUiDropDownMenu::GetSelectionMenuBackground() const
+{
+	return SelectionMenuData.SelectionMenuBackground;
+}
+
+void UThematicUiDropDownMenu::SetSelectionMenuBackground(ESelectionMenuBackground NewSelectionMenuBackground)
+{
+	SelectionMenuData.SelectionMenuBackground = NewSelectionMenuBackground;
+}
+
+const FSlateBrush& UThematicUiDropDownMenu::GetSelectionMenuBackgroundBrush() const
+{
+	return SelectionMenuData.BackgroundImageBrush;
+}
+
+void UThematicUiDropDownMenu::SetSelectionMenuBackgroundBrush(const FSlateBrush& NewSelectionMenuBackgroundBrush)
+{
+	SelectionMenuData.BackgroundImageBrush = NewSelectionMenuBackgroundBrush;
+}
+
+float UThematicUiDropDownMenu::GetSelectionMenuBackgroundBlurStrength() const
+{
+	return SelectionMenuData.BackgroundBlurStrength;
+}
+
+void UThematicUiDropDownMenu::SetSelectionMenuBackgroundBlurStrength(float NewSelectionMenuBackgroundBlurStrength)
+{
+	SelectionMenuData.BackgroundBlurStrength = NewSelectionMenuBackgroundBlurStrength;
 }
 
 void UThematicUiDropDownMenu::HandleDropDownButtonPressed(UThematicUiButton* PressedButton)

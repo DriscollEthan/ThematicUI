@@ -161,7 +161,7 @@ void UThematicUiInteractable::SetSizeBoxPressedSizeMultiplier(const FVector2D& N
 	}
 }
 
-const bool UThematicUiInteractable::GetShouldForceSizeToSizeBoxSize() const
+bool UThematicUiInteractable::GetShouldForceSizeToSizeBoxSize() const
 {
 	return PrimaryWidgetData.bShouldForceSizeToSizeBoxSize;
 }
@@ -186,7 +186,7 @@ void UThematicUiInteractable::SetShouldForceSizeToSizeBoxSize(bool NewShouldForc
 	}
 }
 
-const bool UThematicUiInteractable::GetIsDisabled() const
+bool UThematicUiInteractable::GetIsDisabled() const
 {
 	return PrimaryWidgetData.bIsDisabled;
 }
