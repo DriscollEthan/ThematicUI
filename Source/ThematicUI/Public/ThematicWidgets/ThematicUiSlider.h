@@ -40,28 +40,28 @@
 	{
 		GENERATED_BODY()
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Value")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Value")
 		float CurrentValue = 0.5f;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Value")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|Value")
 		FVector2D ValueRange = FVector2D(0.0f, 1.0f);
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Value")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|Value")
 		float StepAmount = 0.1f;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Visual")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|Visual")
 		bool bIsHorizontal = true;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Visual")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|Visual")
 		FVector2D ThumbSize = FVector2D(8.0f, 80.0f);
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Text", meta = (MultiLine = "true"))
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|Text", meta = (MultiLine = "true"))
 		FText Text = FText::FromString("Slider");
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Text")
 		ESliderTextOptions SliderTextOptions = ESliderTextOptions::AlwaysShowTextAndValue;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Text")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|Text")
 		bool bShowValueAsPercentage = false;
 	};
 
@@ -79,7 +79,7 @@ class THEMATICUI_API UThematicUiSlider : public UThematicUiInteractable
 	FTUiSliderValueChangedDelegate TUiOnValueChanged;
 
 	protected:
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi", meta = (ShowOnlyInnerProperties))
 	FThematicUiSliderData SliderData;
 
 	private:
@@ -95,68 +95,70 @@ class THEMATICUI_API UThematicUiSlider : public UThematicUiInteractable
 	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
 	TObjectPtr<class USlider> Slider;
 	
+	// @Todo Uhm, shouldn't this be in parent since it's interchangeable with many widgets???
 	UPROPERTY()
 	FWidgetNavigationData DefaultLeftNavigationData;
 	
+	// @Todo Uhm, shouldn't this be in parent since it's interchangeable with many widgets???
 	UPROPERTY()
 	FWidgetNavigationData DefaultRightNavigationData;
 	
 // Class Functions
 	public:
 	/* Getters and Setters */
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const float GetCurrentValue() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetCurrentValue(const float NewCurrentValue);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	FVector2D GetValueRange() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetValueRange(const FVector2D& NewValueRange);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	float GetStepAmount() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetStepAmount(const float NewStepAmount);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const bool GetIsHorizontal() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetIsHorizontal(const bool NewbIsHorizontal);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const FVector2D& GetThumbSize() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetThumbSize(const FVector2D& NewThumbSize);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const FText& GetText() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetText(const FText& NewText);
-	
-	UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-	ESliderTextOptions GetSliderTextOptions() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetSliderTextOptions(ESliderTextOptions NewSliderTextOptions);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const bool GetShowValueAsPercentage() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetShowValueAsPercentage(const bool NewbShowValueAsPercentage);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const float GetPercentage() const;
-	
-	UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-	const float CalculateCurrentValue(const float Percentage) const;
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const float GetCurrentValue() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetCurrentValue(const float NewCurrentValue);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		FVector2D GetValueRange() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetValueRange(const FVector2D& NewValueRange);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		float GetStepAmount() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetStepAmount(const float NewStepAmount);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const bool GetIsHorizontal() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetIsHorizontal(const bool NewbIsHorizontal);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const FVector2D& GetThumbSize() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetThumbSize(const FVector2D& NewThumbSize);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const FText& GetText() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetText(const FText& NewText);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		ESliderTextOptions GetSliderTextOptions() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetSliderTextOptions(ESliderTextOptions NewSliderTextOptions);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const bool GetShowValueAsPercentage() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetShowValueAsPercentage(const bool NewbShowValueAsPercentage);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const float GetPercentage() const;
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const float CalculateCurrentValue(const float Percentage) const;
 
 	protected:
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi", meta = (BlueprintProtected = "true"))

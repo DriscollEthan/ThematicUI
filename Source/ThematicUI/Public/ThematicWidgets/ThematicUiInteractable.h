@@ -65,30 +65,30 @@
 		
 		public:
 		/* Widget Theme Data */
-			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
+			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Theme")
 			TObjectPtr<UThematicUiThemeDataAsset> WidgetTheme;
 			
 			/* Widget Theme Data Override */
-			UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
+			UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|Theme")
 			FThematicUIThemeDataOverride WidgetThemeOverrideData;
 			
 			/* Size Box Data */
-			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
+			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|SizeBox")
 			FVector2D MinSizeBoxSize = FVector2D(250.0f, 50.0f);
 			
 			/* Size Box Multiplier When Hovered */
-			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
+			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|SizeBox")
 			FVector2D MinSizeBoxHoveredSizeMultiplier = FVector2D(1.1f, 1.1f);
 			
 			/* Size Box Multiplier When Pressed */
-			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
+			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|SizeBox")
 			FVector2D MinSizeBoxPressedSizeMultiplier = FVector2D(1.25f, 1.25f);
 			
 			/* 
 			 * Turning this on makes it so that the desired size, and auto size of this widget is ALWAYS the variable "MinSizeBoxSize"
 			 * This should ONLY be turned on for very specific cases where you ALWAYS need a widget to retain a specific pixel size, no matter what.
 			 */
-			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
+			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|SizeBox")
 			bool bShouldForceSizeToSizeBoxSize = false;
 			
 			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")

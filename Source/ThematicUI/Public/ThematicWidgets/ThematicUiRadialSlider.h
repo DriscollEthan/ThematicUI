@@ -41,56 +41,56 @@
 	{
 		GENERATED_BODY()
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Value")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Value")
 		float CurrentValue = 0.5f;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite,Category = "Value")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite,Category = "ThematicUi|Value")
 		FVector2D ValueRange = FVector2D(0.0f, 1.0f);
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Value")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|Value")
 		float StepAmount = 0.1f;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Visual")
 		FVector2D StartAndEndAngles = {30.0f, 330.0f};
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Visual")
 		float BarThickness = 5.0f;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Visual")
 		bool bShowSliderThumb = true;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Visual")
 		bool bShowSliderHandle = false;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Visual")
 		FSlateBrush ThumbImage;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Visual")
 		FSlateColor SliderHandleColor = FSlateColor(FLinearColor::Black);
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Visual")
 		float RadialSliderPadding = 0.0f;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Visual")
 		FMargin ImagePadding = 4.0f;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Visual")
 		TEnumAsByte<EHorizontalAlignment> TextHorizontalAlignment = HAlign_Center;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Visual")
 		TEnumAsByte<EVerticalAlignment> TextVerticalAlignment = VAlign_Center;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text", meta = (MultiLine = "true"))
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Text", meta = (MultiLine = "true"))
 		FText Text = FText::FromString("RadialSlider");
 		
 		/* X = Left Padding, Y = Top Padding, Z = Right Padding, W = Bottom Padding */
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Text")
 		FMargin TextPadding = 0.0f;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Text")
+		UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Text")
 		ESliderTextOptions SliderTextOptions = ESliderTextOptions::AlwaysShowTextAndValue;
 		
-		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Text")
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|Text")
 		bool bShowValueAsPercentage = false;
 	};
 
@@ -134,113 +134,113 @@ class THEMATICUI_API UThematicUiRadialSlider : public UThematicUiInteractable
 // Class Functions
 	public:
 	/* Getters and Setters */
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const float GetCurrentValue() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetCurrentValue(float NewCurrentValue);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const FVector2D& GetValueRange() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetValueRange(const FVector2D& NewValueRange);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const float GetStepAmount() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetStepAmount(float NewStepAmount);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const FVector2D& GetStartAndEndAngles() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetStartAndEndAngles(const FVector2D& NewStartAndEndAngles);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const float GetBarThickness() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetBarThickness(float NewBarThickness);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const bool GetShowSliderThumb() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetShowSliderThumb(bool bNewShowSliderThumb);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const bool GetShowSliderHandle() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetShowSliderHandle(bool bNewShowSliderHandle);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const FSlateBrush& GetThumbImage() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetThumbImage(const FSlateBrush& NewThumbImage);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const FSlateColor& GetSliderHandleColor() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetSliderHandleColor(const FSlateColor& NewSliderHandleColor);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const float GetRadialSliderPadding() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetRadialSliderPadding(float NewRadialSliderPadding);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const FMargin& GetImagePadding() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetImagePadding(const FMargin& NewImagePadding);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const EHorizontalAlignment GetTextHorizontalAlignment() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetTextHorizontalAlignment(const EHorizontalAlignment& NewTextHorizontalAlignment);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const EVerticalAlignment GetTextVerticalAlignment() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetTextVerticalAlignment(const EVerticalAlignment& NewTextVerticalAlignment);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const FText& GetText() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetText(const FText& NewText);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const FMargin& GetTextPadding() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetTextPadding(const FMargin& NewTextPadding);
-	
-	UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-	ESliderTextOptions GetSliderTextOptions() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetSliderTextOptions(ESliderTextOptions NewSliderTextOptions);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const bool GetShowValueAsPercentage() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetShowValueAsPercentage(const bool NewbShowValueAsPercentage);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const float GetPercentage() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi", meta = (BlueprintProtected = "true"))
-	const float CalculateCurrentValue(const float Percentage) const;
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const float GetCurrentValue() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetCurrentValue(float NewCurrentValue);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const FVector2D& GetValueRange() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetValueRange(const FVector2D& NewValueRange);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const float GetStepAmount() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetStepAmount(float NewStepAmount);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const FVector2D& GetStartAndEndAngles() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetStartAndEndAngles(const FVector2D& NewStartAndEndAngles);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const float GetBarThickness() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetBarThickness(float NewBarThickness);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const bool GetShowSliderThumb() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetShowSliderThumb(bool bNewShowSliderThumb);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const bool GetShowSliderHandle() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetShowSliderHandle(bool bNewShowSliderHandle);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const FSlateBrush& GetThumbImage() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetThumbImage(const FSlateBrush& NewThumbImage);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const FSlateColor& GetSliderHandleColor() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetSliderHandleColor(const FSlateColor& NewSliderHandleColor);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const float GetRadialSliderPadding() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetRadialSliderPadding(float NewRadialSliderPadding);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const FMargin& GetImagePadding() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetImagePadding(const FMargin& NewImagePadding);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const EHorizontalAlignment GetTextHorizontalAlignment() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetTextHorizontalAlignment(const EHorizontalAlignment& NewTextHorizontalAlignment);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const EVerticalAlignment GetTextVerticalAlignment() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetTextVerticalAlignment(const EVerticalAlignment& NewTextVerticalAlignment);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const FText& GetText() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetText(const FText& NewText);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const FMargin& GetTextPadding() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetTextPadding(const FMargin& NewTextPadding);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		ESliderTextOptions GetSliderTextOptions() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetSliderTextOptions(ESliderTextOptions NewSliderTextOptions);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const bool GetShowValueAsPercentage() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetShowValueAsPercentage(const bool NewbShowValueAsPercentage);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const float GetPercentage() const;
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters", meta = (BlueprintProtected = "true"))
+		const float CalculateCurrentValue(const float Percentage) const;
 
 	protected:
 	UFUNCTION(BlueprintCallable, Category = "ThematicUi", meta = (BlueprintProtected = "true"))

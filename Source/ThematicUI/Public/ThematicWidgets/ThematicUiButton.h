@@ -60,14 +60,14 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
 	UPROPERTY(EditAnywhere, Getter, Setter, BlueprintReadOnly, Category = "ThematicUi", meta = (MultiLine = "true"))
 	FText Text = FText::FromString("Button");
 	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|InputData")
 	TEnumAsByte<EButtonPressMethod::Type> PressMethod = EButtonPressMethod::ButtonPress;
 	
 	/** The type of mouse action required by the user to trigger the button's 'Click' */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|InputData")
 	TEnumAsByte<EButtonClickMethod::Type> ClickMethod = EButtonClickMethod::DownAndUp;
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|Input Data")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|InputData")
 	TEnumAsByte<EButtonTouchMethod::Type> TouchMethod = EButtonTouchMethod::DownAndUp;
 
 	private:
@@ -104,12 +104,6 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void SetTouchMethod(EButtonTouchMethod::Type NewTouchMethod);
-		
-		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-		bool GetIsInteractionEnabled() const;
-		
-		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-		void SetIsInteractionEnabled(bool NewIsInteractionEnabled);
 	
 	protected:
 	UFUNCTION()
