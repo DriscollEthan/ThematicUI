@@ -66,23 +66,23 @@ class THEMATICUI_API UThematicUiTextBlock : public UThematicUiInteractable
 // Class Functions
 	public:
 	/* Getters and Setters */
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const FText& GetText() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetText(const FText& NewText);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const float GetLineHeightPercentage() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetLineHeightPercentage(float NewLineHeightPercentage);
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
-	const ETextJustify::Type GetJustification() const;
-	
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-	void SetJustification(const ETextJustify::Type& NewJustification);
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
+		const FText& GetText() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetText(const FText& NewText);
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
+		const float GetLineHeightPercentage() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetLineHeightPercentage(float NewLineHeightPercentage);
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
+		const ETextJustify::Type GetJustification() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetJustification(const ETextJustify::Type& NewJustification);
 
 	protected:
 	

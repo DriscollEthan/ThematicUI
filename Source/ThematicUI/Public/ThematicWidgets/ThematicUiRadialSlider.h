@@ -108,7 +108,7 @@ class THEMATICUI_API UThematicUiRadialSlider : public UThematicUiInteractable
 	FTuiSliderValueChangedDelegate TUiValueChanged;
 
 	protected:
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi", meta = (ShowOnlyInnerProperties))
 	FThematicUiRadialSliderData RadialSliderData;
 
 	private:
