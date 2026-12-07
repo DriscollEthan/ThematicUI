@@ -43,7 +43,7 @@
 /**
  * 
  */
-UCLASS(config = ThematicUi, defaultconfig, meta = (DisplayName = "Thematic Ui Plugin"))
+UCLASS(Config = ThematicUi, DefaultConfig, meta = (DisplayName = "Thematic Ui Plugin"))
 class THEMATICUI_API UThematicUiSettings : public UDeveloperSettings
 {
 	GENERATED_BODY()
@@ -88,6 +88,8 @@ private:
 
 	// Class Functions
 public:
+	UThematicUiSettings();
+
 	UInputMappingContext* GetDefaultInputMappingContext() const;
 	
 	UInputAction* GetDefaultClickInputAction() const;
@@ -96,7 +98,7 @@ public:
 	
 	const FSlateBrush& GetDefaultDropDownArrowBrush() const;
 	
-		const FThematicUISelectionMenuData& GetDefaultSelectionMenuData() const;
+	const FThematicUISelectionMenuData& GetDefaultSelectionMenuData() const;
 	
 	const FThematicUiRadialSliderData& GetDefaultRadialSliderData() const;
 	
@@ -115,6 +117,8 @@ private:
 	bool IsThemeDataLoaded();
 	
 	void LoadThemeData();
+	
+	void LoadDefaultJsonSettings();
 
 	// Project Class Virtual Functions
 public:

@@ -35,7 +35,9 @@ public class ThematicUI : ModuleRules
 				"EnhancedInput",
 				"GameplayTags",
 				"DeveloperSettings",
-				"Settings"
+				"Settings",
+				"Json",
+				"JsonUtilities"
 				// ... add other public dependencies that you statically link with here ...
 			}
 			);
@@ -52,7 +54,9 @@ public class ThematicUI : ModuleRules
 				"CommonInput",
 				"EnhancedInput",
 				"GameplayTags",
-				"Settings"
+				"Settings",
+				"Json",
+				"JsonUtilities"
 				// ... add private dependencies that you statically link with here ...	
 			}
 			);
