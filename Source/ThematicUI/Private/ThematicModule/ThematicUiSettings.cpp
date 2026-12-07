@@ -9,6 +9,7 @@
 #include "Serialization/JsonWriter.h"
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
+#include "Misc/FileHelper.h"
 
 #include "InputAction.h"
 #include "InputMappingContext.h"
