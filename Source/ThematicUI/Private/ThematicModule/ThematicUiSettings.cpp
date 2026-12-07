@@ -152,7 +152,7 @@ void UThematicUiSettings::LoadDefaultJsonSettings()
 	bool bSuccessfulLoading = false;
 	
 	// Settings File Name
-	const FString settingsFileName = TEXT("ThematicUi/ThematicUiDefaultSettings.json");
+	const FString settingsFileName = TEXT("ThematicUi/Resources/ThematicUiDefaultSettings.json");
 	
 	// Settings Lookup Paths
 	const FString projectRelativePath = FPaths::ProjectPluginsDir() + settingsFileName;
