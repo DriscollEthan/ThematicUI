@@ -122,7 +122,9 @@ private:
 
 	// Project Class Virtual Functions
 public:
-
+#if WITH_EDITOR
+    virtual bool SupportsAutoRegistration() const override { return false; }
+#endif
 
 protected:
 
