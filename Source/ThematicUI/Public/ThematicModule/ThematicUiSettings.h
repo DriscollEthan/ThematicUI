@@ -43,7 +43,7 @@
 /**
  * 
  */
-UCLASS(Config = ThematicUi, DefaultConfig, meta = (DisplayName = "Thematic Ui Plugin"))
+UCLASS(Config = Game, DefaultConfig, meta = (DisplayName = "Thematic Ui Plugin"))
 class THEMATICUI_API UThematicUiSettings : public UDeveloperSettings
 {
 	GENERATED_BODY()

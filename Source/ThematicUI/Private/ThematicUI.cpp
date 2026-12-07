@@ -4,8 +4,7 @@
 
 #include <EnhancedInputComponent.h>
 #include <EnhancedInputSubsystems.h>
-#include <ISettingsModule.h>
-#include <ISettingsSection.h>
+
 #include <Kismet/GameplayStatics.h>
 
 #include "ThematicModule/ThematicUiSettings.h"
@@ -14,11 +13,32 @@
 
 DEFINE_LOG_CATEGORY(LogThematicUI);
 
+#if WITH_EDITOR
+#include <ISettingsModule.h>
+#include <ISettingsSection.h>
+#endif
+
 void FThematicUiModule::StartupModule()
 {
 	// This code will execute after your module is loaded into memory; the exact timing is specified in the .uplugin file per-module
 	
 	CreateThematicUiSettings();
+	
+	#if WITH_EDITOR
+
+	// Register Settings
+	ISettingsModule* SettingsModule = FModuleManager::GetModulePtr<ISettingsModule>("Settings");
+	
+	if (SettingsModule && ThematicUiSettings)
+	{
+		ISettingsSectionPtr SettingsSection = SettingsModule->RegisterSettings("Project", "Plugins", "ThematicUi",
+			NSLOCTEXT("ThematicUiPlugin", "ThematicUiSettings", "Thematic Ui Settings"),
+			NSLOCTEXT("ThematicUiPlugin", "ThematicUiSettingsDescription", "Configure Thematic Ui Defaults and Settings."),
+			ThematicUiSettings
+		);
+	}
+
+#endif
 }
 
 void FThematicUiModule::ShutdownModule()
@@ -75,22 +95,6 @@ void FThematicUiModule::CreateThematicUiSettings()
 	check(ThematicUiSettings);
 	
 	ThematicUiSettings->LoadData();
-	
-#if WITH_EDITOR
-
-	// Register Settings
-	ISettingsModule* SettingsModule = FModuleManager::GetModulePtr<ISettingsModule>("Settings");
-	
-	if (SettingsModule != nullptr)
-	{
-		ISettingsSectionPtr SettingsSection = SettingsModule->RegisterSettings("Project", "Plugins", "ThematicUi",
-			NSLOCTEXT("ThematicUiPlugin", "ThematicUiSettings", "Thematic Ui Settings"),
-			NSLOCTEXT("ThematicUiPlugin", "ThematicUiSettingsDescription", "Configure Thematic Ui Defaults and Settings."),
-			ThematicUiSettings
-		);
-	}
-
-#endif
 }
 
 class UThematicUiSettings* FThematicUiModule::GetThematicUiSettings()
