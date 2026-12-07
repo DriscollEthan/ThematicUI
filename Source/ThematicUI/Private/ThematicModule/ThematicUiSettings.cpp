@@ -145,6 +145,7 @@ void UThematicUiSettings::LoadThemeData()
 		bThemeDataLoaded = bAllDataLoaded;
 	}
 }
+
 void UThematicUiSettings::LoadDefaultJsonSettings()
 {
 	bool bSuccessfulLoading = false;
