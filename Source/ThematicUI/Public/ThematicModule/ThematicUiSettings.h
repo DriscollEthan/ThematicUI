@@ -69,16 +69,16 @@ protected:
 	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme", meta=(AllowAbstract = false, ConfigRestartRequired = true))
 	FThematicUIMainWidgetData DefaultWidgetData;
 	
-	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|DropDownMenu", meta=(AllowAbstract = false, ConfigRestartRequired = true))
+	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|Default Drop Down Menu Data", meta=(AllowAbstract = false, ConfigRestartRequired = true))
 	FSlateBrush DefaultDropDownArrowBrush;
 	
-	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|DropDownMenu", meta=(AllowAbstract = false, ConfigRestartRequired = true))
+	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|Default Drop Down Menu Data", meta=(AllowAbstract = false, ConfigRestartRequired = true))
 	FThematicUISelectionMenuData DefaultDropDownMenuData;
 	
-	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|RadialSlider", meta=(AllowAbstract = false, ConfigRestartRequired = true))
+	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|Default Radial Slider Data", meta=(AllowAbstract = false, ConfigRestartRequired = true))
 	FThematicUiRadialSliderData DefaultRadialSliderData;
 	
-	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|Slider", meta=(AllowAbstract = false, ConfigRestartRequired = true))
+	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|Default SliderData", meta=(AllowAbstract = false, ConfigRestartRequired = true))
 	FThematicUiSliderData DefaultSliderData;
 	
 private:
