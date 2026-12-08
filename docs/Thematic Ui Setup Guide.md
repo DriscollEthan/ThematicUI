@@ -1,4 +1,4 @@
-# Installation
+# Installation Guide
 ### Projects Folder
 1. Download the ZIP file Thematic Ui from Github
 2. Unzip Thematic Ui
