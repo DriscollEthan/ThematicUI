@@ -15,7 +15,7 @@
 #include <Engine/DeveloperSettings.h>
 
 #include "ThematicWidgets/ThematicUiDropDownMenu.h"
-#include "ThematicWidgets/ThematicUiInteractable.h"
+#include "ThematicWidgets/ThematicUiWidget.h"
 #include "ThematicWidgets/ThematicUiRadialSlider.h"
 #include "ThematicWidgets/ThematicUiSlider.h"
 

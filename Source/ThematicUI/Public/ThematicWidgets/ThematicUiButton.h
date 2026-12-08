@@ -15,9 +15,9 @@
 
 	// Class Specific Includes
 	#include "CommonButtonBase.h"
-	#include "ThematicWidgets/ThematicUiInteractable.h"
+	#include "ThematicWidgets/ThematicUiWidget.h"
 
-	// UE Generated Includes
+// UE Generated Includes
 	#include "ThematicUiButton.generated.h"
 
 
@@ -41,7 +41,7 @@
  * 
  */
 UCLASS(Placeable, ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_Button"))
-class THEMATICUI_API UThematicUiButton : public UThematicUiInteractable
+class THEMATICUI_API UThematicUiButton : public UThematicUiWidget
 {
 	GENERATED_BODY()
 

@@ -73,7 +73,7 @@ void UThematicUiDropDownMenuSelection::CreateOptionButtons()
 		}
 		
 		Button->OnTuiButtonClickedDelegate.AddUniqueDynamic(this, &ThisClass::HandleOptionSelected);
-		Button->OnTuiInteractableSetToHoveredTheme.AddUniqueDynamic(this, &ThisClass::HandleOptionButtonFocused);
+		Button->OnTuiWidgetSetToHoveredTheme.AddUniqueDynamic(this, &ThisClass::HandleOptionButtonFocused);
 	}
 }
 
@@ -119,7 +119,7 @@ void UThematicUiDropDownMenuSelection::HandleOptionSelected(UThematicUiButton* B
 	}
 }
 
-void UThematicUiDropDownMenuSelection::HandleOptionButtonFocused(UThematicUiInteractable* Interactable)
+void UThematicUiDropDownMenuSelection::HandleOptionButtonFocused(UThematicUiWidget* Interactable)
 {
 	ScrollBox->ScrollWidgetIntoView(Interactable, true, EDescendantScrollDestination::IntoView, 5);
 }
@@ -244,7 +244,7 @@ bool UThematicUiDropDownMenuSelection::TuiHasUserFocus() const
 	TArray<UWidget*> TuiWidgets = ScrollBox->GetAllChildren();
 	for (UWidget* Widget : TuiWidgets)
 	{
-		if (UThematicUiInteractable* ThematicUiWidget = Cast<UThematicUiInteractable>(Widget))
+		if (UThematicUiWidget* ThematicUiWidget = Cast<UThematicUiWidget>(Widget))
 		{
 			if (ThematicUiWidget->TuiHasUserFocus())
 			{

@@ -15,7 +15,7 @@
 	
 
 	// Class Specific Includes
-	#include "ThematicUiInteractable.h"
+	#include "ThematicUiWidget.h"
 
 // UE Generated Includes
 	#include "ThematicUiSlider.generated.h"
@@ -69,7 +69,7 @@
  * 
  */
 UCLASS(Placeable, ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_Slider"))
-class THEMATICUI_API UThematicUiSlider : public UThematicUiInteractable
+class THEMATICUI_API UThematicUiSlider : public UThematicUiWidget
 {
 	GENERATED_BODY()
 

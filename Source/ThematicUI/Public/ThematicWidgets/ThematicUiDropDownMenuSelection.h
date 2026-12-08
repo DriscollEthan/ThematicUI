@@ -12,9 +12,9 @@
 	
 	
 	// Project Library Includes
-	#include "ThematicUiInteractable.h"
+	#include "ThematicUiWidget.h"
 	
-	// Class Specific Includes
+// Class Specific Includes
 	#include "ThematicWidgets/ThematicUiDropDownMenu.h"
 	
 	// UE Generated Includes
@@ -43,7 +43,7 @@
  * Marked as Experimental to hide from Widget Design Palette
  */
 UCLASS(HideDropdown, Experimental, Category = "ThematicUi", Experimental, PrioritizeCategories("ThematicUi")) //Experimental to hide in UMG Browsers
-class THEMATICUI_API UThematicUiDropDownMenuSelection : public UThematicUiInteractable
+class THEMATICUI_API UThematicUiDropDownMenuSelection : public UThematicUiWidget
 {
 	GENERATED_BODY()
 
@@ -107,7 +107,7 @@ class THEMATICUI_API UThematicUiDropDownMenuSelection : public UThematicUiIntera
 	void HandleOptionSelected(UThematicUiButton* ButtonPressed);
 	
 	UFUNCTION()
-	void HandleOptionButtonFocused(UThematicUiInteractable* Interactable);
+	void HandleOptionButtonFocused(UThematicUiWidget* Interactable);
 	
 	private:
 	void HandleOptionSelected(int32 SelectedIndex);

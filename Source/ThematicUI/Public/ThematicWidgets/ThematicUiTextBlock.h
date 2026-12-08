@@ -15,7 +15,7 @@
 	
 
 	// Class Specific Includes
-	#include "ThematicUiInteractable.h"
+	#include "ThematicUiWidget.h"
 
 // UE Generated Includes
 	#include "ThematicUITextBlock.generated.h"
@@ -37,7 +37,7 @@
  * 
  */
 UCLASS(Placeable, ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_TextBlock"))
-class THEMATICUI_API UThematicUiTextBlock : public UThematicUiInteractable
+class THEMATICUI_API UThematicUiTextBlock : public UThematicUiWidget
 {
 	GENERATED_BODY()
 

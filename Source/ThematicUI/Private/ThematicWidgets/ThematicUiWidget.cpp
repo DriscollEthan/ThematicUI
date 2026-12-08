@@ -1,7 +1,7 @@
 ﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "ThematicWidgets/ThematicUiInteractable.h"
+#include "ThematicWidgets/ThematicUiWidget.h"
 
 #include <CommonInputSubsystem.h>
 #include <Components/SizeBoxSlot.h>
@@ -16,12 +16,12 @@
 #include "ThematicModule/ThematicUiSettings.h"
 
 
-const FThematicUIMainWidgetData& UThematicUiInteractable::GetPrimaryWidgetData() const
+const FThematicUIMainWidgetData& UThematicUiWidget::GetPrimaryWidgetData() const
 {
 	return PrimaryWidgetData;
 }
 
-void UThematicUiInteractable::SetPrimaryWidgetData(const FThematicUIMainWidgetData& NewPrimaryWidgetData)
+void UThematicUiWidget::SetPrimaryWidgetData(const FThematicUIMainWidgetData& NewPrimaryWidgetData)
 {
 	PrimaryWidgetData = NewPrimaryWidgetData;
 	
@@ -30,12 +30,12 @@ void UThematicUiInteractable::SetPrimaryWidgetData(const FThematicUIMainWidgetDa
 	SetMinSizeBoxSize(GetMinSizeBoxSize());
 }
 
-const FThematicUiThemeData& UThematicUiInteractable::GetActualThemeData() const
+const FThematicUiThemeData& UThematicUiWidget::GetActualThemeData() const
 {
 	return ActualThemeData;
 }
 
-float UThematicUiInteractable::GetActualFontSize() const
+float UThematicUiWidget::GetActualFontSize() const
 {
 	switch (CurrentTheme)
 	{
@@ -52,7 +52,7 @@ float UThematicUiInteractable::GetActualFontSize() const
 	return 0;
 }
 
-void UThematicUiInteractable::SetOverrideFontSize(float NewFontSize, ETuiCurrentTheme ThemeToChange)
+void UThematicUiWidget::SetOverrideFontSize(float NewFontSize, ETuiCurrentTheme ThemeToChange)
 {
 	switch (ThemeToChange)
 	{
@@ -75,36 +75,36 @@ void UThematicUiInteractable::SetOverrideFontSize(float NewFontSize, ETuiCurrent
 }
 
 
-UThematicUiThemeDataAsset* UThematicUiInteractable::GetWidgetTheme() const
+UThematicUiThemeDataAsset* UThematicUiWidget::GetWidgetTheme() const
 {
 	return PrimaryWidgetData.WidgetTheme;
 }
 
-void UThematicUiInteractable::SetWidgetTheme(UThematicUiThemeDataAsset* NewWidgetTheme)
+void UThematicUiWidget::SetWidgetTheme(UThematicUiThemeDataAsset* NewWidgetTheme)
 {
 	PrimaryWidgetData.WidgetTheme = NewWidgetTheme;
 	
 	CalculateAndSetActualWidgetThemeData();
 }
 
-const FThematicUIThemeDataOverride& UThematicUiInteractable::GetWidgetThemeOverrideData() const
+const FThematicUIThemeDataOverride& UThematicUiWidget::GetWidgetThemeOverrideData() const
 {
 	return PrimaryWidgetData.WidgetThemeOverrideData;
 }
 
-void UThematicUiInteractable::SetWidgetThemeOverrideData(FThematicUIThemeDataOverride NewWidgetThemeOverrideData)
+void UThematicUiWidget::SetWidgetThemeOverrideData(FThematicUIThemeDataOverride NewWidgetThemeOverrideData)
 {
 	PrimaryWidgetData.WidgetThemeOverrideData = NewWidgetThemeOverrideData;
 	
 	CalculateAndSetActualWidgetThemeData();
 }
 
-const FVector2D& UThematicUiInteractable::GetMinSizeBoxSize() const
+const FVector2D& UThematicUiWidget::GetMinSizeBoxSize() const
 {
 	return PrimaryWidgetData.MinSizeBoxSize;
 }
 
-void UThematicUiInteractable::NativeSetMinSizeBoxSize(const FVector2D& NewMinSizeBoxSize)
+void UThematicUiWidget::NativeSetMinSizeBoxSize(const FVector2D& NewMinSizeBoxSize)
 {
 	if (SizeBox)
 	{
@@ -124,19 +124,19 @@ void UThematicUiInteractable::NativeSetMinSizeBoxSize(const FVector2D& NewMinSiz
 	}
 }
 
-void UThematicUiInteractable::SetMinSizeBoxSize(const FVector2D& NewMinSizeBoxSize)
+void UThematicUiWidget::SetMinSizeBoxSize(const FVector2D& NewMinSizeBoxSize)
 {
 	PrimaryWidgetData.MinSizeBoxSize = NewMinSizeBoxSize;
 	
 	NativeSetMinSizeBoxSize(GetMinSizeBoxSize());
 }
 
-const FVector2D& UThematicUiInteractable::GetSizeBoxHoveredSizeMultiplier() const
+const FVector2D& UThematicUiWidget::GetSizeBoxHoveredSizeMultiplier() const
 {
 	return PrimaryWidgetData.MinSizeBoxHoveredSizeMultiplier;
 }
 
-void UThematicUiInteractable::SetSizeBoxHoveredSizeMultiplier(const FVector2D& NewGetSizeBoxHoveredSizeMultiplier)
+void UThematicUiWidget::SetSizeBoxHoveredSizeMultiplier(const FVector2D& NewGetSizeBoxHoveredSizeMultiplier)
 {
 	PrimaryWidgetData.MinSizeBoxHoveredSizeMultiplier = NewGetSizeBoxHoveredSizeMultiplier;
 	
@@ -146,12 +146,12 @@ void UThematicUiInteractable::SetSizeBoxHoveredSizeMultiplier(const FVector2D& N
 	}
 }
 
-const FVector2D& UThematicUiInteractable::GetSizeBoxPressedSizeMultiplier() const
+const FVector2D& UThematicUiWidget::GetSizeBoxPressedSizeMultiplier() const
 {
 	return PrimaryWidgetData.MinSizeBoxPressedSizeMultiplier;
 }
 
-void UThematicUiInteractable::SetSizeBoxPressedSizeMultiplier(const FVector2D& NewSizeBoxPressedSizeMultiplier)
+void UThematicUiWidget::SetSizeBoxPressedSizeMultiplier(const FVector2D& NewSizeBoxPressedSizeMultiplier)
 {
 	PrimaryWidgetData.MinSizeBoxPressedSizeMultiplier = NewSizeBoxPressedSizeMultiplier;
 	
@@ -161,12 +161,12 @@ void UThematicUiInteractable::SetSizeBoxPressedSizeMultiplier(const FVector2D& N
 	}
 }
 
-bool UThematicUiInteractable::GetShouldForceSizeToSizeBoxSize() const
+bool UThematicUiWidget::GetShouldForceSizeToSizeBoxSize() const
 {
 	return PrimaryWidgetData.bShouldForceSizeToSizeBoxSize;
 }
 
-void UThematicUiInteractable::SetShouldForceSizeToSizeBoxSize(bool NewShouldForceSizeToSizeBoxSize)
+void UThematicUiWidget::SetShouldForceSizeToSizeBoxSize(bool NewShouldForceSizeToSizeBoxSize)
 {
 	PrimaryWidgetData.bShouldForceSizeToSizeBoxSize = NewShouldForceSizeToSizeBoxSize;
 	
@@ -186,12 +186,12 @@ void UThematicUiInteractable::SetShouldForceSizeToSizeBoxSize(bool NewShouldForc
 	}
 }
 
-bool UThematicUiInteractable::GetIsDisabled() const
+bool UThematicUiWidget::GetIsDisabled() const
 {
 	return PrimaryWidgetData.bIsDisabled;
 }
 
-void UThematicUiInteractable::SetIsDisabled(bool NewIsDisabled)
+void UThematicUiWidget::SetIsDisabled(bool NewIsDisabled)
 {
 	PrimaryWidgetData.bIsDisabled = NewIsDisabled;
 	
@@ -212,7 +212,7 @@ void UThematicUiInteractable::SetIsDisabled(bool NewIsDisabled)
 	}
 }
 
-void UThematicUiInteractable::CalculateAndSetActualWidgetThemeData()
+void UThematicUiWidget::CalculateAndSetActualWidgetThemeData()
 {
 	// Figure Out ActualThemeData after overrides
 	if (GetWidgetTheme())
@@ -226,12 +226,12 @@ void UThematicUiInteractable::CalculateAndSetActualWidgetThemeData()
 	
 }
 
-USizeBox* UThematicUiInteractable::SpawnSizeBox()
+USizeBox* UThematicUiWidget::SpawnSizeBox()
 {
 	return SizeBox = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass(), FName(TEXT("SizeBox")));
 }
 
-USizeBoxSlot* UThematicUiInteractable::AddWidgetToSizeBox(UWidget* WidgetToAdd)
+USizeBoxSlot* UThematicUiWidget::AddWidgetToSizeBox(UWidget* WidgetToAdd)
 {
 	if (!SizeBox) { return nullptr; }
 	
@@ -243,7 +243,7 @@ USizeBoxSlot* UThematicUiInteractable::AddWidgetToSizeBox(UWidget* WidgetToAdd)
 	return Cast<USizeBoxSlot>(SizeBox->AddChild(WidgetToAdd));
 }
 
-bool UThematicUiInteractable::Initialize()
+bool UThematicUiWidget::Initialize()
 {
 	const bool bInitializedThisCall = Super::Initialize();
 
@@ -266,7 +266,7 @@ bool UThematicUiInteractable::Initialize()
 	*/
 }
 
-void UThematicUiInteractable::SetThemeDefault()
+void UThematicUiWidget::SetThemeDefault()
 {
 	UE_LOGFMT(LogThematicUI, Log, "{Name} is setting theme to normal settings", GetName());
 	
@@ -280,20 +280,20 @@ void UThematicUiInteractable::SetThemeDefault()
 	
 	SetMinSizeBoxSize(GetMinSizeBoxSize());
 	
-	OnTuiInteractableSetToDefaultTheme.Broadcast(this);
+	OnTuiWidgetSetToDefaultTheme.Broadcast(this);
 }
 
-void UThematicUiInteractable::SetThemeHovered()
+void UThematicUiWidget::SetThemeHovered()
 {
 	UE_LOGFMT(LogThematicUI, Log, "{Name} is setting theme to hovered settings", GetName());
 	
 	CurrentTheme = ETuiCurrentTheme::Hovered;
 	NativeSetMinSizeBoxSize(GetMinSizeBoxSize() * GetSizeBoxHoveredSizeMultiplier());
 	
-	OnTuiInteractableSetToHoveredTheme.Broadcast(this);
+	OnTuiWidgetSetToHoveredTheme.Broadcast(this);
 }
 
-void UThematicUiInteractable::SetThemePressed()
+void UThematicUiWidget::SetThemePressed()
 {
 	UE_LOGFMT(LogThematicUI, Log, "{Name} is setting theme to pressed settings", GetName());
 	
@@ -301,24 +301,24 @@ void UThematicUiInteractable::SetThemePressed()
 	
 	NativeSetMinSizeBoxSize(GetMinSizeBoxSize() * GetSizeBoxPressedSizeMultiplier());
 	
-	OnTuiInteractableSetToPressedTheme.Broadcast(this);
+	OnTuiWidgetSetToPressedTheme.Broadcast(this);
 }
 
-void UThematicUiInteractable::SetThemeDisabled()
+void UThematicUiWidget::SetThemeDisabled()
 {
 	UE_LOGFMT(LogThematicUI, Log, "{Name} is setting theme to disabled settings", GetName());
 	
 	NativeSetMinSizeBoxSize(GetMinSizeBoxSize());
 	
-	OnTuiInteractableSetToDisabledTheme.Broadcast(this);
+	OnTuiWidgetSetToDisabledTheme.Broadcast(this);
 }
 
-bool UThematicUiInteractable::TuiHasUserFocus() const
+bool UThematicUiWidget::TuiHasUserFocus() const
 {
 	return CurrentTheme == ETuiCurrentTheme::Hovered || CurrentTheme == ETuiCurrentTheme::Pressed && !GetIsDisabled();
 }
 
-void UThematicUiInteractable::NativePreConstruct()
+void UThematicUiWidget::NativePreConstruct()
 {
 	Super::NativePreConstruct();
 	
@@ -331,12 +331,12 @@ void UThematicUiInteractable::NativePreConstruct()
 	SetThemeDefault();
 }
 
-void UThematicUiInteractable::NativeConstruct()
+void UThematicUiWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
 }
 
-void UThematicUiInteractable::NativeOnMouseEnter(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
+void UThematicUiWidget::NativeOnMouseEnter(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
 {	
 	// Only do NativeOnMouseEnter if in Mouse and Keyboard Mode.	
 	if (IsFocusable() && (UCommonInputSubsystem::Get(GetOwningLocalPlayer())->GetCurrentInputType() == ECommonInputType::MouseAndKeyboard))
@@ -350,7 +350,7 @@ void UThematicUiInteractable::NativeOnMouseEnter(const FGeometry& InGeometry, co
 	}
 }
 
-void UThematicUiInteractable::NativeOnAddedToFocusPath(const FFocusEvent& InFocusEvent)
+void UThematicUiWidget::NativeOnAddedToFocusPath(const FFocusEvent& InFocusEvent)
 {
 	Super::NativeOnAddedToFocusPath(InFocusEvent);
 	
@@ -363,7 +363,7 @@ void UThematicUiInteractable::NativeOnAddedToFocusPath(const FFocusEvent& InFocu
 	}
 }
 
-void UThematicUiInteractable::NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent)
+void UThematicUiWidget::NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent)
 {
 	Super::NativeOnFocusLost(InFocusEvent);
 	
@@ -376,7 +376,7 @@ void UThematicUiInteractable::NativeOnRemovedFromFocusPath(const FFocusEvent& In
 	}
 }
 
-void UThematicUiInteractable::BindTriggeringInputActionToClick()
+void UThematicUiWidget::BindTriggeringInputActionToClick()
 {
 	if (GetIsDisabled())
 	{
@@ -385,7 +385,7 @@ void UThematicUiInteractable::BindTriggeringInputActionToClick()
 	}
 }
 
-void UThematicUiInteractable::UnBindTriggeringInputActionToClick()
+void UThematicUiWidget::UnBindTriggeringInputActionToClick()
 {
 	for (FUIActionBindingHandle bindHandle : TriggerBindingHandles)
 	{
@@ -393,7 +393,7 @@ void UThematicUiInteractable::UnBindTriggeringInputActionToClick()
 	}
 }
 
-UThematicUiInteractable::UThematicUiInteractable()
+UThematicUiWidget::UThematicUiWidget()
 {
 	FThematicUiModule& ThematicUiModule = FThematicUiModule::Get();
 	

@@ -23,7 +23,7 @@
 
 
 	// UE Generated Includes
-	#include "ThematicUiInteractable.generated.h"
+	#include "ThematicUiWidget.generated.h"
 
 
 // Class Details
@@ -35,7 +35,7 @@
 	class USizeBoxSlot;
 	
 	// Delegate Declarations 
-	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FTuiInteractableThemeChangedSignature, UThematicUiInteractable*, Interactable);
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FTuiWidgetThemeChangedSignature, UThematicUiWidget*, Interactable);
 	
 	// Helper Enums 
 	UENUM(BlueprintType)
@@ -100,23 +100,23 @@
  * 
  */
 UCLASS(HideDropdown, Abstract, ClassGroup = "ThematicUi", HideCategories("Appearance","Interaction","Performance","Localization","Designer","Input"), Category = "ThematicUi", PrioritizeCategories("ThematicUi"))
-class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
+class THEMATICUI_API UThematicUiWidget : public UCommonUserWidget
 {
 	GENERATED_BODY()
 
 // Variables 
 	public:
 	UPROPERTY(BlueprintAssignable, Category = "ThematicUi|Events")
-	FTuiInteractableThemeChangedSignature OnTuiInteractableSetToDefaultTheme;
+	FTuiWidgetThemeChangedSignature OnTuiWidgetSetToDefaultTheme;
 
 	UPROPERTY(BlueprintAssignable, Category = "ThematicUi|Events")
-	FTuiInteractableThemeChangedSignature OnTuiInteractableSetToHoveredTheme;
+	FTuiWidgetThemeChangedSignature OnTuiWidgetSetToHoveredTheme;
 
 	UPROPERTY(BlueprintAssignable, Category = "ThematicUi|Events")
-	FTuiInteractableThemeChangedSignature OnTuiInteractableSetToPressedTheme;
+	FTuiWidgetThemeChangedSignature OnTuiWidgetSetToPressedTheme;
 	
 	UPROPERTY(BlueprintAssignable, Category = "ThematicUi|Events")
-	FTuiInteractableThemeChangedSignature OnTuiInteractableSetToDisabledTheme;
+	FTuiWidgetThemeChangedSignature OnTuiWidgetSetToDisabledTheme;
 	
 	protected:
 	/* Primary Widget Data */
@@ -229,7 +229,7 @@ class THEMATICUI_API UThematicUiInteractable : public UCommonUserWidget
 
 // Virtual Functions
 	public:
-	UThematicUiInteractable();
+	UThematicUiWidget();
 	
 	virtual bool Initialize() override;
 	

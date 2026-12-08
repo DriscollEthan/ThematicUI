@@ -15,7 +15,7 @@
 	
 
 	// Class Specific Includes
-	#include "ThematicUiInteractable.h"
+	#include "ThematicUiWidget.h"
 
 // UE Generated Includes
 	#include "ThematicUiDropDownMenu.generated.h"
@@ -86,7 +86,7 @@
  * 
  */
 UCLASS(Placeable, ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_DropDownMenu"))
-class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiInteractable
+class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiWidget
 {
 	GENERATED_BODY()
 
