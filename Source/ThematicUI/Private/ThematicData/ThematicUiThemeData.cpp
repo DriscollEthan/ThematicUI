@@ -19,7 +19,7 @@ void UThematicUiThemeDataAsset::PostEditChangeProperty(struct FPropertyChangedEv
 		}
 		else
 		{
-			ThematicUIThemeDataOverride = FThematicUIThemeDataOverride();
+			ThematicUIThemeDataOverride = FThematicUiThemeDataOverride();
 		}
 	}
 	
@@ -49,7 +49,7 @@ void UThematicUiThemeDataAsset::SetThematicUIThemeData(const FThematicUiThemeDat
 	ThematicUIThemeData = NewThematicUIThemeData;
 }
 
-const FThematicUIThemeDataOverride UThematicUiThemeDataAsset::GetThematicUIThemeDataOverride()
+const FThematicUiThemeDataOverride UThematicUiThemeDataAsset::GetThematicUIThemeDataOverride()
 {
 	if (ParentThematicUIThemeDataAsset == this)
 	{

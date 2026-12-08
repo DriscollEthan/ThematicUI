@@ -67,7 +67,7 @@ protected:
 	TObjectPtr<UInputAction> DefaultClickInputActionClass;
 	
 	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme", meta=(AllowAbstract = false, ConfigRestartRequired = true))
-	FThematicUIMainWidgetData DefaultWidgetData;
+	FThematicUiMainWidgetData DefaultWidgetData;
 	
 	UPROPERTY(Config, EditAnywhere, Category = "DefaultTheme|Default Drop Down Menu Data", meta=(AllowAbstract = false, ConfigRestartRequired = true))
 	FSlateBrush DefaultDropDownArrowBrush;
@@ -94,7 +94,7 @@ public:
 	
 	UInputAction* GetDefaultClickInputAction() const;
 	
-	const FThematicUIMainWidgetData& GetDefaultWidgetData() const;
+	const FThematicUiMainWidgetData& GetDefaultWidgetData() const;
 	
 	const FSlateBrush& GetDefaultDropDownArrowBrush() const;
 	

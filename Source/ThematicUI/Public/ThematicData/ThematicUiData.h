@@ -46,7 +46,7 @@
 
 
 USTRUCT(BlueprintType)
-struct FThematicUITheme
+struct FThematicUiTheme
 {
 	GENERATED_BODY()
 	
@@ -82,23 +82,23 @@ struct FThematicUiThemeData
 	
 	/* Normal Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
-	FThematicUITheme DefaultTheme;
+	FThematicUiTheme DefaultTheme;
 	
 	/* Hovered Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
-	FThematicUITheme HoveredTheme;
+	FThematicUiTheme HoveredTheme;
 	
 	/* Pressed Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
-	FThematicUITheme PressedTheme;
+	FThematicUiTheme PressedTheme;
 	
 	/* Disabled Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
-	FThematicUITheme DisabledTheme;
+	FThematicUiTheme DisabledTheme;
 };
 
 USTRUCT(BlueprintType)
-struct FThematicUIThemeOverride
+struct FThematicUiThemeOverride
 {
 	GENERATED_BODY()
 	
@@ -144,9 +144,9 @@ struct FThematicUIThemeOverride
 	
 	FSlateSound Sound;
 	
-	FThematicUITheme ConvertToTheme() const
+	FThematicUiTheme ConvertToTheme() const
 	{
-		FThematicUITheme Theme;
+		FThematicUiTheme Theme;
 		
 		Theme.Image = Image;
 		Theme.FillColor = FillColor;
@@ -158,9 +158,9 @@ struct FThematicUIThemeOverride
 		return Theme;
 	}
 	
-	FThematicUITheme ConvertToTheme(const FThematicUITheme& InTheme) const
+	FThematicUiTheme ConvertToTheme(const FThematicUiTheme& InTheme) const
 	{
-		FThematicUITheme Theme;
+		FThematicUiTheme Theme;
 		
 		Theme.Image = (bOverrideImage) ? Image : InTheme.Image;
 		Theme.FillColor = (bOverrideFillColor) ? FillColor : InTheme.FillColor;
@@ -172,9 +172,9 @@ struct FThematicUIThemeOverride
 		return Theme;
 	}
 	
-	FThematicUITheme ConvertToTheme(const FThematicUIThemeOverride& InTheme) const
+	FThematicUiTheme ConvertToTheme(const FThematicUiThemeOverride& InTheme) const
 	{
-		FThematicUITheme Theme;
+		FThematicUiTheme Theme;
 		
 		Theme.Image = (bOverrideImage) ? Image : InTheme.Image;
 		Theme.FillColor = (bOverrideFillColor) ? FillColor : InTheme.FillColor;
@@ -186,7 +186,7 @@ struct FThematicUIThemeOverride
 		return Theme;
 	}
 	
-	const FThematicUIThemeOverride& ConvertFromTheme(const FThematicUITheme& InTheme)
+	const FThematicUiThemeOverride& ConvertFromTheme(const FThematicUiTheme& InTheme)
 	{
 		Image = (bOverrideImage) ? Image : InTheme.Image;
 		FillColor = (bOverrideFillColor) ? FillColor : InTheme.FillColor;
@@ -198,9 +198,9 @@ struct FThematicUIThemeOverride
 		return *this;
 	}
 	
-	static FThematicUIThemeOverride ForceThemeOverride(const FThematicUITheme& InTheme)
+	static FThematicUiThemeOverride ForceThemeOverride(const FThematicUiTheme& InTheme)
 	{
-		FThematicUIThemeOverride Theme;
+		FThematicUiThemeOverride Theme;
 		
 		Theme.bOverrideImage = true;
 		Theme.bOverrideFillColor = true;
@@ -221,25 +221,25 @@ struct FThematicUIThemeOverride
 };
 
 USTRUCT(BlueprintType)
-struct FThematicUIThemeDataOverride
+struct FThematicUiThemeDataOverride
 {
 	GENERATED_BODY()
 	
 	/* Normal Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
-	FThematicUIThemeOverride DefaultThemeOverride;
+	FThematicUiThemeOverride DefaultThemeOverride;
 	
 	/* Hovered Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
-	FThematicUIThemeOverride HoveredThemeOverride;
+	FThematicUiThemeOverride HoveredThemeOverride;
 	
 	/* Pressed Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
-	FThematicUIThemeOverride PressedThemeOverride;
+	FThematicUiThemeOverride PressedThemeOverride;
 	
 	/* Disabled Theme */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi")
-	FThematicUIThemeOverride DisabledThemeOverride;
+	FThematicUiThemeOverride DisabledThemeOverride;
 	
 	FThematicUiThemeData ConvertToThemeData() const
 	{
@@ -267,7 +267,7 @@ struct FThematicUIThemeDataOverride
 		return ThemeData;
 	}
 	
-	FThematicUiThemeData ConvertToThemeData(const FThematicUIThemeDataOverride& InThemeData) const
+	FThematicUiThemeData ConvertToThemeData(const FThematicUiThemeDataOverride& InThemeData) const
 	{
 		FThematicUiThemeData ThemeData;
 		
@@ -280,7 +280,7 @@ struct FThematicUIThemeDataOverride
 		return ThemeData;
 	}
 	
-	const FThematicUIThemeDataOverride& ConvertFromThemeData(const FThematicUiThemeData& InThemeData)
+	const FThematicUiThemeDataOverride& ConvertFromThemeData(const FThematicUiThemeData& InThemeData)
 	{
 		
 		// @todo Update To New API
@@ -292,15 +292,15 @@ struct FThematicUIThemeDataOverride
 		return *this;
 	}
 	
-	static FThematicUIThemeDataOverride ForceToThemeOverrideData(const FThematicUiThemeData& InThemeData)
+	static FThematicUiThemeDataOverride ForceToThemeOverrideData(const FThematicUiThemeData& InThemeData)
 	{
-		FThematicUIThemeDataOverride ThemeData;
+		FThematicUiThemeDataOverride ThemeData;
 		
 		// @todo Update To New API
-		ThemeData.DefaultThemeOverride = FThematicUIThemeOverride::ForceThemeOverride(InThemeData.DefaultTheme);
-		ThemeData.HoveredThemeOverride = FThematicUIThemeOverride::ForceThemeOverride(InThemeData.HoveredTheme);
-		ThemeData.PressedThemeOverride = FThematicUIThemeOverride::ForceThemeOverride(InThemeData.PressedTheme);
-		ThemeData.DisabledThemeOverride = FThematicUIThemeOverride::ForceThemeOverride(InThemeData.DisabledTheme);
+		ThemeData.DefaultThemeOverride = FThematicUiThemeOverride::ForceThemeOverride(InThemeData.DefaultTheme);
+		ThemeData.HoveredThemeOverride = FThematicUiThemeOverride::ForceThemeOverride(InThemeData.HoveredTheme);
+		ThemeData.PressedThemeOverride = FThematicUiThemeOverride::ForceThemeOverride(InThemeData.PressedTheme);
+		ThemeData.DisabledThemeOverride = FThematicUiThemeOverride::ForceThemeOverride(InThemeData.DisabledTheme);
 		
 		return ThemeData;
 	}

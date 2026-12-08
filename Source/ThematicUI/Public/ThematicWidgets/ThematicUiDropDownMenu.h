@@ -56,7 +56,7 @@
 		
 		/* Selection Menu Widget Theme Data */
 		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData")
-		FThematicUIMainWidgetData SelectionMenuWidgetThemeData;
+		FThematicUiMainWidgetData SelectionMenuWidgetThemeData;
 		
 		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SelectionMenuData")
 		FVector2D SelectionMenuSize = FVector2D(250.0f, 100.0f);
@@ -125,10 +125,13 @@ class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiWidget
 	
 // Class Functions
 	public:
-	/* Getters and Setters */                                              
+	/* Getters and Setters */                            
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-		void SetOptions(const TArray<FText>& NewOptions);
-	                                                                                                                              
+		void SetOptions(const TArray<FText>& NewOptions);                                                                                                                
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		const int GetSelectedOption(FText& SelectedOption) const;
+		
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
 		const FSlateBrush& GetDropDownArrowBrush() const;
 		
@@ -136,14 +139,11 @@ class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiWidget
 		void SetDropDownArrowBrush(const FSlateBrush& NewDropDownArrowBrush);
 		
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-		const int GetSelectedOption(FText& SelectedOption) const;
-		
-		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-		const FThematicUIMainWidgetData& GetSelectionMenuWidgetThemeData() const;
+		const FThematicUiMainWidgetData& GetSelectionMenuWidgetThemeData() const;
 		
 		// Doesn't change data until you reopen the selection menu
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-		void SetSelectionMenuWidgetThemeData(const FThematicUIMainWidgetData& NewSelectionMenuWidgetThemeData);
+		void SetSelectionMenuWidgetThemeData(const FThematicUiMainWidgetData& NewSelectionMenuWidgetThemeData);
 		
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
 		const FVector2D& GetSelectionMenuSize() const;

@@ -16,12 +16,12 @@
 #include "ThematicModule/ThematicUiSettings.h"
 
 
-const FThematicUIMainWidgetData& UThematicUiWidget::GetPrimaryWidgetData() const
+const FThematicUiMainWidgetData& UThematicUiWidget::GetPrimaryWidgetData() const
 {
 	return PrimaryWidgetData;
 }
 
-void UThematicUiWidget::SetPrimaryWidgetData(const FThematicUIMainWidgetData& NewPrimaryWidgetData)
+void UThematicUiWidget::SetPrimaryWidgetData(const FThematicUiMainWidgetData& NewPrimaryWidgetData)
 {
 	PrimaryWidgetData = NewPrimaryWidgetData;
 	
@@ -87,12 +87,12 @@ void UThematicUiWidget::SetWidgetTheme(UThematicUiThemeDataAsset* NewWidgetTheme
 	CalculateAndSetActualWidgetThemeData();
 }
 
-const FThematicUIThemeDataOverride& UThematicUiWidget::GetWidgetThemeOverrideData() const
+const FThematicUiThemeDataOverride& UThematicUiWidget::GetWidgetThemeOverrideData() const
 {
 	return PrimaryWidgetData.WidgetThemeOverrideData;
 }
 
-void UThematicUiWidget::SetWidgetThemeOverrideData(FThematicUIThemeDataOverride NewWidgetThemeOverrideData)
+void UThematicUiWidget::SetWidgetThemeOverrideData(FThematicUiThemeDataOverride NewWidgetThemeOverrideData)
 {
 	PrimaryWidgetData.WidgetThemeOverrideData = NewWidgetThemeOverrideData;
 	

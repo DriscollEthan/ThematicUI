@@ -33,7 +33,7 @@ UInputAction* UThematicUiSettings::GetDefaultClickInputAction() const
 	return DefaultClickInputActionClass;
 }
 
-const FThematicUIMainWidgetData& UThematicUiSettings::GetDefaultWidgetData() const
+const FThematicUiMainWidgetData& UThematicUiSettings::GetDefaultWidgetData() const
 {
 	ensureMsgf(bThemeDataLoaded, TEXT("Warning, ThematicUi Theme data not loaded."));
 

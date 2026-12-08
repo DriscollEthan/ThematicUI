@@ -243,7 +243,7 @@ class THEMATICUI_API UThematicUiRadialSlider : public UThematicUiWidget
 		const float CalculateCurrentValue(const float Percentage) const;
 
 	protected:
-	UFUNCTION(BlueprintCallable, Category = "ThematicUi", meta = (BlueprintProtected = "true"))
+	UFUNCTION()
 	void HandleFloatValueChanged(const float NewValue);
 	
 	UFUNCTION()

@@ -54,12 +54,12 @@ const int UThematicUiDropDownMenu::GetSelectedOption(FText& SelectedOption) cons
 	return SelectedIndex;
 }
 
-const FThematicUIMainWidgetData& UThematicUiDropDownMenu::GetSelectionMenuWidgetThemeData() const
+const FThematicUiMainWidgetData& UThematicUiDropDownMenu::GetSelectionMenuWidgetThemeData() const
 {
 	return SelectionMenuData.SelectionMenuWidgetThemeData;
 }
 
-void UThematicUiDropDownMenu::SetSelectionMenuWidgetThemeData(const FThematicUIMainWidgetData& NewSelectionMenuWidgetThemeData)
+void UThematicUiDropDownMenu::SetSelectionMenuWidgetThemeData(const FThematicUiMainWidgetData& NewSelectionMenuWidgetThemeData)
 {
 	SelectionMenuData.SelectionMenuWidgetThemeData = NewSelectionMenuWidgetThemeData;
 }

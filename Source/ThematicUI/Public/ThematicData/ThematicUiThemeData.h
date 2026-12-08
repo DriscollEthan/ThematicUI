@@ -54,7 +54,7 @@ class THEMATICUI_API UThematicUiThemeDataAsset : public UPrimaryDataAsset
 	FThematicUiThemeData ThematicUIThemeData = (ParentThematicUIThemeDataAsset != nullptr) ? ParentThematicUIThemeDataAsset->GetThematicUIThemeData() : FThematicUiThemeData();
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi", meta = (EditCondition = "ParentThematicUIThemeDataAsset != nullptr", EditConditionHides))
-	FThematicUIThemeDataOverride ThematicUIThemeDataOverride = (ParentThematicUIThemeDataAsset != nullptr) ? FThematicUIThemeDataOverride().ConvertFromThemeData(ParentThematicUIThemeDataAsset->ThematicUIThemeData) : FThematicUIThemeDataOverride();
+	FThematicUiThemeDataOverride ThematicUIThemeDataOverride = (ParentThematicUIThemeDataAsset != nullptr) ? FThematicUiThemeDataOverride().ConvertFromThemeData(ParentThematicUIThemeDataAsset->ThematicUIThemeData) : FThematicUiThemeDataOverride();
 
 	private:
 	
@@ -69,7 +69,7 @@ class THEMATICUI_API UThematicUiThemeDataAsset : public UPrimaryDataAsset
 	void SetThematicUIThemeData(const FThematicUiThemeData& NewThematicUIThemeData);
 	
 	UFUNCTION(BlueprintPure, Category = "ThematicUi")
-	const FThematicUIThemeDataOverride GetThematicUIThemeDataOverride();
+	const FThematicUiThemeDataOverride GetThematicUIThemeDataOverride();
 
 	protected:
 	

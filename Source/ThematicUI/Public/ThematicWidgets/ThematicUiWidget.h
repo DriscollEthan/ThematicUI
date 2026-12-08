@@ -59,7 +59,7 @@
 	
 	// Helper Structs 
 	USTRUCT(BlueprintType, Blueprintable)
-	struct FThematicUIMainWidgetData
+	struct FThematicUiMainWidgetData
 	{
 		GENERATED_BODY()
 		
@@ -70,7 +70,7 @@
 			
 			/* Widget Theme Data Override */
 			UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|Theme")
-			FThematicUIThemeDataOverride WidgetThemeOverrideData;
+			FThematicUiThemeDataOverride WidgetThemeOverrideData;
 			
 			/* Size Box Data */
 			UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|SizeBox")
@@ -121,7 +121,7 @@ class THEMATICUI_API UThematicUiWidget : public UCommonUserWidget
 	protected:
 	/* Primary Widget Data */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Getter, Setter, Category = "ThematicUi", meta = (DisplayPriority = 1))
-	FThematicUIMainWidgetData PrimaryWidgetData;
+	FThematicUiMainWidgetData PrimaryWidgetData;
 	
 	/* Actual Widget Theme Data */
 	UPROPERTY(BlueprintReadOnly, Getter, Category = "ThematicUi")
@@ -157,10 +157,10 @@ class THEMATICUI_API UThematicUiWidget : public UCommonUserWidget
 	public:
 	/* Getters and Settes */
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-		const FThematicUIMainWidgetData& GetPrimaryWidgetData() const;
+		const FThematicUiMainWidgetData& GetPrimaryWidgetData() const;
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-		void SetPrimaryWidgetData(const FThematicUIMainWidgetData& NewPrimaryWidgetData);
+		void SetPrimaryWidgetData(const FThematicUiMainWidgetData& NewPrimaryWidgetData);
 
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
 		const FThematicUiThemeData& GetActualThemeData() const;
@@ -172,10 +172,10 @@ class THEMATICUI_API UThematicUiWidget : public UCommonUserWidget
 		void SetWidgetTheme(UThematicUiThemeDataAsset* NewWidgetTheme);
 		
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-		const FThematicUIThemeDataOverride& GetWidgetThemeOverrideData() const;
+		const FThematicUiThemeDataOverride& GetWidgetThemeOverrideData() const;
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-		void SetWidgetThemeOverrideData(FThematicUIThemeDataOverride NewWidgetThemeOverrideData);
+		void SetWidgetThemeOverrideData(const FThematicUiThemeDataOverride& NewWidgetThemeOverrideData);
 		
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
 		float GetActualFontSize() const;
