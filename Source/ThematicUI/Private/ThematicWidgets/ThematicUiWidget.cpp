@@ -92,7 +92,7 @@ const FThematicUiThemeDataOverride& UThematicUiWidget::GetWidgetThemeOverrideDat
 	return PrimaryWidgetData.WidgetThemeOverrideData;
 }
 
-void UThematicUiWidget::SetWidgetThemeOverrideData(FThematicUiThemeDataOverride NewWidgetThemeOverrideData)
+void UThematicUiWidget::SetWidgetThemeOverrideData(const FThematicUiThemeDataOverride& NewWidgetThemeOverrideData)
 {
 	PrimaryWidgetData.WidgetThemeOverrideData = NewWidgetThemeOverrideData;
 	
@@ -401,4 +401,9 @@ UThematicUiWidget::UThematicUiWidget()
 	{
 		PrimaryWidgetData = ThematicUiSettings->GetDefaultWidgetData();
 	}
+	
+#if WITH_EDITOR
+	PaletteCategory = FText::FromString("ThematicUi");
+#endif
+
 }

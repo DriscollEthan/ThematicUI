@@ -36,7 +36,7 @@
 /**
  * 
  */
-UCLASS(ClassGroup = ("ThematicUi"))
+UCLASS(BlueprintType, ClassGroup = ("ThematicUi"), meta = (DisplayThumbnail = "true"))
 class THEMATICUI_API UThematicUiThemeDataAsset : public UPrimaryDataAsset
 {
 	GENERATED_BODY()
@@ -79,6 +79,8 @@ class THEMATICUI_API UThematicUiThemeDataAsset : public UPrimaryDataAsset
 
 // Virtual Functions
 	public:
+	UThematicUiThemeDataAsset();
+	
 #if WITH_EDITOR
 	virtual EDataValidationResult IsDataValid(class FDataValidationContext& Context) const override;
 #endif

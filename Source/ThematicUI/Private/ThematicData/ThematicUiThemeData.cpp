@@ -67,6 +67,11 @@ const FThematicUiThemeDataOverride UThematicUiThemeDataAsset::GetThematicUITheme
 	return ThematicUIThemeDataOverride.ForceToThemeOverrideData(ThematicUIThemeData);
 }
 
+UThematicUiThemeDataAsset::UThematicUiThemeDataAsset()
+{
+	
+}
+
 #if WITH_EDITOR
 EDataValidationResult UThematicUiThemeDataAsset::IsDataValid(class FDataValidationContext& Context) const
 {
