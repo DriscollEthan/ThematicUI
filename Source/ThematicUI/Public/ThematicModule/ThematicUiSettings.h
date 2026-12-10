@@ -117,8 +117,6 @@ private:
 	bool IsThemeDataLoaded();
 	
 	void LoadThemeData();
-	
-	void LoadDefaultJsonSettings();
 
 	// Project Class Virtual Functions
 public:

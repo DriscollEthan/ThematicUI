@@ -16,7 +16,7 @@
 
 UThematicUiSettings::UThematicUiSettings()
 {
-	LoadDefaultJsonSettings();
+	
 }
 
 UInputMappingContext* UThematicUiSettings::GetDefaultInputMappingContext() const
@@ -144,63 +144,5 @@ void UThematicUiSettings::LoadThemeData()
 		}
 		
 		bThemeDataLoaded = bAllDataLoaded;
-	}
-}
-
-void UThematicUiSettings::LoadDefaultJsonSettings()
-{
-	bool bSuccessfulLoading = false;
-	
-	// Settings File Name
-	const FString settingsFileName = TEXT("ThematicUi/Resources/ThematicUiDefaultSettings.json");
-	
-	// Settings Lookup Paths
-	const FString projectRelativePath = FPaths::ProjectPluginsDir() + settingsFileName;
-	const FString engineRelativePath = FPaths::EnginePluginsDir() + settingsFileName;
-	const FString marketRelativePath = FPaths::EnginePluginsDir() + "Marketplace/" + settingsFileName;
-	
-	FString settingsContents;
-	bSuccessfulLoading = FFileHelper::LoadFileToString(settingsContents, *projectRelativePath);
-	
-	if (!bSuccessfulLoading) 
-	{
-		bSuccessfulLoading = FFileHelper::LoadFileToString(settingsContents, *engineRelativePath);
-	}
-	
-	if (bSuccessfulLoading)
-	{
-		TSharedPtr<FJsonObject> defaultSettingsJsonObject = MakeShareable(new FJsonObject);
-		TSharedRef<TJsonReader<>> settingsReader = TJsonReaderFactory<>::Create(settingsContents);
-		
-		if (FJsonSerializer::Deserialize(settingsReader, defaultSettingsJsonObject) && defaultSettingsJsonObject.IsValid())
-		{
-			FString inputMappingContext;
-			defaultSettingsJsonObject->TryGetStringField(TEXT("DefaultInputMappingContext"), inputMappingContext);
-			DefaultInputMappingContext = FSoftObjectPath(inputMappingContext);
-			
-			FString clickInputAction;
-			defaultSettingsJsonObject->TryGetStringField(TEXT("DefaultClickInputAction"), clickInputAction);
-			DefaultClickInputAction = FSoftObjectPath(clickInputAction);
-			
-			FString widgetData;
-			defaultSettingsJsonObject->TryGetStringField(TEXT("DefaultWidgetData"), widgetData);
-			FJsonObjectConverter::JsonObjectStringToUStruct(widgetData, &DefaultWidgetData);
-			
-			FString dropDownArrowBrush;
-			defaultSettingsJsonObject->TryGetStringField(TEXT("DefaultDropDownArrowBrush"), dropDownArrowBrush);
-			FJsonObjectConverter::JsonObjectStringToUStruct(dropDownArrowBrush, &DefaultDropDownArrowBrush);
-			
-			FString dropDownMenuData;
-			defaultSettingsJsonObject->TryGetStringField(TEXT("DefaultDropDownMenuData"), dropDownMenuData);
-			FJsonObjectConverter::JsonObjectStringToUStruct(dropDownMenuData, &DefaultDropDownMenuData);
-			
-			FString radialSliderData;
-			defaultSettingsJsonObject->TryGetStringField(TEXT("DefaultRadialSliderData"), radialSliderData);
-			FJsonObjectConverter::JsonObjectStringToUStruct(radialSliderData, &DefaultRadialSliderData);
-			
-			FString sliderData;
-			defaultSettingsJsonObject->TryGetStringField(TEXT("DefaultSliderData"), sliderData);
-			FJsonObjectConverter::JsonObjectStringToUStruct(sliderData, &DefaultSliderData);
-		}
 	}
 }
