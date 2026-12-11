@@ -35,8 +35,7 @@ public class ThematicUI : ModuleRules
 				"EnhancedInput",
 				"GameplayTags",
 				"DeveloperSettings",
-				"Json",
-				"JsonUtilities"
+				"InputCore"
 				// ... add other public dependencies that you statically link with here ...
 			}
 			);

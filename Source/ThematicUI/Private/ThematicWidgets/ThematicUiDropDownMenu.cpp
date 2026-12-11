@@ -275,6 +275,13 @@ bool UThematicUiDropDownMenu::Initialize()
 	return bIsInitializedThisFrame;
 }
 
+void UThematicUiDropDownMenu::SetIsDisabled(bool NewIsDisabled)
+{
+	Super::SetIsDisabled(NewIsDisabled);
+	
+	DropDownButton->SetIsDisabled(NewIsDisabled);
+}
+
 void UThematicUiDropDownMenu::NativePreConstruct()
 {
 	Super::NativePreConstruct();

@@ -28,6 +28,16 @@ void UThematicUiButton::SetText(const FText& value)
 	}
 }
 
+float UThematicUiButton::GetInputClickedDisplayTime() const
+{
+	return InputClickedDisplayTime;
+}
+
+void UThematicUiButton::SetInputClickedDisplayTime(float NewInputClickedDisplayTime)
+{
+	InputClickedDisplayTime = NewInputClickedDisplayTime;
+}
+
 TEnumAsByte<EButtonPressMethod::Type> UThematicUiButton::GetPressMethod() const
 {
 	return PressMethod;
@@ -103,10 +113,6 @@ void UThematicUiButton::SetThemeDefault()
 	
 	if (CommonButton && TextBlock) [[likely]]
 	{
-		CommonButton->SetIsEnabled(true);
-	
-		CommonButton->SetInteractionEnabled(false);
-	
 		// Create Button Style to Change
 		FButtonStyle Style;
 
@@ -144,10 +150,6 @@ void UThematicUiButton::SetThemeHovered()
 	
 	if (CommonButton && TextBlock) [[likely]]
 	{
-		CommonButton->SetIsEnabled(true);
-	
-		CommonButton->SetInteractionEnabled(true);
-	
 		// Create Button Style to Change
 		FButtonStyle Style;
 
@@ -185,8 +187,6 @@ void UThematicUiButton::SetThemePressed()
 	
 	if (CommonButton && TextBlock) [[likely]]
 	{
-		CommonButton->SetIsEnabled(true);
-	
 		// Create Button Style to Change
 		FButtonStyle Style;
 
@@ -221,8 +221,6 @@ void UThematicUiButton::SetThemeDisabled()
 	
 	if (CommonButton && TextBlock) [[likely]]
 	{
-		CommonButton->SetIsEnabled(false);
-	
 		// Create Button Style to Change
 		FButtonStyle Style;
 
@@ -258,6 +256,11 @@ void UThematicUiButton::HandleButtonPressed()
 		SetThemePressed();
 		
 		OnTuiButtonPressedDelegate.Broadcast(this);
+		
+		if (ClickMethod == EButtonClickMethod::MouseDown)
+		{
+			HandleButtonClicked();
+		}
 	}
 }
 
@@ -268,7 +271,34 @@ void UThematicUiButton::HandleButtonReleased()
 		SetThemeHovered();
 		
 		OnTuiButtonReleasedDelegate.Broadcast(this);
+		
+		if (ClickMethod != EButtonClickMethod::MouseDown)
+		{
+			HandleButtonClicked();
+		}
+	}
+}
+
+void UThematicUiButton::HandleButtonClicked()
+{
+	if (TuiHasUserFocus())
+	{
 		OnTuiButtonClickedDelegate.Broadcast(this);
+	}
+}
+
+void UThematicUiButton::HandleInputActionClicked()
+{
+	if (TuiHasUserFocus())
+	{
+		if (USoundBase* SoundBase = Cast<USoundBase>(GetActualThemeData().PressedTheme.Sound.GetResourceObject()))
+		{
+			PlaySound(SoundBase);
+		}
+	
+		HandleButtonPressed();
+		
+		GetWorld()->GetTimerManager().SetTimer(InputClickedTimer, this, &ThisClass::HandleButtonReleased, InputClickedDisplayTime);
 	}
 }
 
@@ -278,10 +308,10 @@ void UThematicUiButton::BindTriggeringInputActionToClick()
 
 	if (CommonUI::IsEnhancedInputSupportEnabled() && TriggeringEnhancedInputAction)
 	{
-		FBindUIActionArgs BindArgs(TriggeringEnhancedInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleButtonReleased));
-		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleButtonReleased);
-		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleButtonPressed);
-		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleButtonPressed);
+		FBindUIActionArgs BindArgs(TriggeringEnhancedInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleInputActionClicked));
+		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleInputActionClicked);
+		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleInputActionClicked);
+		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleInputActionClicked);
 		BindArgs.bIsPersistent = bIsPersistentBinding;
 		BindArgs.InputMode = OverrideInputMode;
 
@@ -295,11 +325,11 @@ void UThematicUiButton::BindTriggeringInputActionToClick()
 	{
 			FThematicUiModule::BindMappingContext(this);
 	
-		FBindUIActionArgs BindArgs(defaultTriggerInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleButtonReleased));
+		FBindUIActionArgs BindArgs(defaultTriggerInputAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleInputActionClicked));
 		
-		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleButtonReleased);
-		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleButtonPressed);
-		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleButtonPressed);
+		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleInputActionClicked);
+		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleInputActionClicked);
+		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleInputActionClicked);
 		BindArgs.bIsPersistent = bIsPersistentBinding;
 		BindArgs.InputMode = OverrideInputMode;
 		BindArgs.bIsPersistent = true;
@@ -308,11 +338,11 @@ void UThematicUiButton::BindTriggeringInputActionToClick()
 	}
 	else if (!defaultTriggerAction.IsNull())
 	{
-		FBindUIActionArgs BindArgs(defaultTriggerAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleButtonReleased));
+		FBindUIActionArgs BindArgs(defaultTriggerAction, false, FSimpleDelegate::CreateUObject(this, &ThisClass::HandleInputActionClicked));
 		
-		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleButtonReleased);
-		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleButtonPressed);
-		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleButtonPressed);
+		BindArgs.OnExecuteAction.BindUObject(this, &ThisClass::HandleInputActionClicked);
+		BindArgs.OnHoldActionPressed.BindUObject(this, &ThisClass::HandleInputActionClicked);
+		BindArgs.OnHoldActionReleased.BindUObject(this, &ThisClass::HandleInputActionClicked);
 		BindArgs.bIsPersistent = bIsPersistentBinding;
 		BindArgs.InputMode = OverrideInputMode;
 		BindArgs.bIsPersistent = true;

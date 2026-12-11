@@ -214,9 +214,6 @@ class THEMATICUI_API UThematicUiWidget : public UCommonUserWidget
 		bool GetIsDisabled() const;
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
-		void SetIsDisabled(bool NewIsDisabled);
-		
-		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void CalculateAndSetActualWidgetThemeData();
 
 	protected:
@@ -232,6 +229,9 @@ class THEMATICUI_API UThematicUiWidget : public UCommonUserWidget
 	UThematicUiWidget();
 	
 	virtual bool Initialize() override;
+	
+	UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+	virtual void SetIsDisabled(bool NewIsDisabled);
 	
 	UFUNCTION(BlueprintCallable, CallInEditor, Category = "ThematicUi")
 	virtual void SetThemeDefault();

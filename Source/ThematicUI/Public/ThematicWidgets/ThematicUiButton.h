@@ -61,6 +61,9 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiWidget
 	FText Text = FText::FromString("Button");
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|InputData")
+	float InputClickedDisplayTime = 0.1f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "ThematicUi|InputData")
 	TEnumAsByte<EButtonPressMethod::Type> PressMethod = EButtonPressMethod::ButtonPress;
 	
 	/** The type of mouse action required by the user to trigger the button's 'Click' */
@@ -76,30 +79,38 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiWidget
 	
 	UPROPERTY(BlueprintReadOnly, Category = "ThematicUi", meta=(AllowPrivateAccess))
 	TObjectPtr<UTextBlock> TextBlock;
+	
+	FTimerHandle InputClickedTimer;
 
 	
 // Class Functions
 	public:
 	/* Getters and Setters */
-		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
 		const FText& GetText() const;
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void SetText(const FText& NewText);
 		
-		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		float GetInputClickedDisplayTime() const;
+		
+		UFUNCTION(BLueprintCallable, Category = "ThematicUi|Setters")
+		void SetInputClickedDisplayTime(float NewInputClickedDisplayTime);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
 		TEnumAsByte<EButtonPressMethod::Type> GetPressMethod() const;
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void SetPressMethod(EButtonPressMethod::Type NewPressMethod);
 		
-		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
 		TEnumAsByte<EButtonClickMethod::Type> GetClickMethod() const;
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void SetClickMethod(EButtonClickMethod::Type NewClickMethod);
 		
-		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Getters")
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
 		TEnumAsByte<EButtonTouchMethod::Type> GetTouchMethod() const;
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
@@ -111,6 +122,12 @@ class THEMATICUI_API UThematicUiButton : public UThematicUiWidget
 	
 	UFUNCTION()
 	void HandleButtonReleased();
+	
+	UFUNCTION()
+	void HandleButtonClicked();
+	
+	UFUNCTION()
+	void HandleInputActionClicked();
 
 	private:
 

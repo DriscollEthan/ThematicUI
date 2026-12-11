@@ -248,14 +248,20 @@ void UThematicUiSlider::HandleControllerToggled()
 
 UWidget* UThematicUiSlider::HandleAddSliderValue(EUINavigation NavigationDirection)
 {
-	SetCurrentValue(GetCurrentValue() + GetStepAmount());
+	if (TuiHasUserFocus())
+	{
+		SetCurrentValue(GetCurrentValue() + GetStepAmount());
+	}
 	
 	return this;
 }
 
 UWidget* UThematicUiSlider::HandleSubtractSliderValue(EUINavigation NavigationDirection)
 {
-	SetCurrentValue(GetCurrentValue() - GetStepAmount());
+	if (TuiHasUserFocus())
+	{
+		SetCurrentValue(GetCurrentValue() - GetStepAmount());
+	}
 	
 	return this;
 }
@@ -357,6 +363,16 @@ bool UThematicUiSlider::Initialize()
 	return bInitializedThisCall;
 }
 
+void UThematicUiSlider::SetIsDisabled(bool NewIsDisabled)
+{
+	Super::SetIsDisabled(NewIsDisabled);
+	
+	if (NewIsDisabled)
+	{
+		ResetDefaultNavigation();
+	}
+}
+
 void UThematicUiSlider::SetThemeDefault()
 {
 	Super::SetThemeDefault();
@@ -366,8 +382,6 @@ void UThematicUiSlider::SetThemeDefault()
 	
 	if (Slider && ProgressBar && TextBlock)
 	{
-		Slider->SetIsEnabled(true);
-	
 		// Set Slider
 		FSliderStyle SliderStyle;
 		
@@ -423,8 +437,6 @@ void UThematicUiSlider::SetThemeHovered()
 	
 	if (Slider && ProgressBar && TextBlock)
 	{
-		Slider->SetIsEnabled(true);
-	
 		// Set Slider
 		FSliderStyle SliderStyle;
 		
@@ -480,8 +492,6 @@ void UThematicUiSlider::SetThemePressed()
 	
 	if (Slider && ProgressBar && TextBlock)
 	{
-		Slider->SetIsEnabled(true);
-	
 		// Set Slider
 		FSliderStyle SliderStyle;
 		
@@ -534,8 +544,6 @@ void UThematicUiSlider::SetThemeDisabled()
 	
 	if (Slider && ProgressBar && TextBlock)
 	{
-		Slider->SetIsEnabled(false);
-	
 		// Set Slider
 		FSliderStyle SliderStyle;
 		
@@ -685,4 +693,17 @@ void UThematicUiSlider::NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusE
 	Super::NativeOnRemovedFromFocusPath(InFocusEvent);
 	
 	ResetDefaultNavigation();
+}
+
+FReply UThematicUiSlider::NativeOnPreviewKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
+{
+	if (InKeyEvent.GetKey() == EKeys::SpaceBar || InKeyEvent.GetKey() == EKeys::Enter)
+	{
+		if (GetIsDisabled())
+		{
+			return FReply::Handled();
+		}
+	}
+
+	return Super::NativeOnKeyDown(InGeometry, InKeyEvent);
 }

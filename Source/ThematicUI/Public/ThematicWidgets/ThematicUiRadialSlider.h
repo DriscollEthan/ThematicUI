@@ -272,6 +272,8 @@ class THEMATICUI_API UThematicUiRadialSlider : public UThematicUiWidget
 	
 	virtual bool Initialize() override;
 	
+	virtual void SetIsDisabled(bool NewIsDisabled) override;
+	
 	virtual void SetThemeDefault() override;
 	
 	virtual void SetThemeHovered() override;
@@ -291,6 +293,7 @@ class THEMATICUI_API UThematicUiRadialSlider : public UThematicUiWidget
 	
 	virtual void NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent) override;
 	
+	virtual FReply NativeOnPreviewKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override; 
 	
 	private:
 

@@ -195,8 +195,6 @@ void UThematicUiWidget::SetIsDisabled(bool NewIsDisabled)
 {
 	PrimaryWidgetData.bIsDisabled = NewIsDisabled;
 	
-	SetIsFocusable(GetIsDisabled());
-	
 	if (GetIsDisabled())
 	{
 		SetThemeDisabled();
@@ -315,7 +313,7 @@ void UThematicUiWidget::SetThemeDisabled()
 
 bool UThematicUiWidget::TuiHasUserFocus() const
 {
-	return CurrentTheme == ETuiCurrentTheme::Hovered || CurrentTheme == ETuiCurrentTheme::Pressed && !GetIsDisabled();
+	return (CurrentTheme == ETuiCurrentTheme::Hovered || CurrentTheme == ETuiCurrentTheme::Pressed) && !GetIsDisabled();
 }
 
 void UThematicUiWidget::NativePreConstruct()
@@ -338,6 +336,8 @@ void UThematicUiWidget::NativeConstruct()
 
 void UThematicUiWidget::NativeOnMouseEnter(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
 {	
+	if (GetIsDisabled()) { return; }
+
 	// Only do NativeOnMouseEnter if in Mouse and Keyboard Mode.	
 	if (IsFocusable() && (UCommonInputSubsystem::Get(GetOwningLocalPlayer())->GetCurrentInputType() == ECommonInputType::MouseAndKeyboard))
 	{
@@ -354,6 +354,8 @@ void UThematicUiWidget::NativeOnAddedToFocusPath(const FFocusEvent& InFocusEvent
 {
 	Super::NativeOnAddedToFocusPath(InFocusEvent);
 	
+	if (GetIsDisabled()) { return; }
+	
 	SetThemeHovered();
 	BindTriggeringInputActionToClick();
 	
@@ -366,6 +368,8 @@ void UThematicUiWidget::NativeOnAddedToFocusPath(const FFocusEvent& InFocusEvent
 void UThematicUiWidget::NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent)
 {
 	Super::NativeOnFocusLost(InFocusEvent);
+	
+	if (GetIsDisabled()) { return; }
 	
 	SetThemeDefault();
 	UnBindTriggeringInputActionToClick();

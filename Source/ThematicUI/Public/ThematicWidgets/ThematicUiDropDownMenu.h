@@ -210,6 +210,8 @@ class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiWidget
 	
 	virtual bool Initialize() override;
 	
+	virtual void SetIsDisabled(bool NewIsDisabled) override;
+	
 	virtual void SetThemeDefault() override;
 	
 	virtual void SetThemeHovered() override;
