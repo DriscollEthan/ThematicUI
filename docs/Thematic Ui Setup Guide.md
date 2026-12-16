@@ -30,5 +30,8 @@
 1. Well in the Unreal Project, under the **Edit** open up the **Project Settings**
 2. Scroll down to the **Plugins Tab** and open up **Thematic Ui Settings**
 3. In the **Default Input** tab ensure that the **Default Input Mapping Context** and **Default Click Input Action** are set to valid objects. The default objects should be in the plugin content folder if needed.
-4. Set Theme defaults for Thematic Ui Widgets to inherit from when being created, or using default values.
+4. If the settings are showing up as invalid, you may need to import the default settings from the plugin's config folder. 
+![Thematic Ui Import Default Config File](./ImageRefs/ThematicUiImportConfigDefaults.png)
+
+5. Set Theme defaults for Thematic Ui Widgets to inherit from when being created, or using default values.
 ![Thematic Ui Settings](./ImageRefs/ThematicUiSettings.png)

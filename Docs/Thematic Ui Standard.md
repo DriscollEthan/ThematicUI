@@ -45,11 +45,18 @@ Theme overriding is a way to change how a specific piece of a Theme Style can lo
 1. ConvertToTheme creates a FThematicUiTheme as a local variable 
 2. Then it goes through each style variable and either grab's the override's style variable if it's boolean toggle is set to true. Otherwise it grabs the Theme's style variable.
 
-## Slider Funny Navigation Takeover with Common UI - Just Describe it
+## Common UI Virtual Mouse Support for Sliders
+- Context: For controller support with Common UI it treats the controller selecting different widgets as a virtual mouse cursor. So when you focus a slider and try to use slate to change the values, it actually just goes to the next widget in that direction.
+- Context: My solution to this is to override the navigation defaults for moving Right and Left with a custom function that returns the slider widget and increments/decrements the current value accordingly when you select the widget to change the slider value.
+1. When you select the slider, the slider's older navigation data is stored and saved in a variable.
+2. The slider's navigation for right and left is set to a custom function that increments/decrements the slider's current value, and then returns the current slider to be **focused**.
+3. When you deselect the slider using the same input, it will set reset navigation data back to the old stored navigation data from before the slider selection.
 
-
-## Disabled - Needs Fixing and Description
-
+## Disabled
+1. Toggles internal boolean for IsDisabled which is used to lock out TuiHasUserFocus from ever being true, and used to check for interactions and skip any interaction inputs, and functionality.
+2. Set Theme Disabled and ensure the Thematic Ui Widget uses the Disabled style guide even when the widget thinks it should set the theme otherwise, the theme always gets set to Disabled.
+- Note: When a widget is disabled it can still have **UserFocus** meaning a user is focusing the widget. But it can never be interacted with.
+- This is done for 2 reasons: 1. Slate Widget **IsEnabled** when turned off can still override the style and show a transulcent color on the widget. 2. Sometimes disabling widgets focus event can break navigation if you rely on the disabled widget to reach the enabled widget.
 
 <!-- # Design Layouts - I guess just where the data is?? Fuck this piece maybe?
 # Interactions - Common UI / Base Slate? -->
