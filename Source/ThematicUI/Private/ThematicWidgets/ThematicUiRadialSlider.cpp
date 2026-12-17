@@ -238,7 +238,7 @@ void UThematicUiRadialSlider::SetText(const FText& NewText)
 	
 #define LOCTEXT_NAMESPACE "OutputText"
 	FText ActualText = GetText();
-	FText Delimiter = FText::FromString(":");
+	FText Delimiter = (GetAutoInsertDelimiter()) ? FText::FromString(": ") : FText();
 	FText Value = (GetShowValueAsPercentage()) ? FText::AsNumber(GetPercentage() * 100.0f) : FText::AsNumber(GetCurrentValue());
 	FText Percentage = (GetShowValueAsPercentage()) ? FText::FromString("%") : FText();
 	FFormatNamedArguments Args;
@@ -261,7 +261,7 @@ void UThematicUiRadialSlider::SetText(const FText& NewText)
 	case ESliderTextOptions::OnlyShowValueWithOtherText:
 		if (!ActualText.IsEmptyOrWhitespace())
 		{
-			ActualText = FText().Format(LOCTEXT("Text", "{Text}{Delimiter} {Float}{Percentage}"), Args);
+			ActualText = FText().Format(LOCTEXT("Text", "{Text}{Delimiter}{Float}{Percentage}"), Args);
 		}
 		else
 		{
@@ -275,7 +275,7 @@ void UThematicUiRadialSlider::SetText(const FText& NewText)
 		}
 		else
 		{
-			ActualText = FText().Format(LOCTEXT("Text", "{Text}{Delimiter} {Float}{Percentage}"), Args);
+			ActualText = FText().Format(LOCTEXT("Text", "{Text}{Delimiter}{Float}{Percentage}"), Args);
 		}
 		break;
 	}
@@ -314,7 +314,7 @@ void UThematicUiRadialSlider::SetSliderTextOptions(ESliderTextOptions NewSliderT
 	RadialSliderData.SliderTextOptions = NewSliderTextOptions;
 }
 
-const bool UThematicUiRadialSlider::GetShowValueAsPercentage() const
+bool UThematicUiRadialSlider::GetShowValueAsPercentage() const
 {
 	return RadialSliderData.bShowValueAsPercentage;
 }
@@ -322,6 +322,17 @@ const bool UThematicUiRadialSlider::GetShowValueAsPercentage() const
 void UThematicUiRadialSlider::SetShowValueAsPercentage(const bool NewbShowValueAsPercentage)
 {
 	RadialSliderData.bShowValueAsPercentage = NewbShowValueAsPercentage;
+	SetText(GetText());
+}
+
+bool UThematicUiRadialSlider::GetAutoInsertDelimiter() const
+{
+	return RadialSliderData.bAutoInsertDelimiter;
+}
+
+void UThematicUiRadialSlider::SetAutoInsertDelimiter(const bool NewAutoInsertDelimiter)
+{
+	RadialSliderData.bAutoInsertDelimiter = NewAutoInsertDelimiter;
 	SetText(GetText());
 }
 

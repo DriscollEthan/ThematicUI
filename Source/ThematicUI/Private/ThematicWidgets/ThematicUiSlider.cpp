@@ -110,7 +110,7 @@ void UThematicUiSlider::SetText(const FText& NewText)
 	
 #define LOCTEXT_NAMESPACE "Text"
 	FText ActualText = GetText();
-	FText Delimiter = FText::FromString(":");
+	FText Delimiter = (GetAutoInsertDelimiter()) ? FText::FromString(": ") : FText();
 	FText Value = (GetShowValueAsPercentage()) ? FText::AsNumber(GetPercentage() * 100.0f) : FText::AsNumber(GetCurrentValue());
 	FText Percentage = (GetShowValueAsPercentage()) ? FText::FromString("%") : FText();
 	FFormatNamedArguments Args;
@@ -133,7 +133,7 @@ void UThematicUiSlider::SetText(const FText& NewText)
 	case ESliderTextOptions::OnlyShowValueWithOtherText:
 		if (!ActualText.IsEmptyOrWhitespace())
 		{
-			ActualText = FText().Format(LOCTEXT("Text", "{Text}{Delimiter} {Float}{Percentage}"), Args);
+			ActualText = FText().Format(LOCTEXT("Text", "{Text}{Delimiter}{Float}{Percentage}"), Args);
 		}
 		else
 		{
@@ -147,7 +147,7 @@ void UThematicUiSlider::SetText(const FText& NewText)
 		}
 		else
 		{
-			ActualText = FText().Format(LOCTEXT("Text", "{Text}{Delimiter} {Float}{Percentage}"), Args);
+			ActualText = FText().Format(LOCTEXT("Text", "{Text}{Delimiter}{Float}{Percentage}"), Args);
 		}
 		break;
 	}
@@ -171,14 +171,25 @@ void UThematicUiSlider::SetSliderTextOptions(ESliderTextOptions NewSliderTextOpt
 	SetText(GetText());
 }
 
-const bool UThematicUiSlider::GetShowValueAsPercentage() const
+bool UThematicUiSlider::GetShowValueAsPercentage() const
 {
 	return SliderData.bShowValueAsPercentage;
 }
 
-void UThematicUiSlider::SetShowValueAsPercentage(const bool NewbShowValueAsPercentage)
+void UThematicUiSlider::SetShowValueAsPercentage(const bool NewShowValueAsPercentage)
 {
-	SliderData.bShowValueAsPercentage = NewbShowValueAsPercentage;
+	SliderData.bShowValueAsPercentage = NewShowValueAsPercentage;
+	SetText(GetText());
+}
+
+bool UThematicUiSlider::GetAutoInsertDelimiter() const
+{
+	return SliderData.bAutoInsertDelimiter;
+}
+
+void UThematicUiSlider::SetAutoInsertDelimiter(const bool NewAutoInsertDelimiter)
+{
+	SliderData.bAutoInsertDelimiter = NewAutoInsertDelimiter;
 	SetText(GetText());
 }
 

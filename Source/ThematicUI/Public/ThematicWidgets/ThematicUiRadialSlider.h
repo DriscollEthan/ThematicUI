@@ -92,6 +92,9 @@
 		
 		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|Text")
 		bool bShowValueAsPercentage = false;
+		
+		UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ThematicUi|Text")
+		bool bAutoInsertDelimiter = true;
 	};
 
 /**
@@ -231,10 +234,16 @@ class THEMATICUI_API UThematicUiRadialSlider : public UThematicUiWidget
 		void SetSliderTextOptions(ESliderTextOptions NewSliderTextOptions);
 		
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
-		const bool GetShowValueAsPercentage() const;
+		bool GetShowValueAsPercentage() const;
 		
 		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
 		void SetShowValueAsPercentage(const bool NewbShowValueAsPercentage);
+		
+		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
+		bool GetAutoInsertDelimiter() const;
+		
+		UFUNCTION(BlueprintCallable, Category = "ThematicUi|Setters")
+		void SetAutoInsertDelimiter(const bool NewAutoInsertDelimiter);
 		
 		UFUNCTION(BlueprintPure, Category = "ThematicUi|Getters")
 		const float GetPercentage() const;
