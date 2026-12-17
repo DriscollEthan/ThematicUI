@@ -40,7 +40,7 @@
 /**
  * 
  */
-UCLASS(Placeable, ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_Button"))
+UCLASS(Blueprintable, BlueprintType, ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_Button"))
 class THEMATICUI_API UThematicUiButton : public UThematicUiWidget
 {
 	GENERATED_BODY()

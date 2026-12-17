@@ -468,7 +468,7 @@ void UThematicUiRadialSlider::ResetDefaultNavigation()
 	}
 }
 
-UThematicUiRadialSlider::UThematicUiRadialSlider()
+UThematicUiRadialSlider::UThematicUiRadialSlider(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer)
 {
 	FThematicUiModule& ThematicUiModule = FThematicUiModule::Get();
 	

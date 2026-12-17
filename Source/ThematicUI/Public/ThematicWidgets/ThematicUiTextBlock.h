@@ -36,7 +36,7 @@
 /**
  * 
  */
-UCLASS(Placeable, ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_TextBlock"))
+UCLASS(ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_TextBlock"))
 class THEMATICUI_API UThematicUiTextBlock : public UThematicUiWidget
 {
 	GENERATED_BODY()

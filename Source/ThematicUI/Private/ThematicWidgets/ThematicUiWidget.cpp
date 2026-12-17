@@ -397,7 +397,7 @@ void UThematicUiWidget::UnBindTriggeringInputActionToClick()
 	}
 }
 
-UThematicUiWidget::UThematicUiWidget()
+UThematicUiWidget::UThematicUiWidget(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer)
 {
 	FThematicUiModule& ThematicUiModule = FThematicUiModule::Get();
 	
@@ -407,7 +407,7 @@ UThematicUiWidget::UThematicUiWidget()
 	}
 	
 #if WITH_EDITOR
-	PaletteCategory = FText::FromString("ThematicUi");
+	PaletteCategory = FText::FromString("Thematic Ui");
 #endif
 
 }

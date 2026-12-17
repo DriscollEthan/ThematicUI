@@ -85,7 +85,7 @@
 /**
  * 
  */
-UCLASS(Placeable, ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_DropDownMenu"))
+UCLASS(ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_DropDownMenu"))
 class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiWidget
 {
 	GENERATED_BODY()
@@ -206,7 +206,7 @@ class THEMATICUI_API UThematicUiDropDownMenu : public UThematicUiWidget
 
 // Virtual Functions
 	public:
-	UThematicUiDropDownMenu();
+	UThematicUiDropDownMenu(const FObjectInitializer& ObjectInitializer);
 	
 	virtual bool Initialize() override;
 	

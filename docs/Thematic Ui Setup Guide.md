@@ -1,4 +1,6 @@
 # Installation and Setup Guide
+### Minimum Unreal Engine Verision: 5.4.0
+
 ### Projects Folder
 1. Download the ZIP file Thematic Ui from Github
 2. Unzip Thematic Ui

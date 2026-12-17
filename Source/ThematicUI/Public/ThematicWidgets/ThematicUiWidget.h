@@ -226,7 +226,7 @@ class THEMATICUI_API UThematicUiWidget : public UCommonUserWidget
 
 // Virtual Functions
 	public:
-	UThematicUiWidget();
+	UThematicUiWidget(const FObjectInitializer& ObjectInitializer);
 	
 	virtual bool Initialize() override;
 	

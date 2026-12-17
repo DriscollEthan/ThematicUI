@@ -172,7 +172,7 @@ void UThematicUiDropDownMenu::HandleOptionSelected(int SelectedOptionIndex)
 	}
 }
 
-UThematicUiDropDownMenu::UThematicUiDropDownMenu()
+UThematicUiDropDownMenu::UThematicUiDropDownMenu(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer)
 {
 	FThematicUiModule& ThematicUiModule = FThematicUiModule::Get();
 	

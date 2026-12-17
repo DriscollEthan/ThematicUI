@@ -1,9 +1,25 @@
 # Thematic Ui Standard Documentation
+- **Minimum Unreal Verision: 5.4**
+
 ## What Is Thematic Ui?
 Thematic Ui is a plugin in Unreal Engine 5 that essentially runs a theming engine over pre created widgets. Thematic Ui ties into Common UI's Input system to have a modern approach to Input. Thematic Ui Widget's also self sufficently provide full controller support, with the help of Common Ui without the additional need of extra code to setup.
 
+## Creating a Widget
+Thematic Ui Widgets are all a type of **CommonUserWidget** that inherit from **ThematicUiWidget**.
+1. Create a new Common User Widget to be the base widget of your screen.
+![Thematic Ui How To Create Main Widget](./ImageRefs/ThematicUiCreateMainWidget.png)
+
+2. In the Thematic Ui Category, choose which wiget you want and drag it into the widget overview.
+
+![Thematic Ui Palette Overview](./ImageRefs/ThematicUiPalette.png)
+
+3. To change the Widget Theme, click on the widget and go the details panel. Scroll down the section called **Thematic Ui**
+4. Open up the section called: **Primary Widget Data** to change anything about the style and general look of the widget, including **Is Disabled**
+
+![Thematic Ui Details Section](./ImageRefs/ThematicUiDetailsSection.png)
+
 ## What is a Theme?
-Themes in Thematic Ui are a Data Asset that can be inherited by other Themes to provide a given set of widget style data that are easily applied to Thematic UI Widgets. Thmes have 4 different states that they can be in they are: Default, Hovered, Pressed, and Disabled. Each state includes: image data, slider fill color, text color, text font data, font size override data, and a sound asset.
+Themes in Thematic Ui are a Data Asset that can be inherited by other Themes to provide a given set of widget style data that are easily applied to Thematic UI Widgets. Themes have 4 different states that they can be in they are: Default, Hovered, Pressed, and Disabled. Each state includes: image data, slider fill color, text color, text font data, font size override data, and a sound asset.
 ![Thematic Ui Theme Data Asset Example](./ImageRefs/ThematicUiThemeDataAsset.png)
 
 ### How to Create a Theme:
@@ -60,3 +76,14 @@ Theme overriding is a way to change how a specific piece of a Theme Style can lo
 
 <!-- # Design Layouts - I guess just where the data is?? Fuck this piece maybe?
 # Interactions - Common UI / Base Slate? -->
+
+## Licensing
+Copyright 2025-2026 Ethan Driscoll
+
+MIT License:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

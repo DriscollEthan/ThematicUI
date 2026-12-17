@@ -97,7 +97,7 @@
 /**
  * 
  */
-UCLASS(Placeable, ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_RadialSlider"))
+UCLASS(ClassGroup = "ThematicUi", Category = "ThematicUi", PrioritizeCategories("ThematicUi"), meta = (DisplayName = "TUI_RadialSlider"))
 class THEMATICUI_API UThematicUiRadialSlider : public UThematicUiWidget
 {
 	GENERATED_BODY()
@@ -268,7 +268,7 @@ class THEMATICUI_API UThematicUiRadialSlider : public UThematicUiWidget
 
 // Virtual Functions
 	public:
-	UThematicUiRadialSlider();
+	UThematicUiRadialSlider(const FObjectInitializer& ObjectInitializer);
 	
 	virtual bool Initialize() override;
 	
