@@ -13,6 +13,10 @@
 #include "Components/TextBlock.h"
 #include "ThematicModule/ThematicUiSettings.h"
 
+#include "Engine/World.h"
+#include "TimerManager.h"
+#include "Sound/SoundBase.h"
+
 const FText& UThematicUiButton::GetText() const
 {
 	return Text;
