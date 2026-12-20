@@ -11,11 +11,11 @@
 ![Unreal Engine](https://img.shields.io/badge/Unreal_Engine-5.4+-0E1128?style=for-the-badge&logo=unrealengine&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-0e1128?style=for-the-badge)
 
-**{One-line tagline — what your project does in one sentence}**
+**Themes for UI Creation in Unreal**
 
 </div>
 
-> {Project philosophy or concept in 1–2 sentences. Why does this exist? What problem does it solve?}
+> I got tired of always recreating the same controller supported widgets, and going through every menu to update the style to the update art style. So I created Thematic Ui to provide full controller supported widgets, and an easy object based Theme system to quickly update every widget.
 
 <div align="center">
   <img src="./Resources/Icon128.png" width="32" alt="{Thematic Ui} preview">
@@ -29,7 +29,7 @@
 
 ## 💡 Concept
 
-{Expanded explanation of the idea. What makes this project unique? Who is it for?}
+The entire goal of Thematic Ui was to create a preset of widgets that have full controller support, and have an easy way to set the style for many widgets in different menus, once. For controller support, Thematic Ui uses Common UI to provide for a full suite of controller support. For theming, Thematic Ui is inspired by Godot's theme object system, where I create the theme once, apply it to each widget, and then can change it at anytime and have it apply with every widget. Using these two pillars of controller support, and themes, Thematic Ui is designed to be used by UI Designers to quickly create and desing menus in Unreal.
 
 ---
 
@@ -37,8 +37,8 @@
 
 | Feature | Description |
 |---------|-------------|
-| {Feature 1} | {What it does} |
-| {Feature 2} | {What it does} |
+| Theme Object | {What it does} |
+| Common UI | {What it does} |
 | {Feature 3} | {What it does} |
 | {Feature 4} | {What it does} |
 
