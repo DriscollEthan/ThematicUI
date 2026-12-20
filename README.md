@@ -18,7 +18,7 @@
 > {Project philosophy or concept in 1–2 sentences. Why does this exist? What problem does it solve?}
 
 <div align="center">
-  <img src="{preview.png}" width="600" alt="{Project name} preview">
+  <img src="./Resources/Icon128.png" width="32" alt="Thematic Ui preview">
   <br><br>
   <a href="#-quick-start">Quick Start</a> · <a href="#-features">Features</a> · <a href="#-tech-stack">Tech Stack</a> · <a href="#-roadmap">Roadmap</a>
 </div>
