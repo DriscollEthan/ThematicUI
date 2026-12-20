@@ -6,7 +6,7 @@
 
 <div align="center">
 
-# **Thematic Ui** ![Logo](./Resources/Icon32.png)
+# **Thematic Ui** <img src="./Resources/Icon128.png" width="32">
 
 ![Unreal Engine](https://img.shields.io/badge/Unreal_Engine-5.4+-0E1128?style=for-the-badge&logo=unrealengine&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-0e1128?style=for-the-badge)
@@ -18,7 +18,9 @@
 > {Project philosophy or concept in 1–2 sentences. Why does this exist? What problem does it solve?}
 
 <div align="center">
-  <img src="./Resources/Icon128.png" width="32" alt="[Standard Doc](./Docs/Thematic%Ui%Standard.md) preview">
+  <img src="./Resources/Icon128.png" width="32" alt="{Thematic Ui} preview">
+  <br><br>
+  <a href="./Docs/Thematic%20Ui%20Standard.md">Thematic Ui Standard Doc</a>
   <br><br>
   <a href="#-quick-start">Quick Start</a> · <a href="#-features">Features</a> · <a href="#-tech-stack">Tech Stack</a> · <a href="#-roadmap">Roadmap</a>
 </div>
