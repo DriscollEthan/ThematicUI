@@ -9,7 +9,7 @@
 # **Thematic Ui** ![Logo](./Resources/Icon32.png)
 
 ![Unreal Engine](https://img.shields.io/badge/Unreal_Engine-5.4+-0E1128?style=for-the-badge&logo=unrealengine&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-0e1128?style=for-the-badge)
 
 **{One-line tagline — what your project does in one sentence}**
 
