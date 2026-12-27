@@ -37,10 +37,10 @@ The entire goal of Thematic Ui was to create a preset of widgets that have full 
 
 | Feature | Description |
 |---------|-------------|
-| Theme Object | {What it does} |
-| Common UI | {What it does} |
-| {Feature 3} | {What it does} |
-| {Feature 4} | {What it does} |
+| 🚀 Rapid Iteration | {What it does} |
+| 🎮 Responsive | Full controller support alongside full keyboard and mouse support. |
+| 🌊 Dynamic | Quickly changes the look between different interaction states, with the ability to change the look of each state live. |
+| ⚙️ Streamlined Process | Provide controls for what is needed to control the widget, and removed unnecessary options that are never used. |
 
 ---
 
